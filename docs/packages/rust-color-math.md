@@ -10,7 +10,7 @@ Engineered for native performance in CLI tools, WebAssembly runtimes, server-sid
 
 - **crates.io**: [`sunasty-color-math` on crates.io](https://crates.io/crates/sunasty-color-math)
 - **API Docs**: [docs.rs/sunasty-color-math](https://docs.rs/sunasty-color-math)
-- **Source Code**: [GitHub bsulyan/sunasty-color-math-rs](https://github.com/bsulyan/sunasty-color-math-rs)
+- **Source Code**: [GitHub sunasty-labs/color-math-rs](https://github.com/sunasty-labs/color-math-rs)
 - **License**: MIT
 - **Dependencies**: 0 external dependencies (pure standard library)
 - **Edition**: Rust 2021

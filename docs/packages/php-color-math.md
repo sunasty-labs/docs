@@ -9,7 +9,7 @@ Engineered for server-side template engines (Blade, Twig), CMS accessibility aud
 ## Package Overview
 
 - **Packagist**: [`sunasty/color-math` on Packagist](https://packagist.org/packages/sunasty/color-math)
-- **Source Code**: [GitHub bsulyan/sunasty-color-math-php](https://github.com/bsulyan/sunasty-color-math-php)
+- **Source Code**: [GitHub sunasty-labs/color-math-php](https://github.com/sunasty-labs/color-math-php)
 - **License**: MIT
 - **Dependencies**: 0 external dependencies
 - **PHP Requirements**: PHP `>= 8.1` (supports PHP 8.1, 8.2, 8.3, 8.4)

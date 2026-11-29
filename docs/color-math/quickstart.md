@@ -132,11 +132,11 @@ Documentation: [docs.rs/sunasty-color-math](https://docs.rs/sunasty-color-math)
 
 ## 4. Go
 
-Published as [`github.com/bsulyan/sunasty-color-math-go`](https://pkg.go.dev/github.com/bsulyan/sunasty-color-math-go). Standard Go module.
+Published as [`github.com/sunasty-labs/color-math-go`](https://pkg.go.dev/github.com/sunasty-labs/color-math-go). Standard Go module.
 
 ### Installation
 ```bash
-go get github.com/bsulyan/sunasty-color-math-go
+go get github.com/sunasty-labs/color-math-go
 ```
 
 ### Usage Example
@@ -145,7 +145,7 @@ package main
 
 import (
 	"fmt"
-	colormath "github.com/bsulyan/sunasty-color-math-go"
+	colormath "github.com/sunasty-labs/color-math-go"
 )
 
 func main() {
@@ -167,7 +167,7 @@ func main() {
 }
 ```
 
-Go Documentation: [pkg.go.dev](https://pkg.go.dev/github.com/bsulyan/sunasty-color-math-go)
+Go Documentation: [pkg.go.dev](https://pkg.go.dev/github.com/sunasty-labs/color-math-go)
 
 ---
 

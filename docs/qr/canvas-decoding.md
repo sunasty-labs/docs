@@ -123,4 +123,4 @@ export function scanMultiScaleCanvas(canvas: HTMLCanvasElement): DetectedQrCode[
 
 Try this multi-scale decoder live in your browser:
 - [Sunasty Web QR Scanner](https://sunasty.com/qr-scan/)
-- [Sunasty Chrome Extension](https://github.com/bsulyan/sunasty-qr-scanner)
+- [Sunasty Chrome Extension](https://github.com/sunasty-labs/qr-scanner)

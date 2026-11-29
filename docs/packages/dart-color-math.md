@@ -10,7 +10,7 @@ Originally developed for the [Sunasty Color Picker](https://sunasty.com/color-pi
 
 - **pub.dev Registry**: [`sunasty_color_math` on pub.dev](https://pub.dev/packages/sunasty_color_math)
 - **Publisher**: Verified Publisher **`sunasty.com`** (160 / 160 pub points)
-- **Source Code**: [GitHub bsulyan/sunasty-color-math-dart](https://github.com/bsulyan/sunasty-color-math-dart)
+- **Source Code**: [GitHub sunasty-labs/color-math-dart](https://github.com/sunasty-labs/color-math-dart)
 - **License**: MIT
 - **Dependencies**: 0 external runtime dependencies
 - **Platforms**: Flutter, Dart VM, Web (WASM-ready), Android, iOS, Windows, Linux, macOS

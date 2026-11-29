@@ -2,7 +2,7 @@
 
 Official documentation for the `qr-payload-parser` npm package (also published on JSR as `@sunasty/qr-payload`). A zero-dependency, tree-shakeable parser and utility library for QR code payloads (Wi-Fi, 2FA TOTP, vCard, mailto, SMS, tel, and URL security inspection), Web Crypto RFC 6238 TOTP code generation, canvas image preprocessing, and scan history serialization.
 
-Originally developed for the [Sunasty QR Code Scanner & Generator](https://sunasty.com/qr-scan/), the [Sunasty QR Generator](https://sunasty.com/qr-code/), and the [Sunasty QR Scanner Chrome Extension](https://github.com/bsulyan/sunasty-qr-scanner).
+Originally developed for the [Sunasty QR Code Scanner & Generator](https://sunasty.com/qr-scan/), the [Sunasty QR Generator](https://sunasty.com/qr-code/), and the [Sunasty QR Scanner Chrome Extension](https://github.com/sunasty-labs/qr-scanner).
 
 ---
 
@@ -11,7 +11,7 @@ Originally developed for the [Sunasty QR Code Scanner & Generator](https://sunas
 - **npm Registry**: [`qr-payload-parser` on npmjs.com](https://www.npmjs.com/package/qr-payload-parser)
 - **JSR Registry**: [`@sunasty/qr-payload` on jsr.io](https://jsr.io/@sunasty/qr-payload)
 - **CDN (ESM)**: `https://cdn.jsdelivr.net/npm/qr-payload-parser@1.0.0/+esm`
-- **Source Code**: [GitHub bsulyan/sunasty-qr-payload](https://github.com/bsulyan/sunasty-qr-payload)
+- **Source Code**: [GitHub sunasty-labs/qr-payload](https://github.com/sunasty-labs/qr-payload)
 - **License**: MIT
 - **Dependencies**: 0 external runtime dependencies (< 6 kB minified + gzipped)
 - **TypeScript**: First-class type definitions included (`index.d.ts`)
@@ -286,4 +286,4 @@ Test QR code generation, scanning, and payload extraction in your browser:
 - [Sunasty QR Code Scanner & Reader](https://sunasty.com/qr-scan/)
 - [Sunasty QR Code Generator (PNG / SVG)](https://sunasty.com/qr-code/)
 - [Sunasty Developer Utilities](https://sunasty.com/dev/)
-- [Sunasty QR Scanner Chrome Extension](https://github.com/bsulyan/sunasty-qr-scanner)
+- [Sunasty QR Scanner Chrome Extension](https://github.com/sunasty-labs/qr-scanner)

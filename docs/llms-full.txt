@@ -1,0 +1,2337 @@
+# Sunasty Labs Complete Package Reference
+
+> Source: https://sunasty-docs.readthedocs.io/en/latest/
+
+Source: https://sunasty-docs.readthedocs.io/en/latest/
+
+# Sunasty Labs Developer Documentation
+
+Welcome to the official developer documentation and technical architecture reference for **Sunasty Labs** zero-dependency open-source libraries, client-side algorithms, and 233 browser-local tools across 32 languages.
+
+## The Zero-Knowledge Client-Side Philosophy
+
+Sunasty is designed around a strict architectural invariant: **all computation is performed entirely on the client's device**.
+
+Whether parsing Factur-X/UBL electronic invoices, scrubbing GDPR PII, inspecting email headers, decoding ASN.1/DER X.509 certificates, stripping EXIF/C2PA/HAR secrets, rendering vector barcodes, or computing OKLCH contrast ratios, zero bytes of user data leave the browser or server process.
+
+## Open-Source Packages Overview
+
+All core parsing, validation, sanitization, and mathematical engines are published under the **MIT license** across npm, JSR, PyPI, crates.io, pub.dev, Packagist, and Go Modules:
+
+| Package | Focus | Registries & Source | Reference |
+| :--- | :--- | :--- | :--- |
+| **`en16931-parser`** | Factur-X / ZUGFeRD / XRechnung CII & UBL 2.1 XML parser, XXE guard, math check, CLI | [npm](https://www.npmjs.com/package/en16931-parser) · [GitHub](https://github.com/sunasty-labs/en16931-parser) | [Docs](packages/javascript-en16931-parser.md) |
+| **`pii-scrub`** | Reversible GDPR PII redactor (IBAN, Luhn cards, IPv4, emails, phones, regional IDs) & CSV/JSON scrubber | [npm](https://www.npmjs.com/package/pii-scrub) · [GitHub](https://github.com/sunasty-labs/pii-scrub) | [Docs](packages/javascript-pii-scrub.md) |
+| **`email-header-forensics`** | RFC 5322/2047 header parser, `Received` hop latency waterfall, SPF/DKIM/DMARC & CLI | [npm](https://www.npmjs.com/package/email-header-forensics) · [GitHub](https://github.com/sunasty-labs/email-header-forensics) | [Docs](packages/javascript-email-header-forensics.md) |
+| **`asn1-pki`** | ASN.1/DER parser & encoder, X.509 & PKCS#10 CSR inspector, CA/B Forum linter, WebCrypto CSR | [npm](https://www.npmjs.com/package/asn1-pki) · [GitHub](https://github.com/sunasty-labs/asn1-pki) | [Docs](packages/javascript-asn1-pki.md) |
+| **`har-clean`** | Whitelist HAR 1.2 privacy sanitizer, forensic inspector, waterfall & cURL generator | [npm](https://www.npmjs.com/package/har-clean) · [JSR](https://jsr.io/@sunasty/har-sanitizer) · [GitHub](https://github.com/sunasty-labs/har-sanitizer) | [Docs](packages/javascript-har-sanitizer.md) |
+| **`swiss-math`** | Swiss tournament rounds, TCG cut presets & Monte-Carlo tiebreak simulator | [npm](https://www.npmjs.com/package/swiss-math) · [JSR](https://jsr.io/@sunasty/tournament-math) · [GitHub](https://github.com/sunasty-labs/tournament-math) | [Docs](packages/javascript-tournament-math.md) |
+| **`barcode128-svg`** | 1D barcode encoder & SVG generator (Code 128 B/C, EAN-13, UPC-A, Code 39, ITF-14) | [npm](https://www.npmjs.com/package/barcode128-svg) · [JSR](https://jsr.io/@sunasty/code128-svg) · [GitHub](https://github.com/sunasty-labs/code128-svg) | [Docs](packages/javascript-code128-svg.md) |
+| **`oklch-wcag`** | sRGB, HEX, HSL & OKLCH color conversions + WCAG 2.1 contrast & quantization | [npm](https://www.npmjs.com/package/oklch-wcag) · [JSR](https://jsr.io/@sunasty/color-math) · [GitHub](https://github.com/sunasty-labs/color-math) | [Docs](packages/javascript-color-math.md) |
+| **`qr-payload-parser`** | Wi-Fi, vCard & RFC 6238 TOTP QR payload parser + WebCrypto generator | [npm](https://www.npmjs.com/package/qr-payload-parser) · [JSR](https://jsr.io/@sunasty/qr-payload) · [GitHub](https://github.com/sunasty-labs/qr-payload) | [Docs](packages/javascript-qr-payload.md) |
+| **`sunasty-color-math`** | Python 3.8+ sRGB, OKLCH & WCAG 2.1 contrast math | [PyPI](https://pypi.org/project/sunasty-color-math/) | [Docs](packages/python-color-math.md) |
+| **`sunasty-color-math`** | Rust 2021 sRGB & WCAG 2.1 contrast math | [crates.io](https://crates.io/crates/sunasty-color-math) · [docs.rs](https://docs.rs/sunasty-color-math/latest/sunasty_color_math/) · [GitHub](https://github.com/sunasty-labs/color-math-rs) | [Docs](packages/rust-color-math.md) |
+| **`sunasty_color_math`** | Dart 3 / Flutter sRGB, OKLCH & WCAG 2.1 contrast | [pub.dev](https://pub.dev/packages/sunasty_color_math) · [GitHub](https://github.com/sunasty-labs/color-math-dart) | [Docs](packages/dart-color-math.md) |
+| **`sunasty-labs/color-math-go`** | Go 1.21+ sRGB, OKLCH & WCAG 2.1 contrast | [pkg.go.dev](https://pkg.go.dev/github.com/sunasty-labs/color-math-go) · [GitHub](https://github.com/sunasty-labs/color-math-go) | [Docs](packages/go-color-math.md) |
+| **`sunasty/color-math`** | PHP 8.1+ Composer sRGB & WCAG 2.1 contrast | [Packagist](https://packagist.org/packages/sunasty/color-math) · [GitHub](https://github.com/sunasty-labs/color-math-php) | [Docs](packages/php-color-math.md) |
+
+## Agent Skills & Machine-Readable Documentation
+
+- **Declarative Agent Skills (`agentskills.io`)**: [`sunasty-labs/skills`](https://github.com/sunasty-labs/skills) (`npx skills add sunasty-labs/skills`)
+- **Documentation Indexes**: [`llms.txt`](https://sunasty-docs.readthedocs.io/en/latest/llms.txt) · [`llms-full.txt`](https://sunasty-docs.readthedocs.io/en/latest/llms-full.txt)
+
+## Interactive Web Suites
+
+The engines documented here power client-side utilities at [sunasty.com](https://sunasty.com/):
+
+- **[E-Invoice Viewer (Factur-X / ZUGFeRD / XRechnung)](https://sunasty.com/einvoice-viewer/)**
+- **[PII Redactor](https://sunasty.com/pii-redactor/)**
+- **[Email Header Analyzer](https://sunasty.com/email-header-analyzer/)**
+- **[SSL/TLS CSR & X.509 Decoder](https://sunasty.com/csr-decoder/)**
+- **[HAR Sanitizer](https://sunasty.com/har-sanitizer/)**
+- **[Tournament Calculator](https://sunasty.com/tournament-calculator/)** & **[Swiss Tournament Generator](https://sunasty.com/swiss-tournament-generator/)**
+- **[Barcode Generator](https://sunasty.com/barcode-generator/)**
+- **[Color Picker](https://sunasty.com/color-picker/)** & **[Contrast Checker](https://sunasty.com/contrast-checker/)**
+- **[QR Code Scanner](https://sunasty.com/qr-scan/)** & **[QR Generator](https://sunasty.com/qr/)**
+
+---
+
+Source: https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-en16931-parser/
+
+# en16931-parser (TypeScript / JavaScript)
+
+`en16931-parser` is a zero-dependency TypeScript/ESM library and CLI for parsing and arithmetically validating **EN 16931**, **Factur-X**, **ZUGFeRD** (UN/CEFACT CII `CrossIndustryInvoice`), and **XRechnung / Peppol** (OASIS UBL 2.1 `Invoice` and `CreditNote`) electronic invoices.
+
+- **npm**: [`en16931-parser`](https://www.npmjs.com/package/en16931-parser)
+- **Source Code**: [GitHub `sunasty-labs/en16931-parser`](https://github.com/sunasty-labs/en16931-parser)
+- **Agent Skill (`agentskills.io`)**: `npx skills add sunasty-labs/skills --skill en16931-parser`
+- **Live Browser Tool**: [sunasty.com/einvoice-viewer/](https://sunasty.com/einvoice-viewer/)
+- **License / Runtime**: MIT · Zero dependencies · Node.js 18+, Deno, Bun, Web Workers, Browsers
+
+---
+
+## Installation
+
+```bash
+npm install en16931-parser
+```
+
+---
+
+## Programmatic Usage
+
+```ts
+import {
+  SAMPLE_FACTURX_CII_XML,
+  parseEinvoiceXml,
+  einvoiceLinesToCsv,
+  einvoiceToJson,
+} from 'en16931-parser';
+
+const result = parseEinvoiceXml(SAMPLE_FACTURX_CII_XML);
+if (!result.ok) {
+  throw new Error(`${result.errorCode}: ${result.reason}`);
+}
+
+const { invoice } = result;
+console.log(invoice.standard, invoice.documentKind, invoice.profileLabel);
+console.log(invoice.totals.lineTotalAmount, invoice.totals.taxTotal, invoice.totals.grandTotal);
+console.log('Arithmetic valid:', invoice.arithmeticCheck.passed);
+console.log('IBAN valid:', invoice.payment.ibanValid);
+
+const csv = einvoiceLinesToCsv(invoice, true); // includes UTF-8 BOM for Excel
+const json = einvoiceToJson(invoice);
+```
+
+### Selecting Embedded XML from a PDF Container
+
+```ts
+import { pickEmbeddedEinvoiceXmlAttachment, parseEinvoiceXml } from 'en16931-parser';
+
+// `attachments` can be a Map (e.g. pdfjs-dist `getAttachments()`) or plain record
+const embedded = pickEmbeddedEinvoiceXmlAttachment(attachments);
+if (embedded) {
+  const parsed = parseEinvoiceXml(embedded.xml);
+}
+```
+
+---
+
+## CLI Usage
+
+```bash
+npx en16931-parser invoice.xml
+npx en16931-parser --sample cii --json
+npx en16931-parser --sample ubl --csv --bom > lines.csv
+cat invoice.xml | npx en16931-parser --stdin --json
+```
+
+---
+
+## Exported API Reference
+
+### Primary Functions
+
+| Function | Signature | Description |
+| :--- | :--- | :--- |
+| `parseEinvoiceXml` | `(rawXml: string) => EinvoiceParseResult` | Rejects XXE declarations (`<!DOCTYPE>`, `<!ENTITY>`), detects CII vs UBL 2.1, extracts parties, payment, lines, totals, and runs arithmetic & IBAN Mod-97 checks. |
+| `pickEmbeddedEinvoiceXmlAttachment` | `(attachments: PdfAttachmentCollection \| null \| undefined) => { filename: string; xml: string } \| null` | Picks and UTF-8 decodes Factur-X / ZUGFeRD / XRechnung `.xml` attachments from PDF attachment maps. |
+| `selectEmbeddedXmlAttachmentCandidate` | `(attachments: PdfAttachmentCollection \| null \| undefined) => { key: string; filename: string; content: Uint8Array \| null } \| null` | Selects the preferred `.xml` candidate before decoding bytes. |
+| `decodeEmbeddedXmlBytes` | `(bytes: Uint8Array) => string` | Decodes UTF-8 XML bytes and strips a leading BOM if present. |
+| `einvoiceLinesToCsv` | `(invoice: ParsedEinvoice, includeBom?: boolean) => string` | Formats line items as RFC 4180 CSV with optional UTF-8 BOM. |
+| `einvoiceToJson` | `(invoice: ParsedEinvoice) => string` | Pretty-prints a `ParsedEinvoice` object as JSON. |
+| `normalizeEinvoiceDate` | `(raw: string) => string` | Normalizes `YYYYMMDD` or `YYYY-MM-DD` strings to `YYYY-MM-DD`. |
+| `formatIbanDisplay` | `(rawIban: string) => string` | Formats IBAN strings into 4-character groups. |
+
+### Error Codes (`EinvoiceErrorCode`)
+
+- `EMPTY_INPUT`: Input string is empty or whitespace.
+- `XXE_BLOCKED`: Document contains `<!DOCTYPE` or `<!ENTITY` declarations (blocked before parsing).
+- `INVALID_XML`: Malformed or mismatched XML tag structure.
+- `UNSUPPORTED_SCHEMA`: Root element is neither UN/CEFACT `CrossIndustryInvoice` nor OASIS UBL 2.1 `Invoice` / `CreditNote`.
+
+### Return Types
+
+- `EinvoiceParseResult`: Discriminated union:
+  - Success: `{ ok: true; invoice: ParsedEinvoice; formattedXml: string }`
+  - Failure: `{ ok: false; errorCode: EinvoiceErrorCode; reason: string }`
+- `arithmeticCheck`: `{ hasLines, linesSum, expectedTaxBasis, taxBasisDelta, linesMatchTaxBasis, expectedGrandTotal, grandTotalDelta, taxPlusBasisMatchGrandTotal, passed }` (rounding tolerance `0.02`).
+
+---
+
+## Scope and Limitations
+
+- **Zero external XML parser or network access**: Does not expand DTD entities, fetch external schemas, or execute EN 16931 Schematron rules.
+- **PDF parsing**: Does not bundle a PDF binary parser; pass attachment maps from `pdfjs-dist` or `pdf-lib` into `pickEmbeddedEinvoiceXmlAttachment`.
+- **ESM only**: Exposes named ESM exports (`"type": "module"`).
+
+---
+
+Source: https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-pii-scrub/
+
+# pii-scrub (TypeScript / JavaScript)
+
+`pii-scrub` is a zero-dependency TypeScript/ESM library and CLI for deterministic, reversible PII (Personally Identifiable Information) detection, tokenization, and GDPR redaction across plain text, JSON, CSV, and bounding boxes.
+
+- **npm**: [`pii-scrub`](https://www.npmjs.com/package/pii-scrub)
+- **Source Code**: [GitHub `sunasty-labs/pii-scrub`](https://github.com/sunasty-labs/pii-scrub)
+- **Agent Skill (`agentskills.io`)**: `npx skills add sunasty-labs/skills --skill pii-scrub`
+- **Live Browser Tool**: [sunasty.com/pii-redactor/](https://sunasty.com/pii-redactor/)
+- **License / Runtime**: MIT · Zero dependencies · Node.js 18+, Deno, Bun, Web Workers, Browsers
+
+---
+
+## Installation
+
+```bash
+npm install pii-scrub
+```
+
+---
+
+## Programmatic Usage
+
+```ts
+import {
+  redactPiiText,
+  restorePiiTokens,
+  redactStructuredDataPii,
+  detectRegionalIds,
+} from 'pii-scrub';
+
+const prompt = 'Refund alice@example.com on IBAN FR76 3000 6000 0112 3456 7890 189.';
+const { redactedText, tokenMap, countsByCategory } = redactPiiText(prompt);
+
+console.log(redactedText);
+// "Refund [EMAIL_1] on IBAN [IBAN_1]."
+
+const restored = restorePiiTokens('Approved transfer to [EMAIL_1] ([IBAN_1]).', tokenMap);
+console.log(restored, countsByCategory);
+
+const csvResult = redactStructuredDataPii('name,email\nAlice,alice@example.com', 'csv');
+console.log(csvResult.redactedContent);
+
+const nationalIds = detectRegionalIds('Steuer-ID: 12345678903', ['DE_STEUER_ID']);
+```
+
+---
+
+## CLI Usage
+
+Scrubbing via stdin/stdout keeps sensitive text out of shell history and LLM contexts:
+
+```bash
+npx pii-scrub prompt.txt
+npx pii-scrub prompt.txt --style redacted --regional --json
+npx pii-scrub data.csv --format csv --categories EMAIL,IBAN,CARD
+pii-scrub < secret.txt > clean.txt
+```
+
+Options: `--style token|redacted`, `--format text|csv|json`, `--categories EMAIL,IBAN,CARD,IPV4,PHONE,SSN`, `--regional`, `--json`, `--stdin`.
+
+---
+
+## Exported API Reference
+
+### Core Functions & Constants
+
+| Symbol | Signature / Value | Description |
+| :--- | :--- | :--- |
+| `redactPiiText` | `(text: string, options?: PiiRedactionOptions) => PiiRedactionResult` | Detects and replaces selected categories with `[CATEGORY_N]` or `[REDACTED]`; rejects/clamps above `PII_MAX_TEXT_BYTES`. |
+| `restorePiiTokens` | `(text: string, tokenMap: Readonly<Record<string, string>>) => string` | Reverses `[CATEGORY_N]` placeholders back to original values from `tokenMap`. |
+| `redactStructuredDataPii` | `(content: string, format: 'json' \| 'csv', options?: PiiRedactionOptions & { delimiter?: string }) => StructuredPiiResult` | Scrubs JSON string leaves and CSV cells without breaking escaping or structure. |
+| `detectRegionalIds` | `(text: string, regions?: readonly RegionalIdKind[]) => RegionalIdMatch[]` | Detects and checksum-validates `FR_NIR`, `UK_NINO`, `ES_DNI`, `DE_STEUER_ID`, and `CA_SIN`. |
+| `isValidLuhn` | `(digits: string) => boolean` | Payment card Luhn checksum validator. |
+| `isValidIbanMod97` | `(iban: string) => boolean` | ISO 13616 / Mod-97-10 IBAN validator. |
+| `isValidIpv4Address` | `(ip: string) => boolean` | Strict IPv4 validator rejecting leading zeros and out-of-range octets. |
+| `validateEsDniNie`, `validateDeSteuerId`, `validateCaSin` | `(val: string) => boolean` | National ID checksum validators. |
+| `maskIdValue` | `(val: string) => string` | Masks an identifier while keeping only minimal trailing/edge characters. |
+| `maskBoundingBox` | `(box: BoundingBox, imageWidth: number, imageHeight: number) => ClampedBoundingBox` | Clamps coordinate rectangles for image/Canvas redaction workflows. |
+| `PII_CATEGORIES` | `['EMAIL', 'IBAN', 'CARD', 'IPV4', 'PHONE', 'SSN']` | Default built-in entity categories. |
+| `PII_MAX_TEXT_BYTES` | `number` | Upper input guard per call (`redactPiiText` returns `clamped: true` if exceeded). |
+
+### Key Interfaces
+
+- `PiiRedactionOptions`: `{ categories?: readonly PiiCategory[]; customPatterns?: readonly string[]; maskStyle?: 'token' | 'redacted'; seedOffset?: number }`
+- `PiiRedactionResult`: `{ redactedText: string; tokenMap: Record<string, string>; tokens: PiiTokenEntry[]; countsByCategory: Record<string, number>; totalRedacted: number; inputBytes: number; clamped: boolean }`
+
+---
+
+## Scope and Limitations
+
+- **Pattern & checksum driven (not NER)**: Relies on structural patterns and Mod-10/Mod-97/national checksums rather than ML named-entity recognition; unconstrained free-text person names or postal addresses require `customPatterns`.
+- **Zero network / zero persistence**: Token maps live strictly in memory (`tokenMap`) and are never logged or transmitted.
+
+---
+
+Source: https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-email-header-forensics/
+
+# email-header-forensics (TypeScript / JavaScript)
+
+`email-header-forensics` is a zero-dependency TypeScript/ESM library and CLI for **RFC 5322** email header parsing, **RFC 2047** Q/B encoded-word decoding, `Received` hop latency waterfalls, relay IP classification, **From / Reply-To / Return-Path** mismatch detection, and **SPF / DKIM / DMARC** header diagnostics.
+
+- **npm**: [`email-header-forensics`](https://www.npmjs.com/package/email-header-forensics)
+- **Source Code**: [GitHub `sunasty-labs/email-header-forensics`](https://github.com/sunasty-labs/email-header-forensics)
+- **Agent Skill (`agentskills.io`)**: `npx skills add sunasty-labs/skills --skill email-header-forensics`
+- **Live Browser Tool**: [sunasty.com/email-header-analyzer/](https://sunasty.com/email-header-analyzer/)
+- **License / Runtime**: MIT · Zero dependencies · Node.js 18+, Deno, Bun, Web Workers, Browsers
+
+---
+
+## Installation
+
+```bash
+npm install email-header-forensics
+```
+
+---
+
+## Programmatic Usage
+
+```ts
+import {
+  SAMPLE_EMAIL_HEADER_PASS,
+  analyzeEmailHeaders,
+  extractRelayIps,
+  parseEmailHeaders,
+} from 'email-header-forensics';
+
+const report = analyzeEmailHeaders(SAMPLE_EMAIL_HEADER_PASS);
+console.log(report.auth); // { spf, dkim, dmarc }
+console.log(report.addresses.fromReturnPathMismatch);
+console.log(report.waterfall?.totalTransitMs, report.waterfall?.hops);
+console.log(report.alignment?.dmarcStatus);
+
+const relays = extractRelayIps(SAMPLE_EMAIL_HEADER_PASS);
+console.log(relays); // [{ ip: '...', type: 'public' | 'private' | ... }]
+
+// Strict RFC 5322/2047 bounded parser
+const strict = parseEmailHeaders(SAMPLE_EMAIL_HEADER_PASS, 'constrained');
+console.log(strict.fields.length, strict.warnings);
+```
+
+---
+
+## CLI Usage
+
+```bash
+npx email-header-forensics message.eml --json
+npx email-header-forensics message.eml --json --rfc
+cat message.eml | npx email-header-forensics --stdin --json
+```
+
+---
+
+## Exported API Reference
+
+### Forensic & Alignment Functions
+
+| Function | Signature | Description |
+| :--- | :--- | :--- |
+| `analyzeEmailHeaders` | `(raw: string) => EmailHeaderAnalysis` | Parses unfolded headers, reverses `Received:` chain chronologically, computes hop delays, strips RFC 5322 comments before extracting `Authentication-Results`, compares addresses, and evaluates DMARC alignment. |
+| `parseHeaders` | `(raw: string) => HeaderField[]` | Unfolds RFC 5322 continuation lines and stops at the first blank line before body content. |
+| `buildReceivedChain` | `(fields: HeaderField[]) => ReceivedChainHop[]` | Parses `Received` headers oldest-first and computes `delayMs` per hop. |
+| `computeHopWaterfall` | `(chain: ReceivedChainHop[]) => HopWaterfallSummary` | Computes total transit time, percentages, and bottleneck hop index. |
+| `extractAuthResults` | `(fields: HeaderField[]) => AuthResults` | Extracts `spf`, `dkim`, and `dmarc` outcomes after stripping balanced `(...)` comments to prevent comment spoofing. |
+| `compareAddresses` | `(fields: HeaderField[]) => AddressComparison` | Compares `From`, `Reply-To`, and `Return-Path` domains using angle-bracket address precedence (`extractAddress`). |
+| `evaluateDmarcAlignment` | `(input: DmarcAlignmentInput) => DmarcAlignmentResult` | Computes relaxed/strict SPF and DKIM domain alignment. |
+| `extractRelayIps` / `classifyRelayIp` | `(text: string) => Array<{ ip: string; type: RelayIpType }>` | Extracts IPv4/IPv6 relay tokens and classifies `public`, `private`, `loopback`, `link-local`, `cgnat`, or `unknown`. |
+| `parseEmailHeaders` | `(input: string, profile?: 'standard' \| 'constrained') => ParsedEmailHeaders` | Strict RFC 5322/2047 linter throwing `EmailHeaderError` on control chars, orphan folds, or size bounds (`EMAIL_HEADER_LIMITS`). |
+| `decodeEncodedWords` | `(value: string) => DecodedEncodedWords` | Decodes RFC 2047 Q and Base64 (`B`) encoded words. |
+
+---
+
+## Scope and Limitations
+
+- **Inspects declared headers only**: Performs **zero DNS lookups** and **no cryptographic DKIM RSA/Ed25519 signature verification**. An `"auth.dkim === 'pass'"` result reflects what `Authentication-Results` headers declare, not independent cryptographic proof.
+- **Unbounded vs bounded mode**: Use `parseEmailHeaders(raw, 'constrained')` when processing untrusted inputs with strict byte, line-length, and header-count limits (`EMAIL_HEADER_LIMITS`).
+
+---
+
+Source: https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-asn1-pki/
+
+# asn1-pki (TypeScript / JavaScript)
+
+`asn1-pki` is a zero-dependency TypeScript/ESM library and CLI for decoding and encoding **ASN.1 DER**, inspecting **X.509 certificates** and **PKCS#10 CSRs** (PEM/DER), running **CA/Browser Forum** baseline lint checks, matching SPKI keys, and generating CSRs via standard **WebCrypto** (`SubtleCrypto`).
+
+- **npm**: [`asn1-pki`](https://www.npmjs.com/package/asn1-pki)
+- **Source Code**: [GitHub `sunasty-labs/asn1-pki`](https://github.com/sunasty-labs/asn1-pki)
+- **Agent Skill (`agentskills.io`)**: `npx skills add sunasty-labs/skills --skill asn1-pki`
+- **Live Browser Tool**: [sunasty.com/csr-decoder/](https://sunasty.com/csr-decoder/)
+- **License / Runtime**: MIT · Zero dependencies · Node.js 18+, Deno, Bun, Web Workers, Browsers
+
+---
+
+## Installation
+
+```bash
+npm install asn1-pki
+```
+
+---
+
+## Programmatic Usage
+
+### Decode X.509 Certificates and PKCS#10 CSRs
+
+```ts
+import {
+  SAMPLE_CERT_PEM,
+  SAMPLE_CSR_PEM,
+  decodePkiInput,
+  computeFingerprints,
+  matchPkiArtifacts,
+} from 'asn1-pki';
+
+const [cert] = decodePkiInput(SAMPLE_CERT_PEM);
+console.log(cert.kind, cert.subject.formatted, cert.sans);
+console.log('CA/B Forum warnings:', cert.warnings);
+
+const fp = await computeFingerprints(cert.derBytes, cert.publicKey.spkiDerBytes);
+console.log(fp.sha256Hex, fp.spkiSha256Hex);
+
+const [csr] = decodePkiInput(SAMPLE_CSR_PEM);
+const match = await matchPkiArtifacts([
+  { id: 'cert', label: 'Certificate', input: SAMPLE_CERT_PEM },
+  { id: 'csr', label: 'CSR', input: SAMPLE_CSR_PEM },
+]);
+console.log(csr.publicKey, match);
+```
+
+### Generate a PKCS#10 CSR with WebCrypto
+
+```ts
+import { generateCsrWithWebCrypto } from 'asn1-pki';
+
+const generated = await generateCsrWithWebCrypto({
+  commonName: 'api.example.com',
+  sans: ['api.example.com', '*.example.com'],
+  organization: 'Example Corp',
+  organizationalUnit: 'Platform',
+  locality: 'Paris',
+  state: 'IDF',
+  country: 'FR',
+  algorithm: 'ECDSA-P256', // 'RSA-2048' | 'RSA-4096' | 'ECDSA-P256' | 'ECDSA-P384'
+});
+
+console.log(generated.csrPem);
+console.log(generated.openSslCommand);
+```
+
+---
+
+## CLI Usage
+
+```bash
+npx asn1-pki certificate.pem
+npx asn1-pki certificate.der --json
+npx asn1-pki --sample csr --json
+npx asn1-pki --sample cert --json
+cat request.csr | npx asn1-pki --stdin --json
+```
+
+---
+
+## Exported API Reference
+
+### PKI Inspector, Linter & CSR Builder
+
+| Function | Signature | Description |
+| :--- | :--- | :--- |
+| `decodePkiInput` | `(input: string \| Uint8Array, nowMs?: number) => DecodedPkiArtifact[]` | Auto-detects one or more PEM blocks or DER binary artifacts (`certificate` or `csr`) and runs CA/B Forum checks. |
+| `lintPkiArtifact` | `(kind, subject, sans, publicKey, signatureAlgorithm, validityDaysTotal) => CabLintWarning[]` | Reports `RSA_KEY_TOO_SMALL`, `DEPRECATED_SHA1`, `CN_MISSING_FROM_SAN`, and `VALIDITY_TOO_LONG`. |
+| `generateCsrWithWebCrypto` | `(input: CsrGenerateInput, subtle?: SubtleCrypto) => Promise<{ csrPem, csrDer, privateKeyPem, publicKeySpkiDer, openSslCommand }>` | Generates a PKCS#8 private key and signed PKCS#10 CSR via WebCrypto. |
+| `computeFingerprints` | `(derBytes: Uint8Array, spkiDerBytes: Uint8Array, subtle?: SubtleCrypto) => Promise<PkiFingerprints>` | Computes `sha256Hex`, `sha1Hex`, and `spkiSha256Hex`. |
+| `extractSpkiBytesFromPemOrDer` | `(input: string \| Uint8Array) => Uint8Array` | Extracts SubjectPublicKeyInfo DER bytes from CSRs, X.509 certificates, or raw SPKI keys. |
+| `matchPkiArtifacts` | `(items, subtle?) => ...` | Compares SPKI SHA-256 hashes across multiple certificates, CSRs, and public keys. |
+| `buildOpenSslReqCommand` | `(input: CsrGenerateInput) => string` | Builds the equivalent `openssl req` shell command for a CSR config. |
+
+### Low-Level ASN.1 DER Primitives & PEM Helpers
+
+- Decoding: `parseDerTree`, `parseDerNode`, `decodeOid`, `resolveOidName`, `decodeAsn1Time`, `OID_DICTIONARY`, `extractPemBlocks`, `autoDetectPemOrDer`
+- Encoding: `encodeDerTlv`, `encodeDerLength`, `encodeDerSequence`, `encodeDerSet`, `encodeDerInteger`, `encodeDerBitString`, `encodeDerOctetString`, `encodeDerNull`, `encodeDerOid`, `encodeDerUtf8String`, `encodeDerPrintableString`, `encodeDerIa5String`, `encodeDerUtcTime`, `encodeDerContextTag`, `encodeOid`, `encodePemBlock`, `rawEcdsaSignatureToDer`
+
+---
+
+## Scope and Limitations
+
+- **Certificate chain trust & revocation**: Decodes X.509 fields, SANs, Key Usage, and CA/B Forum lints; does **not** perform network OCSP/CRL fetches or OS root-store chain verification.
+- **Encrypted PKCS#8 keys**: Does not decrypt passphrase-protected `ENCRYPTED PRIVATE KEY` PEM blocks.
+- **WebCrypto requirement**: `generateCsrWithWebCrypto` and `computeFingerprints` require standard WebCrypto (`globalThis.crypto.subtle`, available in Node.js 18+ and modern browsers).
+
+---
+
+Source: https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-har-sanitizer/
+
+# har-clean (TypeScript / JavaScript)
+
+`har-clean` is a zero-dependency TypeScript/ESM library and CLI for **HAR 1.2** whitelist privacy sanitization, forensic secret inventory, bounded JSON parsing, waterfall timing analysis, and cURL command extraction.
+
+- **npm**: [`har-clean`](https://www.npmjs.com/package/har-clean)
+- **JSR**: [`@sunasty/har-sanitizer`](https://jsr.io/@sunasty/har-sanitizer)
+- **Source Code**: [GitHub `sunasty-labs/har-sanitizer`](https://github.com/sunasty-labs/har-sanitizer)
+- **Agent Skill (`agentskills.io`)**: `npx skills add sunasty-labs/skills --skill har-clean`
+- **Live Browser Tool**: [sunasty.com/har-sanitizer/](https://sunasty.com/har-sanitizer/)
+- **License / Runtime**: MIT · Zero dependencies · Node.js 18+, Deno, Bun, Web Workers, Browsers
+
+---
+
+## Installation
+
+```bash
+npm install har-clean
+# or via JSR
+npx jsr add @sunasty/har-sanitizer
+```
+
+---
+
+## Programmatic Usage
+
+```ts
+import {
+  inspectHar,
+  buildSafeDefaultPolicy,
+  sanitizeHar,
+  computeWaterfallSummary,
+  generateCurlCommand,
+} from 'har-clean';
+
+const inspection = inspectHar(harJsonString);
+console.log('Domains:', inspection.domains);
+console.log('Locations:', inspection.totalLocations);
+
+const policy = buildSafeDefaultPolicy(harJsonString, {
+  retainPaths: true,
+  retainTimes: false,
+});
+
+const result = sanitizeHar(harJsonString, policy);
+console.log('Removals:', result.report.removals.length);
+console.log('Total ms:', result.summary.wf.totalDuration);
+console.log('First cURL:', result.summary.topEntries[0]?.curl);
+```
+
+---
+
+## CLI Usage
+
+```bash
+npx har-clean trace.har -o clean.har
+npx har-clean trace.har --domains api.example.com --retain-paths --report audit.json -o clean.har
+npx har-clean trace.har --inspect
+cat trace.har | npx har-clean - > clean.har
+```
+
+Options: `-o/--out <file>`, `--domains <list>`, `--retain-paths`, `--retain-times`, `--inspect`, `--report <file>`.
+
+---
+
+## Exported API Reference
+
+| Function / Constant | Signature / Type | Description |
+| :--- | :--- | :--- |
+| `inspectHar` | `(text: string) => HarInspection` | Parses HAR JSON strictly and inventories domains, entries, and sensitive URL/header/cookie/body paths. |
+| `buildSafeDefaultPolicy` | `(harText: string, options?) => HarPolicy` | Builds a restrictive default whitelist policy (`retainPaths=false`, `retainTimes=false`, empty body retention). |
+| `sanitizeHar` | `(text: string, policy: HarPolicy) => HarResult` | Reconstructs a clean HAR 1.2 archive from scratch (`{ har, report, before, after, summary }`), omitting cookies, auth headers, and query strings. |
+| `harReviewPage` | `(inspection, search: string, page: number) => ...` | Paginates and filters forensic `HarLocation` records. |
+| `computeWaterfallSummary` | `(text: string) => HarWaterfallSummary` | Computes normalized entry start times, durations, and stage timings. |
+| `generateCurlCommand` | `(entryValue: unknown) => string` | Builds a shell-quoted `curl` command from a HAR entry object. |
+| `extractResponsePayloads` | `(text: string) => ExtractedPayload[]` | Lists response payload MIME types, byte sizes, and optional text snippets. |
+| `HAR_MAX_BYTES`, `HAR_MAX_ENTRIES`, `HAR_LIMITS` | constants | Input size/entry/depth safety bounds (`HarIssue` thrown on `invalidHar`, `tooManyEntries`, `invalidPolicy`, `retentionBlocked`). |
+
+---
+
+## Scope and Limitations
+
+- **Whitelist reconstruction vs blacklist regex**: Rebuilds allowed HAR 1.2 fields explicitly; custom vendor extension keys (`_initiator`, custom cookies, auth tokens) are omitted unless explicitly retained by policy (`retainRequestBodies`, `retainResponseBodies`).
+- **Bounded parser**: Rejects duplicate JSON object keys, extreme nesting, and files exceeding `HAR_LIMITS` (`HarIssue`).
+
+---
+
+Source: https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-tournament-math/
+
+# swiss-math (TypeScript / JavaScript)
+
+`swiss-math` is a zero-dependency TypeScript/ESM library for **Swiss tournament structure math**, official TCG round and Top Cut presets (**Magic: The Gathering**, **Pokémon TCG**, **Yu-Gi-Oh!**, **Disney Lorcana**, **One Piece TCG**, **Flesh & Blood**, **FIDE Chess**, **Esports**), standard cross-seeded playoff brackets, and deterministic **Monte-Carlo OMW% / OOMW% tiebreak simulation**.
+
+- **npm**: [`swiss-math`](https://www.npmjs.com/package/swiss-math)
+- **JSR**: [`@sunasty/tournament-math`](https://jsr.io/@sunasty/tournament-math)
+- **Source Code**: [GitHub `sunasty-labs/tournament-math`](https://github.com/sunasty-labs/tournament-math)
+- **Live Browser Tool**: [sunasty.com/tournament-calculator/](https://sunasty.com/tournament-calculator/) · [sunasty.com/swiss-tournament-generator/](https://sunasty.com/swiss-tournament-generator/)
+- **License / Runtime**: MIT · Zero dependencies · Node.js 18+, Deno, Bun, Web Workers, Browsers
+
+---
+
+## Installation
+
+```bash
+npm install swiss-math
+# or via JSR
+npx jsr add @sunasty/tournament-math
+```
+
+---
+
+## Programmatic Usage
+
+```ts
+import {
+  getPreset,
+  computeStructure,
+  exportScheduleCsv,
+  exportBracketText,
+  simulate,
+  probRankAtMost,
+} from 'swiss-math';
+
+const mtg = getPreset('mtg');
+if (!mtg) throw new Error('Preset not found');
+
+const structure = computeStructure(mtg, 64);
+console.log(structure.rounds, structure.cutSize, structure.cutLineWins);
+console.log(exportScheduleCsv(structure));
+console.log(exportBracketText(structure.cutSize));
+
+const sim = simulate({
+  preset: mtg,
+  players: 64,
+  doubleLossRate: 0,
+  drawRate: 0.05,
+  results: ['W', 'W', 'W', 'L', 'W', 'L'],
+  iterations: 200,
+  seed: 42,
+});
+console.log('Top 8 probability:', probRankAtMost(sim, 8), 'Mean OMW%:', sim.omwMean);
+```
+
+---
+
+## Exported API Reference
+
+| Symbol | Signature / Value | Description |
+| :--- | :--- | :--- |
+| `PRESETS`, `SPORT_PRESETS`, `ALL_PRESETS` | `readonly Preset[]` | Official stepped round tables, cut rules, points, and bye tiebreaker policies. |
+| `getPreset` | `(id: string) => Preset \| undefined` | Finds a preset by game ID (e.g., `'mtg'`, `'pokemon'`, `'yugioh'`, `'lorcana'`, `'one-piece'`, `'fab'`). |
+| `computeStructure` | `(preset, players, territory?, overrides?) => StructureResult` | Computes rounds, cut size, invite spots, Day 2 thresholds, and binomial/draw-adjusted record buckets (`field`). |
+| `resolveInviteSpots`, `resolveDayTwo`, `wcqPointsFirst` | functions | Resolves regional invite counts, Day 2 rules, and Yu-Gi-Oh! WCQ cutoff points. |
+| `exportScheduleCsv`, `exportScheduleText` | `(structure: StructureResult) => string` | Serializes round/record breakdown tables to CSV or text. |
+| `exportBracketCsv`, `exportBracketText` | `(cutSize: number) => string` | Emits standard seeded single-elimination playoff pairings (`1v8`, `4v5`, `2v7`, `3v6`). |
+| `simulate` | `(input: SimInput) => SimOutput` | Runs deterministic seeded Monte-Carlo Swiss pairings using preset tiebreakers (`MAX_SIMULATED_PLAYERS`). |
+| `probRankAtMost` | `(out: SimOutput, n: number) => number` | Returns probability in `[0, 1]` of finishing top-`n`. |
+| `recordOf` | `(results: readonly RoundOutcome[], preset: Preset) => ...` | Summarizes wins, losses, draws, points, and `lossRoundSquares`. |
+
+---
+
+## Scope and Limitations
+
+- **Simulation vs live pairing engine**: `simulate` models synthetic tournament fields using binomial outcomes and randomized Swiss pairing for cut/bubble estimation; it does not store persistent player rosters or submit official tournament reports.
+- **Bounded simulation**: Caps simulated player count at `MAX_SIMULATED_PLAYERS`.
+
+---
+
+Source: https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-code128-svg/
+
+# barcode128-svg (TypeScript / JavaScript)
+
+`barcode128-svg` is a zero-dependency TypeScript/ESM library for encoding 1D barcodes and generating standalone vector SVG markup for **Code 128** (automatic Subset B + dense numeric Subset C), **EAN-13**, **UPC-A**, **Code 39**, and **ITF-14** with GS1 Mod-10/Mod-103 check digits.
+
+- **npm**: [`barcode128-svg`](https://www.npmjs.com/package/barcode128-svg)
+- **JSR**: [`@sunasty/code128-svg`](https://jsr.io/@sunasty/code128-svg)
+- **Source Code**: [GitHub `sunasty-labs/code128-svg`](https://github.com/sunasty-labs/code128-svg)
+- **Live Browser Tool**: [sunasty.com/barcode-generator/](https://sunasty.com/barcode-generator/)
+- **License / Runtime**: MIT · Zero dependencies · Node.js 18+, Deno, Bun, Web Workers, Browsers
+
+---
+
+## Installation
+
+```bash
+npm install barcode128-svg
+# or via JSR
+npx jsr add @sunasty/code128-svg
+```
+
+---
+
+## Programmatic Usage
+
+```ts
+import {
+  renderBarcodeSvg,
+  parseEan13Input,
+  parseBulkBarcodeText,
+  buildBulkBarcodeZipEntries,
+} from 'barcode128-svg';
+
+const layout = renderBarcodeSvg('code128', 'ORD-2026-0042', {
+  moduleWidth: 2,
+  barHeight: 90,
+  quietZone: 10,
+  showText: true,
+});
+console.log(layout.svgWidth, layout.svgHeight);
+console.log(layout.markup);
+
+const ean = parseEan13Input('400638133393');
+console.log(ean.status, ean.correctedCode); // 'valid_payload', '4006381333931'
+
+const bulk = parseBulkBarcodeText('4006381333931\nSKU-9981', 'code128');
+const svgMap = buildBulkBarcodeZipEntries(bulk);
+```
+
+---
+
+## Exported API Reference
+
+| Function | Signature | Description |
+| :--- | :--- | :--- |
+| `renderBarcodeSvg` | `(symbology: BarcodeSymbology, rawInput: string, options?: BarcodeSvgOptions) => BarcodeSvgLayout` | Encodes `'ean13' \| 'upca' \| 'code128' \| 'code39' \| 'itf14'` and renders standalone SVG markup + dimensions. |
+| `encodeSymbologyItem` | `(symbology: BarcodeSymbology, code: string) => { text: string; modules: string }` | Returns normalized code text and binary bar/space run string. |
+| `computeBarcodeGeometry`, `buildBarcodeSvg` | geometry & SVG builders | Produces exact bar coordinates (`bars`), optional ITF-14 `bearerRect`, and text label placement before string serialization. |
+| `parseEan13Input`, `parseUpcaInput`, `parseItf14Input` | `(input: string) => ParsedNumericBarcode` | Validates or completes GS1 Mod-10 check digits (`valid_payload`, `valid_full`, `mismatch_full`, `invalid`). |
+| `buildEan13`, `buildUpca`, `buildItf14` | `(payload: string) => string` | Appends computed Mod-10 check digits. |
+| `computeEan13CheckDigit`, `computeUpcaCheckDigit`, `computeItf14CheckDigit`, `computeCode128Checksum`, `calculateMod10CheckDigit` | numeric check-digit helpers | Computes GS1 Mod-10 and Code 128 Mod-103 checksums. |
+| `parseBulkBarcodeText`, `validateBarcodeItem`, `buildBulkBarcodeZipEntries` | batch CSV/newline helpers | Parses line-delimited codes and builds filename-to-SVG record maps. |
+
+---
+
+## Scope and Limitations
+
+- **1D symbologies only**: Generates Code 128, EAN-13, UPC-A, Code 39, and ITF-14 vector SVGs (`qrcode` / DataMatrix / PDF417 are separate tools).
+- **Pure SVG output**: Does not rasterize PNG/Canvas directly; renders crisp standalone `<svg>` strings usable in SSR, CLI, Node, or DOM.
+
+---
+
+Source: https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-color-math/
+
+# oklch-wcag (`@sunasty/color-math` on JSR)
+
+Official documentation for the `oklch-wcag` npm package (also published on JSR as `@sunasty/color-math`). A zero-dependency, tree-shakeable utility library for sRGB, HSL, and OKLCH color space conversions, relative luminance, automated accessible palette generation, and WCAG 2.1 contrast calculations.
+
+Originally developed for the [Sunasty Color Picker](https://sunasty.com/color-picker/) client-side tool and the [Sunasty Developer Suite](https://sunasty.com/dev/).
+
+---
+
+## Package Overview
+
+- **npm Registry**: [`oklch-wcag` on npmjs.com](https://www.npmjs.com/package/oklch-wcag)
+- **JSR Registry**: [`@sunasty/color-math` on jsr.io](https://jsr.io/@sunasty/color-math)
+- **CDN (ESM)**: `https://cdn.jsdelivr.net/npm/oklch-wcag@1.0.0/+esm`
+- **Source Code**: [GitHub sunasty-labs/color-math](https://github.com/sunasty-labs/color-math)
+- **License**: MIT
+- **Bundle Size**: Zero external dependencies (< 4 kB minified + gzipped)
+- **TypeScript**: First-class type definitions included (`index.d.ts`)
+
+---
+
+## Installation
+
+```bash
+# npm
+npm install oklch-wcag
+
+# pnpm
+pnpm add oklch-wcag
+
+# yarn
+yarn add oklch-wcag
+
+# bun
+bun add oklch-wcag
+```
+
+### Direct Browser Import (ESM CDN)
+
+```html
+<script type="module">
+  import { hexToRgb, computeContrastRatio } from 'https://cdn.jsdelivr.net/npm/oklch-wcag@1.0.0/+esm';
+  
+  const contrast = computeContrastRatio('#0F766E', '#FFFFFF');
+  console.log(`Contrast ratio: ${contrast.ratio}:1`);
+</script>
+```
+
+---
+
+## Complete API Reference
+
+### 1. Color Parsing & Normalization
+
+#### `hexToRgb(hex: string): RgbColor | null`
+Parses a 3-character (`#fff`) or 6-character (`#ffffff`) hexadecimal color string. Tolerates leading whitespace and optional leading `#`. Returns `{ r: number, g: number, b: number }` with values between `0` and `255`, or `null` if invalid.
+
+```typescript
+import { hexToRgb } from 'oklch-wcag';
+
+const rgb = hexToRgb('#0F766E');
+// => { r: 15, g: 118, b: 110 }
+```
+
+#### `rgbToHex(r: number, g: number, b: number): string`
+Converts 8-bit RGB integers to a lowercase 6-digit hex string with `#`. Automatically clamps values to `[0, 255]`.
+
+```typescript
+import { rgbToHex } from 'oklch-wcag';
+
+const hex = rgbToHex(15, 118, 110);
+// => "#0f766e"
+```
+
+#### `parseColorInput(input: string): ParsedColor | null`
+Flexible parser supporting multiple color string notations:
+- Hex: `#0F766E`, `0f766e`, `#fff`
+- Functional RGB: `rgb(15, 118, 110)`
+- Functional HSL: `hsl(175, 77%, 26%)`
+
+---
+
+### 2. Color Space Conversions
+
+#### `rgbToOklch(r: number, g: number, b: number): OklchColor`
+Transforms an 8-bit sRGB color into the cylindrical OKLCH perceptual space using Björn Ottosson's Oklab matrices.
+
+Returns:
+- `L`: Perceived lightness in $[0.0, 1.0]$.
+- `C`: Chroma (saturation) in $[0.0, \approx 0.4]$.
+- `h`: Hue angle in degrees in $[0.0, 360.0)$.
+
+```typescript
+import { rgbToOklch } from 'oklch-wcag';
+
+const oklch = rgbToOklch(15, 118, 110);
+console.log(`L=${oklch.L.toFixed(3)}, C=${oklch.C.toFixed(3)}, h=${oklch.h.toFixed(1)}°`);
+// => L=0.485, C=0.088, h=184.2°
+```
+
+#### `oklchToRgb(L: number, C: number, h: number): RgbColor`
+Converts cylindrical OKLCH coordinates back into sRGB `{ r, g, b }` integers. Output channels are clamped to standard `0-255` display gamut.
+
+#### `rgbToHsl(r: number, g: number, b: number): HslColor`
+Converts 8-bit RGB to `{ h: 0..360, s: 0..100, l: 0..100 }`.
+
+#### `hslToRgb(h: number, s: number, l: number): RgbColor`
+Converts HSL back into 8-bit RGB channels.
+
+---
+
+### 3. Accessibility & WCAG 2.1 Contrast
+
+#### `relativeLuminance(r: number, g: number, b: number): number`
+Computes the WCAG 2.1 relative luminance $L \in [0.0, 1.0]$ using IEC 61966-2-1 inverse sRGB transfer functions and ITU-R BT.709 coefficients:
+
+$$L = 0.2126 \cdot R_{\text{lin}} + 0.7152 \cdot G_{\text{lin}} + 0.0722 \cdot B_{\text{lin}}$$
+
+```typescript
+import { relativeLuminance } from 'oklch-wcag';
+
+const lum = relativeLuminance(15, 118, 110);
+console.log(`Luminance: ${lum.toFixed(4)}`);
+```
+
+#### `computeContrastRatio(fgHex: string, bgHex: string): ContrastResult`
+Calculates the exact contrast ratio between two hex colors and evaluates WCAG AA and AAA conformance.
+
+```typescript
+import { computeContrastRatio } from 'oklch-wcag';
+
+const result = computeContrastRatio('#0F766E', '#FFFFFF');
+console.log(result);
+// => {
+//   ratio: 5.61,
+//   aaNormal: true,  (>= 4.5)
+//   aaLarge: true,   (>= 3.0)
+//   aaaNormal: false, (>= 7.0)
+//   aaaLarge: true   (>= 4.5)
+// }
+```
+
+#### `autoFixContrastForAA(fgHex: string, bgHex: string, targetRatio: number = 4.5): string`
+Performs an automated binary search in OKLCH perceptual lightness space to adjust the foreground color until it achieves the required contrast ratio against the background, preserving the original hue and saturation.
+
+```typescript
+import { autoFixContrastForAA } from 'oklch-wcag';
+
+// Automatically darken cyan on white to guarantee 4.5:1
+const fixedColor = autoFixContrastForAA('#38BDF8', '#FFFFFF', 4.5);
+console.log(`Accessible foreground: ${fixedColor}`);
+```
+
+---
+
+### 4. Palette Generation & Tailwind Matching
+
+#### `generateShadesScale(r: number, g: number, b: number): ShadeStop[]`
+Generates a 10-step perceptual tonal palette (`50`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, `900`, `950`) centered around the input color.
+
+```typescript
+import { generateShadesScale } from 'oklch-wcag';
+
+const scale = generateShadesScale(15, 118, 110);
+scale.forEach(s => console.log(`${s.step}: ${s.hex}`));
+```
+
+#### `findClosestTailwindShade(r: number, g: number, b: number): TailwindMatch`
+Computes the minimum Euclidean distance in Oklab space to find the closest match in the Tailwind CSS default palette:
+
+```typescript
+import { findClosestTailwindShade } from 'oklch-wcag';
+
+const match = findClosestTailwindShade(15, 118, 110);
+console.log(`Closest Tailwind class: ${match.name} (${match.hex})`);
+// => "teal-700 (#0f766e)"
+```
+
+#### `generateHarmonies(r: number, g: number, b: number): ColorHarmonies`
+Generates color wheel harmonies (complementary $180^\circ$, analogous $\pm 30^\circ$, triadic $\pm 120^\circ$) using constant OKLCH lightness:
+
+```typescript
+import { generateHarmonies } from 'oklch-wcag';
+
+const harmonies = generateHarmonies(15, 118, 110);
+console.log(`Complementary: ${harmonies.complementary}`);
+```
+
+---
+
+## Interactive Playground
+
+Test all functions interactively in your browser:
+- [Sunasty Color Picker & Palette Extractor](https://sunasty.com/color-picker/)
+- [Sunasty Contrast Checker](https://sunasty.com/contrast-checker/)
+- [Sunasty Developer Utilities](https://sunasty.com/dev/)
+- [Sunasty Color Picker Chrome Extension](https://github.com/sunasty-labs/color-picker)
+
+---
+
+Source: https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-qr-payload/
+
+# qr-payload-parser (`@sunasty/qr-payload` on JSR)
+
+Official documentation for the `qr-payload-parser` npm package (also published on JSR as `@sunasty/qr-payload`). A zero-dependency, tree-shakeable parser and utility library for QR code payloads (Wi-Fi, 2FA TOTP, vCard, mailto, SMS, tel, and URL security inspection), Web Crypto RFC 6238 TOTP code generation, canvas image preprocessing, and scan history serialization.
+
+Originally developed for the [Sunasty QR Code Scanner & Generator](https://sunasty.com/qr-scan/), the [Sunasty QR Generator](https://sunasty.com/qr-code/), and the [Sunasty QR Scanner Chrome Extension](https://github.com/sunasty-labs/qr-scanner).
+
+---
+
+## Package Overview
+
+- **npm Registry**: [`qr-payload-parser` on npmjs.com](https://www.npmjs.com/package/qr-payload-parser)
+- **JSR Registry**: [`@sunasty/qr-payload` on jsr.io](https://jsr.io/@sunasty/qr-payload)
+- **CDN (ESM)**: `https://cdn.jsdelivr.net/npm/qr-payload-parser@1.0.0/+esm`
+- **Source Code**: [GitHub sunasty-labs/qr-payload](https://github.com/sunasty-labs/qr-payload)
+- **License**: MIT
+- **Dependencies**: 0 external runtime dependencies (< 6 kB minified + gzipped)
+- **TypeScript**: First-class type definitions included (`index.d.ts`)
+- **Compatibility**: Browser, Node.js (`>= 18.0.0`), Bun, Deno
+
+---
+
+## Installation
+
+```bash
+# npm
+npm install qr-payload-parser
+
+# pnpm
+pnpm add qr-payload-parser
+
+# yarn
+yarn add qr-payload-parser
+
+# bun
+bun add qr-payload-parser
+```
+
+### Direct Browser Import (ESM CDN)
+
+```html
+<script type="module">
+  import { parseQrPayload, generateTotpCode } from 'https://cdn.jsdelivr.net/npm/qr-payload-parser@1.0.0/+esm';
+
+  const payload = parseQrPayload('WIFI:S:MyNetwork;T:WPA;P:SecretKey123;;');
+  console.log(payload);
+</script>
+```
+
+---
+
+## Complete API Reference
+
+### 1. Payload Parsing (`parseQrPayload`)
+
+#### `parseQrPayload(data: string): ParsedQrPayload`
+Detects and parses raw decoded QR text into a typed discrimination union:
+
+- `kind: 'wifi'`
+- `kind: 'vcard'`
+- `kind: 'email'`
+- `kind: 'sms'`
+- `kind: 'phone'`
+- `kind: 'totp'`
+- `kind: 'url'`
+- `kind: 'text'`
+
+```typescript
+import { parseQrPayload } from 'qr-payload-parser';
+
+const result = parseQrPayload('WIFI:S:OfficeWifi;T:WPA;P:SuperSecretPass;;');
+
+if (result.kind === 'wifi') {
+  console.log(`SSID: ${result.ssid}`);
+  console.log(`Encryption: ${result.encryption}`);
+  console.log(`Password: ${result.password}`);
+}
+```
+
+#### Supported Payload Formats
+
+##### Wi-Fi Network (`WifiPayload`)
+```typescript
+interface WifiPayload {
+  kind: 'wifi';
+  ssid: string;
+  encryption: string; // 'WPA', 'WEP', 'nopass'
+  password: string;
+  hidden: boolean;
+}
+```
+
+##### 2FA TOTP (`TotpPayload`)
+Parses `otpauth://totp/Issuer:account?secret=BASE32&period=30&digits=6`:
+```typescript
+interface TotpPayload {
+  kind: 'totp';
+  label: string;
+  account: string;
+  issuer: string;
+  secret: string;
+  digits: number;
+  period: number;
+}
+```
+
+##### vCard 2.1 / 3.0 / 4.0 (`VcardPayload`)
+Parses contact cards starting with `BEGIN:VCARD`:
+```typescript
+interface VcardPayload {
+  kind: 'vcard';
+  fullName: string;
+  phone: string;
+  email: string;
+  org: string;
+  rawVcard: string;
+}
+```
+
+##### Email & MATMSG (`EmailPayload`)
+Supports standard `mailto:user@domain.com?subject=...&body=...` as well as Docomo `MATMSG:TO:...;SUB:...;BODY:...;;`:
+```typescript
+interface EmailPayload {
+  kind: 'email';
+  to: string;
+  subject: string;
+  body: string;
+  mailtoHref: string;
+}
+```
+
+##### SMS (`SmsPayload`)
+Supports `smsto:+123456789:Hello` and `SMS:+123456789:Hello`.
+
+##### Phone Call (`PhonePayload`)
+Supports `tel:+123456789`.
+
+---
+
+### 2. URL Security Analysis
+
+#### `analyzeUrlSecurity(rawUrl: string): UrlSecurityAnalysis`
+Performs safety and protocol validation on scanned URLs to alert users about potential phishing, insecure plain HTTP, or raw IP address destinations before navigation.
+
+```typescript
+import { analyzeUrlSecurity } from 'qr-payload-parser';
+
+const sec = analyzeUrlSecurity('http://192.168.1.1/login');
+console.log(sec);
+// => {
+//   valid: true,
+//   href: "http://192.168.1.1/login",
+//   protocol: "http:",
+//   domain: "192.168.1.1",
+//   pathAndQuery: "/login",
+//   isInsecureHttp: true,
+//   isRawIp: true,
+//   hasSecurityWarning: true
+// }
+```
+
+---
+
+### 3. RFC 6238 TOTP Generator (Web Crypto API)
+
+#### `generateTotpCode(secretBase32: string, timestampMs?: number, period?: number, digits?: number): Promise<TotpResult>`
+Generates a cryptographically verified RFC 6238 Time-based One-Time Password using the native Web Crypto API (`crypto.subtle`). Runs entirely on-device with zero server transmission.
+
+Returns:
+- `code`: 6-digit (or configured length) formatted authentication token (e.g., `"482910"`).
+- `remainingSeconds`: Seconds remaining before expiration (e.g., `18`).
+- `period`: Configured time step interval (default `30`).
+- `counter`: Unix epoch step index.
+
+```typescript
+import { generateTotpCode } from 'qr-payload-parser';
+
+const totp = await generateTotpCode('JBSWY3DPEHPK3PXP');
+console.log(`Current Code: ${totp.code} (Expires in ${totp.remainingSeconds}s)`);
+```
+
+#### `decodeBase32(base32: string): Uint8Array`
+Decodes an RFC 4648 Base32 secret string into a raw byte buffer for HMAC-SHA1 signature verification.
+
+---
+
+### 4. Image Preprocessing for Difficult QR Codes
+
+When decoding QR codes from blurry mobile camera feeds, low-contrast document scans, or dark-mode screens, standard decoders (like `jsQR`) frequently fail. `qr-payload-parser` exports canvas pixel preprocessing algorithms:
+
+#### `applyHighContrastThreshold(data: Uint8ClampedArray, threshold?: number, invert?: boolean): Uint8ClampedArray`
+Converts RGBA pixel buffer to a high-contrast binary map with optional color inversion (essential for light-on-dark inverted QR codes).
+
+```typescript
+const ctx = canvas.getContext('2d');
+const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
+// Invert and binarize for inverted QR codes
+applyHighContrastThreshold(imgData.data, 128, true);
+ctx.putImageData(imgData, 0, 0);
+```
+
+#### `normalizeAndBinarizeLowContrast(data: Uint8ClampedArray): Uint8ClampedArray`
+Computes luminance min/max bounds across the image buffer and dynamically stretches the dynamic range to reconstruct washed-out finder patterns.
+
+---
+
+### 5. Scan History Serialization
+
+#### `serializeScanHistoryToCsv(results: ScanRecord[]): string`
+Exports an array of scan history entries into an RFC 4180 compliant CSV string with escaped delimiters.
+
+```typescript
+import { serializeScanHistoryToCsv } from 'qr-payload-parser';
+
+const csv = serializeScanHistoryToCsv([
+  { timestamp: '2026-10-24T12:00:00Z', type: 'WIFI', data: 'WIFI:S:Guest;;' },
+  { timestamp: '2026-10-24T12:05:00Z', type: 'URL', data: 'https://sunasty.com/qr-scan/' }
+]);
+```
+
+#### `serializeScanHistoryToJson(results: Array<Record<string, unknown>>): string`
+Serializes records into formatted JSON with indentation.
+
+---
+
+## Practical Example: End-to-End Scan & 2FA Flow
+
+```typescript
+import { parseQrPayload, generateTotpCode } from 'qr-payload-parser';
+
+// Raw string extracted from a camera feed or image file
+const rawQrString = 'otpauth://totp/Sunasty:admin@sunasty.com?secret=HXDMVJECJJWSRB3HWIZR4IFUGFTMXBOZ&issuer=Sunasty';
+
+const payload = parseQrPayload(rawQrString);
+
+if (payload.kind === 'totp') {
+  console.log(`Service: ${payload.issuer} (${payload.account})`);
+  
+  // Real-time generator loop
+  const updateCode = async () => {
+    const { code, remainingSeconds } = await generateTotpCode(payload.secret);
+    console.log(`Token: ${code} [Refresh in ${remainingSeconds}s]`);
+  };
+
+  await updateCode();
+}
+```
+
+---
+
+## Unit Testing with Node.js (`node:test`)
+
+```javascript
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parseQrPayload, generateTotpCode, analyzeUrlSecurity } from 'qr-payload-parser';
+
+test('parses wifi payload', () => {
+  const result = parseQrPayload('WIFI:S:MyNet;T:WPA;P:Pass123;;');
+  assert.equal(result.kind, 'wifi');
+  assert.equal(result.ssid, 'MyNet');
+  assert.equal(result.password, 'Pass123');
+});
+
+test('detects insecure http url warning', () => {
+  const sec = analyzeUrlSecurity('http://192.168.1.50/admin');
+  assert.equal(sec.isInsecureHttp, true);
+  assert.equal(sec.isRawIp, true);
+  assert.equal(sec.hasSecurityWarning, true);
+});
+
+test('generates deterministic RFC 6238 TOTP', async () => {
+  // RFC 6238 test secret "12345678901234567890" in base32 is GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ
+  const secret = 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';
+  const timestamp = 59000; // T=1
+  const result = await generateTotpCode(secret, timestamp);
+  assert.equal(result.code.length, 6);
+});
+```
+
+---
+
+## Online Playground & Utilities
+
+Test QR code generation, scanning, and payload extraction in your browser:
+- [Sunasty QR Code Scanner & Reader](https://sunasty.com/qr-scan/)
+- [Sunasty QR Code Generator (PNG / SVG)](https://sunasty.com/qr-code/)
+- [Sunasty Developer Utilities](https://sunasty.com/dev/)
+- [Sunasty QR Scanner Chrome Extension](https://github.com/sunasty-labs/qr-scanner)
+
+---
+
+Source: https://sunasty-docs.readthedocs.io/en/latest/packages/dart-color-math/
+
+# sunasty_color_math (Dart & Flutter)
+
+Official documentation for the `sunasty_color_math` package published on [pub.dev](https://pub.dev/packages/sunasty_color_math) under the Verified Publisher **`sunasty.com`**. A zero-dependency, high-performance Dart and Flutter library for sRGB, HSL, and OKLCH color space conversions, relative luminance calculation, and WCAG 2.1 accessibility contrast verification.
+
+Originally developed for the [Sunasty Color Picker](https://sunasty.com/color-picker/) client-side tool and the [Sunasty Developer Suite](https://sunasty.com/dev/).
+
+---
+
+## Package Overview
+
+- **pub.dev Registry**: [`sunasty_color_math` on pub.dev](https://pub.dev/packages/sunasty_color_math)
+- **Publisher**: Verified Publisher **`sunasty.com`** (160 / 160 pub points)
+- **Source Code**: [GitHub sunasty-labs/color-math-dart](https://github.com/sunasty-labs/color-math-dart)
+- **License**: MIT
+- **Dependencies**: 0 external runtime dependencies
+- **Platforms**: Flutter, Dart VM, Web (WASM-ready), Android, iOS, Windows, Linux, macOS
+- **Null Safety**: Sound null safety enabled (Dart 3+ compatible)
+
+---
+
+## Installation
+
+Add `sunasty_color_math` to your `pubspec.yaml`:
+
+```bash
+dart pub add sunasty_color_math
+```
+
+Or for Flutter projects:
+
+```bash
+flutter pub add sunasty_color_math
+```
+
+---
+
+## Quickstart Example
+
+```dart
+import 'package:sunasty_color_math/sunasty_color_math.dart';
+
+void main() {
+  // 1. Parse HEX to RGB
+  final teal = hexToRgb('#0F766E');
+  print('RGB: ${teal.r}, ${teal.g}, ${teal.b}');
+
+  // 2. Convert to OKLCH perceptual space
+  final oklch = rgbToOklch(teal.r, teal.g, teal.b);
+  print('OKLCH: L=${oklch.l.toStringAsFixed(3)}, C=${oklch.c.toStringAsFixed(3)}, H=${oklch.h.toStringAsFixed(1)}°');
+
+  // 3. Compute WCAG 2.1 contrast ratio against white
+  final contrast = contrastRatioHex('#0F766E', '#FFFFFF');
+  print('Contrast ratio: ${contrast.toStringAsFixed(2)}:1');
+  print('Passes WCAG AA normal text: ${passesWcagAA(contrast)}');
+
+  // 4. Auto-fix lightness to guarantee AA compliance
+  final fixedHex = autoFixContrastForAA('#38BDF8', '#FFFFFF');
+  print('Adjusted accessible color: $fixedHex');
+}
+```
+
+---
+
+## API Reference
+
+### Color Conversions
+
+- `RgbColor hexToRgb(String hex)`: Converts 3-digit or 6-digit hex string into RGB integers (`0..255`).
+- `String rgbToHex(int r, int g, int b)`: Converts RGB integers into standard `#RRGGBB` format.
+- `OklchColor rgbToOklch(int r, int g, int b)`: Converts sRGB into Oklab perceptual color space using Björn Ottosson's matrices.
+- `RgbColor oklchToRgb(double l, double c, double h)`: Converts OKLCH coordinates back to sRGB with gamuting.
+
+### Contrast & Accessibility
+
+- `double relativeLuminance(int r, int g, int b)`: Implements IEC 61966-2-1 gamma linearization.
+- `double contrastRatio(RgbColor foreground, RgbColor background)`: Returns contrast ratio from `1.0` to `21.0`.
+- `double contrastRatioHex(String fgHex, String bgHex)`: Computes contrast ratio directly between two hex strings.
+- `bool passesWcagAA(double ratio, {bool isLargeText = false})`: Checks 4.5:1 (normal) or 3.0:1 (large) threshold.
+- `bool passesWcagAAA(double ratio, {bool isLargeText = false})`: Checks 7.0:1 (normal) or 4.5:1 (large) threshold.
+- `String autoFixContrastForAA(String fgHex, String bgHex)`: Binary search optimizer on OKLCH lightness $L$ preserving hue and chroma.
+
+---
+
+Source: https://sunasty-docs.readthedocs.io/en/latest/packages/python-color-math/
+
+# sunasty-color-math (Python)
+
+Official documentation for the `sunasty-color-math` PyPI package. A zero-dependency, pure Python utility library for sRGB, OKLCH color space conversions, relative luminance calculation, and WCAG 2.1 accessibility contrast evaluation.
+
+Designed for server-side image processing pipelines, CLI color generators, web accessibility audits, and UI design token automation. Developed for the [Sunasty Color Picker](https://sunasty.com/color-picker/) and the [Sunasty Developer Utilities](https://sunasty.com/dev/).
+
+---
+
+## Package Overview
+
+- **PyPI Registry**: [`sunasty-color-math` on PyPI](https://pypi.org/project/sunasty-color-math/)
+- **Source Code**: [GitHub sunasty-labs/color-math](https://github.com/sunasty-labs/color-math)
+- **License**: MIT
+- **Requirements**: Python `>= 3.8` (no external dependencies, standard library only)
+- **Typing**: Fully typed with PEP 484 type annotations
+
+---
+
+## Installation
+
+```bash
+# pip
+pip install sunasty-color-math
+
+# poetry
+poetry add sunasty-color-math
+
+# uv
+uv add sunasty-color-math
+
+# pdm
+pdm add sunasty-color-math
+```
+
+---
+
+## Complete API Reference
+
+All functions are exported directly at the top level of `sunasty_color_math`.
+
+### 1. Hex and RGB Parsing
+
+#### `hex_to_rgb(hex_str: str) -> Tuple[int, int, int]`
+Parses a 3-character (`#fff`) or 6-character (`#ffffff`) hexadecimal color string. Strips leading `#` and whitespace. Returns an `(r, g, b)` tuple where each channel is an integer in $[0, 255]$.
+
+Raises `ValueError` if the input is not a valid 3- or 6-character hex string.
+
+```python
+from sunasty_color_math import hex_to_rgb
+
+r, g, b = hex_to_rgb("#0F766E")
+print(r, g, b)
+# => (15, 118, 110)
+```
+
+#### `rgb_to_hex(r: int, g: int, b: int) -> str`
+Formats 8-bit integer RGB channels into a lowercase 6-digit hex string with a leading `#`. Channels are automatically clamped to $[0, 255]$.
+
+```python
+from sunasty_color_math import rgb_to_hex
+
+hex_code = rgb_to_hex(15, 118, 110)
+print(hex_code)
+# => "#0f766e"
+```
+
+---
+
+### 2. sRGB Gamma Linearization
+
+#### `linearize_srgb(c_8bit: float) -> float`
+Converts an 8-bit sRGB color channel ($0 \le c \le 255$) to linear light intensity ($0.0 \le L \le 1.0$) using the official IEC 61966-2-1 transfer function:
+
+$$\text{linear}(V) = \begin{cases} \frac{V}{12.92} & \text{if } V \le 0.04045 \\ \left(\frac{V + 0.055}{1.055}\right)^{2.4} & \text{if } V > 0.04045 \end{cases}$$
+
+where $V = \frac{c}{255}$.
+
+```python
+from sunasty_color_math import linearize_srgb
+
+lin_green = linearize_srgb(118)
+print(f"{lin_green:.4f}")
+# => 0.1784
+```
+
+#### `delinearize_srgb(lin: float) -> int`
+Converts a linear light value ($0.0 \le \text{lin} \le 1.0$) back to an 8-bit gamma-encoded integer channel ($0 \le c \le 255$).
+
+---
+
+### 3. OKLCH Perceptual Color Space
+
+The OKLCH color space offers uniform perceptual linearity, separating perceived lightness from chroma and hue without the distortion artifacts seen in HSL.
+
+#### `rgb_to_oklch(r: int, g: int, b: int) -> Tuple[float, float, float]`
+Converts standard 8-bit sRGB channels into cylindrical OKLCH coordinates $(L, C, h)$:
+
+- `L` (Lightness): Perceived brightness in $[0.0, 1.0]$.
+- `C` (Chroma): Saturation/purity in $[0.0, \approx 0.4]$.
+- `h` (Hue): Angle in degrees in $[0.0, 360.0)$.
+
+```python
+from sunasty_color_math import rgb_to_oklch
+
+l, c, h = rgb_to_oklch(15, 118, 110)
+print(f"Lightness: {l:.4f}, Chroma: {c:.4f}, Hue: {h:.2f}°")
+# => Lightness: 0.4851, Chroma: 0.0882, Hue: 184.21°
+```
+
+#### `oklch_to_rgb(l_val: float, c_val: float, h_deg: float) -> Tuple[int, int, int]`
+Converts cylindrical OKLCH coordinates back into standard 8-bit sRGB `(r, g, b)`. Output values are clamped to the displayable sRGB gamut ($[0, 255]$).
+
+```python
+from sunasty_color_math import oklch_to_rgb, rgb_to_hex
+
+r, g, b = oklch_to_rgb(0.4851, 0.0882, 184.21)
+print(rgb_to_hex(r, g, b))
+# => "#0f766e"
+```
+
+---
+
+### 4. WCAG 2.1 Contrast & Accessibility
+
+#### `relative_luminance(r: int, g: int, b: int) -> float`
+Calculates the WCAG 2.1 relative luminance of an sRGB color ($0.0$ for darkest black to $1.0$ for lightest white) using ITU-R BT.709 coefficients:
+
+$$Y = 0.2126 \cdot R_{\text{lin}} + 0.7152 \cdot G_{\text{lin}} + 0.0722 \cdot B_{\text{lin}}$$
+
+```python
+from sunasty_color_math import relative_luminance
+
+lum = relative_luminance(15, 118, 110)
+print(f"Relative luminance: {lum:.4f}")
+```
+
+#### `contrast_ratio(color_a: Tuple[int, int, int], color_b: Tuple[int, int, int]) -> float`
+Calculates the WCAG 2.1 contrast ratio between two sRGB tuples $(1.0 \le \text{ratio} \le 21.0)$:
+
+$$\text{Ratio} = \frac{L_1 + 0.05}{L_2 + 0.05} \quad (L_1 \ge L_2)$$
+
+Returns the ratio rounded to 2 decimal places.
+
+```python
+from sunasty_color_math import hex_to_rgb, contrast_ratio
+
+fg = hex_to_rgb("#0F766E")
+bg = hex_to_rgb("#FFFFFF")
+
+ratio = contrast_ratio(fg, bg)
+print(f"Contrast ratio: {ratio}:1")
+# => Contrast ratio: 5.61:1
+```
+
+#### `check_wcag(contrast: float) -> Dict[str, Any]`
+Evaluates a contrast ratio against WCAG 2.1 AA and AAA thresholds for normal and large text.
+
+Returns a dictionary:
+```python
+{
+    "ratio": 5.61,
+    "aa_normal": True,   # >= 4.5
+    "aa_large": True,    # >= 3.0
+    "aaa_normal": False, # >= 7.0
+    "aaa_large": True    # >= 4.5
+}
+```
+
+---
+
+## Practical Examples
+
+### Automated Batch WCAG Verification
+
+```python
+from sunasty_color_math import hex_to_rgb, contrast_ratio, check_wcag
+
+pairs = [
+    ("#0F766E", "#FFFFFF", "Primary Teal on White"),
+    ("#94A3B8", "#FFFFFF", "Muted Gray on White"),
+    ("#1E293B", "#F8FAFC", "Slate Dark on Slate Light"),
+]
+
+for fg_hex, bg_hex, label in pairs:
+    fg = hex_to_rgb(fg_hex)
+    bg = hex_to_rgb(bg_hex)
+    ratio = contrast_ratio(fg, bg)
+    report = check_wcag(ratio)
+    
+    status = "PASS" if report["aa_normal"] else "FAIL"
+    print(f"[{status}] {label}: {ratio}:1 (AA: {report['aa_normal']}, AAA: {report['aaa_normal']})")
+```
+
+### Lightness Binary Search for Accessible Palette
+
+```python
+from sunasty_color_math import hex_to_rgb, rgb_to_hex, rgb_to_oklch, oklch_to_rgb, contrast_ratio
+
+def make_accessible(fg_hex: str, bg_hex: str, target: float = 4.5) -> str:
+    fg = hex_to_rgb(fg_hex)
+    bg = hex_to_rgb(bg_hex)
+    
+    if contrast_ratio(fg, bg) >= target:
+        return fg_hex
+        
+    l, c, h = rgb_to_oklch(*fg)
+    bg_l, _, _ = rgb_to_oklch(*bg)
+    
+    # Decide direction: darken if background is light, lighten if dark
+    darken = bg_l > 0.5
+    low, high = (0.0, l) if darken else (l, 1.0)
+    
+    best_hex = fg_hex
+    for _ in range(16):  # 16 binary search iterations
+        mid = (low + high) / 2.0
+        candidate_rgb = oklch_to_rgb(mid, c, h)
+        candidate_ratio = contrast_ratio(candidate_rgb, bg)
+        
+        if candidate_ratio >= target:
+            best_hex = rgb_to_hex(*candidate_rgb)
+            if darken:
+                low = mid
+            else:
+                high = mid
+        else:
+            if darken:
+                high = mid
+            else:
+                low = mid
+                
+    return best_hex
+
+print(make_accessible("#38BDF8", "#FFFFFF", 4.5))
+# Automatically outputs an accessible darker cyan while preserving hue and chroma
+```
+
+---
+
+## Unit Testing with Pytest
+
+```python
+# test_colors.py
+import pytest
+from sunasty_color_math import hex_to_rgb, rgb_to_hex, contrast_ratio, check_wcag
+
+def test_hex_conversion():
+    assert hex_to_rgb("#FFFFFF") == (255, 255, 255)
+    assert hex_to_rgb("#000") == (0, 0, 0)
+    assert rgb_to_hex(15, 118, 110) == "#0f766e"
+
+def test_wcag_black_white():
+    black = hex_to_rgb("#000000")
+    white = hex_to_rgb("#FFFFFF")
+    ratio = contrast_ratio(black, white)
+    assert ratio == 21.0
+    
+    report = check_wcag(ratio)
+    assert report["aa_normal"] is True
+    assert report["aaa_normal"] is True
+
+def test_invalid_hex():
+    with pytest.raises(ValueError):
+        hex_to_rgb("invalid")
+```
+
+---
+
+## Interactive Playground & Web Utilities
+
+Experiment with color spaces and accessibility calculations online:
+- [Sunasty Color Picker & Palette Extractor](https://sunasty.com/color-picker/)
+- [Sunasty Contrast Checker](https://sunasty.com/contrast-checker/)
+- [Sunasty Developer Suite](https://sunasty.com/dev/)
+- [Ulysan Studio](https://ulysan.fr/)
+
+---
+
+Source: https://sunasty-docs.readthedocs.io/en/latest/packages/rust-color-math/
+
+# sunasty-color-math (Rust)
+
+Official documentation for the `sunasty-color-math` crate published on [crates.io](https://crates.io/crates/sunasty-color-math). A zero-dependency, high-performance Rust library for sRGB color manipulation, IEC 61966-2-1 gamma linearization, relative luminance, and WCAG 2.1 accessibility contrast calculation.
+
+Engineered for native performance in CLI tools, WebAssembly runtimes, server-side design token processors, and rendering pipelines. Developed for the [Sunasty Color Picker](https://sunasty.com/color-picker/) and the [Sunasty Developer Utilities](https://sunasty.com/dev/).
+
+---
+
+## Package Overview
+
+- **crates.io**: [`sunasty-color-math` on crates.io](https://crates.io/crates/sunasty-color-math)
+- **API Docs**: [docs.rs/sunasty-color-math](https://docs.rs/sunasty-color-math)
+- **Source Code**: [GitHub sunasty-labs/color-math-rs](https://github.com/sunasty-labs/color-math-rs)
+- **License**: MIT
+- **Dependencies**: 0 external dependencies (pure standard library)
+- **Edition**: Rust 2021
+
+---
+
+## Installation
+
+Add to your `Cargo.toml`:
+
+```toml
+[dependencies]
+sunasty-color-math = "1.0.0"
+```
+
+Or install via the `cargo` command line:
+
+```bash
+cargo add sunasty-color-math
+```
+
+---
+
+## Complete API Reference
+
+### 1. `Rgb` Struct
+
+Represents an 8-bit sRGB color tuple with `Copy` and `Eq` semantics.
+
+```rust
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Rgb {
+    pub r: u8,
+    pub g: u8,
+    pub b: u8,
+}
+```
+
+#### `Rgb::new(r: u8, g: u8, b: u8) -> Self`
+Constant constructor creating a new `Rgb` instance.
+
+```rust
+use sunasty_color_math::Rgb;
+
+const BRAND_TEAL: Rgb = Rgb::new(15, 118, 110);
+```
+
+#### `Rgb::from_hex(hex: &str) -> Result<Self, &'static str>`
+Parses a 3-character (`#fff` or `fff`) or 6-character (`#0f766e` or `0f766e`) hexadecimal color string. Automatically trims whitespace and leading `#`.
+
+Returns `Err("Invalid hex length")` or `Err("Invalid hex characters")` on failure.
+
+```rust
+use sunasty_color_math::Rgb;
+
+let color = Rgb::from_hex("#0F766E").expect("valid hex");
+assert_eq!(color, Rgb::new(15, 118, 110));
+```
+
+#### `Rgb::to_hex(&self) -> String`
+Formats the color into a lowercase 6-character hex string with `#`.
+
+```rust
+use sunasty_color_math::Rgb;
+
+let color = Rgb::new(15, 118, 110);
+assert_eq!(color.to_hex(), "#0f766e");
+```
+
+---
+
+### 2. Linearization & Luminance
+
+#### `Rgb::linearize(val: u8) -> f64`
+Transforms an 8-bit sRGB channel integer ($0 \le v \le 255$) into a linear light intensity value ($0.0 \le L \le 1.0$) based on IEC 61966-2-1:
+
+$$\text{linear}(V) = \begin{cases} \frac{V}{12.92} & \text{if } V \le 0.04045 \\ \left(\frac{V + 0.055}{1.055}\right)^{2.4} & \text{if } V > 0.04045 \end{cases}$$
+
+```rust
+use sunasty_color_math::Rgb;
+
+let lin = Rgb::linearize(118);
+println!("Linear green: {:.4}", lin);
+// => Linear green: 0.1784
+```
+
+#### `Rgb::relative_luminance(&self) -> f64`
+Computes the WCAG 2.1 relative luminance ($0.0 \le Y \le 1.0$) using standard ITU-R BT.709 spectral weights:
+
+$$Y = 0.2126 \cdot R_{\text{lin}} + 0.7152 \cdot G_{\text{lin}} + 0.0722 \cdot B_{\text{lin}}$$
+
+```rust
+use sunasty_color_math::Rgb;
+
+let color = Rgb::new(15, 118, 110);
+println!("Luminance: {:.4}", color.relative_luminance());
+```
+
+---
+
+### 3. Contrast Calculation & Conformance
+
+#### `Rgb::contrast_ratio(&self, other: &Self) -> f64`
+Calculates the WCAG 2.1 contrast ratio between two colors ($1.0 \le \text{ratio} \le 21.0$). Automatically identifies the lighter and darker color:
+
+$$\text{Ratio} = \frac{L_1 + 0.05}{L_2 + 0.05} \quad (L_1 \ge L_2)$$
+
+Returns the contrast ratio rounded to 2 decimal places.
+
+```rust
+use sunasty_color_math::Rgb;
+
+let fg = Rgb::from_hex("#0F766E").unwrap();
+let bg = Rgb::from_hex("#FFFFFF").unwrap();
+
+let ratio = fg.contrast_ratio(&bg);
+println!("Contrast ratio: {}:1", ratio);
+// => Contrast ratio: 5.61:1
+```
+
+#### `WcagConformance` Struct
+
+Holds the full evaluation report for WCAG 2.1 AA and AAA conformance:
+
+```rust
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct WcagConformance {
+    pub ratio: f64,
+    pub aa_normal: bool,  // >= 4.5
+    pub aa_large: bool,   // >= 3.0
+    pub aaa_normal: bool, // >= 7.0
+    pub aaa_large: bool,  // >= 4.5
+}
+```
+
+#### `WcagConformance::evaluate(ratio: f64) -> Self`
+Evaluates a calculated contrast ratio against WCAG thresholds.
+
+```rust
+use sunasty_color_math::{Rgb, WcagConformance};
+
+let fg = Rgb::from_hex("#0F766E").unwrap();
+let bg = Rgb::from_hex("#FFFFFF").unwrap();
+
+let conf = WcagConformance::evaluate(fg.contrast_ratio(&bg));
+println!("Meets AA normal text: {}", conf.aa_normal);
+println!("Meets AAA normal text: {}", conf.aaa_normal);
+```
+
+---
+
+## Complete Example
+
+```rust
+use sunasty_color_math::{Rgb, WcagConformance};
+
+fn main() {
+    let text = Rgb::from_hex("#0f766e").expect("valid hex");
+    let background = Rgb::new(255, 255, 255);
+
+    let ratio = text.contrast_ratio(&background);
+    let report = WcagConformance::evaluate(ratio);
+
+    println!("Background: {}", background.to_hex());
+    println!("Text:       {}", text.to_hex());
+    println!("Contrast:   {}:1", report.ratio);
+    println!("WCAG AA:    {}", if report.aa_normal { "PASS" } else { "FAIL" });
+    println!("WCAG AAA:   {}", if report.aaa_normal { "PASS" } else { "FAIL" });
+}
+```
+
+---
+
+## Unit Testing with `cargo test`
+
+```rust
+#[cfg(test)]
+mod tests {
+    use sunasty_color_math::{Rgb, WcagConformance};
+
+    #[test]
+    fn test_perfect_contrast() {
+        let black = Rgb::new(0, 0, 0);
+        let white = Rgb::new(255, 255, 255);
+        let ratio = black.contrast_ratio(&white);
+
+        assert!((ratio - 21.0).abs() < 0.05);
+
+        let conf = WcagConformance::evaluate(ratio);
+        assert!(conf.aa_normal);
+        assert!(conf.aaa_normal);
+    }
+
+    #[test]
+    fn test_hex_normalization() {
+        let short = Rgb::from_hex("fff").unwrap();
+        let full = Rgb::from_hex("#ffffff").unwrap();
+        assert_eq!(short, full);
+        assert_eq!(full.to_hex(), "#ffffff");
+    }
+}
+```
+
+---
+
+## Online Playground & Utilities
+
+Explore color science and browser-side accessibility tools:
+- [Sunasty Color Picker](https://sunasty.com/color-picker/)
+- [Sunasty Contrast Checker](https://sunasty.com/contrast-checker/)
+- [Sunasty Developer Utilities](https://sunasty.com/dev/)
+- [Ulysan Studio](https://ulysan.fr/)
+
+---
+
+Source: https://sunasty-docs.readthedocs.io/en/latest/packages/go-color-math/
+
+# sunasty-color-math-go (Go)
+
+Official documentation for the `github.com/sunasty-labs/color-math-go` package. A zero-dependency Go module for sRGB and OKLCH color space conversions, relative luminance calculation, and WCAG 2.1 accessibility contrast verification.
+
+Engineered for high-throughput microservices, CLI applications, automated accessibility linters, and design token pipelines. Developed for the [Sunasty Color Picker](https://sunasty.com/color-picker/) and the [Sunasty Developer Utilities](https://sunasty.com/dev/).
+
+---
+
+## Package Overview
+
+- **Go Package**: `github.com/sunasty-labs/color-math-go`
+- **Documentation**: [pkg.go.dev/github.com/sunasty-labs/color-math-go](https://pkg.go.dev/github.com/sunasty-labs/color-math-go)
+- **Source Code**: [GitHub sunasty-labs/color-math-go](https://github.com/sunasty-labs/color-math-go)
+- **License**: MIT
+- **Dependencies**: 0 external dependencies (Go standard library only)
+- **Go Version**: `>= 1.21`
+
+---
+
+## Installation
+
+```bash
+go get github.com/sunasty-labs/color-math-go
+```
+
+Import in your Go files:
+
+```go
+import "github.com/sunasty-labs/color-math-go"
+```
+
+---
+
+## Complete API Reference
+
+### 1. Data Structures
+
+#### `type RGB struct`
+Represents an 8-bit sRGB color tuple.
+
+```go
+type RGB struct {
+    R uint8
+    G uint8
+    B uint8
+}
+```
+
+#### `type OKLCH struct`
+Represents a cylindrical OKLCH color coordinate.
+
+```go
+type OKLCH struct {
+    L float64 // Lightness [0.0, 1.0]
+    C float64 // Chroma [0.0, ~0.4]
+    H float64 // Hue in degrees [0.0, 360.0)
+}
+```
+
+#### `type WCAGConformance struct`
+Holds conformance flags for WCAG 2.1 criteria, with built-in JSON tags.
+
+```go
+type WCAGConformance struct {
+    Ratio     float64 `json:"ratio"`
+    AANormal  bool    `json:"aa_normal"`
+    AALarge   bool    `json:"aa_large"`
+    AAANormal bool    `json:"aaa_normal"`
+    AAALarge  bool    `json:"aaa_large"`
+}
+```
+
+---
+
+### 2. Color Parsing & Formatting
+
+#### `ParseHex(hexStr string) (RGB, error)`
+Parses a 3-character (`#fff` or `fff`) or 6-character (`#0f766e` or `0f766e`) hexadecimal color string. Strips leading `#` and whitespace.
+
+```go
+package main
+
+import (
+    "fmt"
+    "github.com/sunasty-labs/color-math-go"
+)
+
+func main() {
+    color, err := colormath.ParseHex("#0F766E")
+    if err != nil {
+        panic(err)
+    }
+    fmt.Printf("RGB: (%d, %d, %d)\n", color.R, color.G, color.B)
+    // => RGB: (15, 118, 110)
+}
+```
+
+#### `(c RGB) ToHex() string`
+Formats an `RGB` struct as a lowercase 6-digit hex string prefixed with `#`.
+
+```go
+c := colormath.RGB{R: 15, G: 118, B: 110}
+fmt.Println(c.ToHex())
+// => "#0f766e"
+```
+
+---
+
+### 3. Gamma Linearization & Relative Luminance
+
+#### `Linearize(val uint8) float64`
+Applies the IEC 61966-2-1 inverse transfer function to transform an 8-bit sRGB channel into linear light intensity:
+
+$$\text{linear}(V) = \begin{cases} \frac{V}{12.92} & \text{if } V \le 0.04045 \\ \left(\frac{V + 0.055}{1.055}\right)^{2.4} & \text{if } V > 0.04045 \end{cases}$$
+
+```go
+lin := colormath.Linearize(118)
+fmt.Printf("Linear: %.4f\n", lin)
+// => Linear: 0.1784
+```
+
+#### `RelativeLuminance(c RGB) float64`
+Calculates the WCAG 2.1 relative luminance using ITU-R BT.709 coefficients:
+
+$$Y = 0.2126 \cdot R_{\text{lin}} + 0.7152 \cdot G_{\text{lin}} + 0.0722 \cdot B_{\text{lin}}$$
+
+```go
+c := colormath.RGB{R: 15, G: 118, B: 110}
+lum := colormath.RelativeLuminance(c)
+fmt.Printf("Relative luminance: %.4f\n", lum)
+```
+
+---
+
+### 4. WCAG 2.1 Contrast Calculation
+
+#### `ContrastRatio(a, b RGB) float64`
+Calculates the exact contrast ratio between two sRGB colors $(1.0 \le \text{ratio} \le 21.0)$. Automatically determines the lighter and darker luminance:
+
+$$\text{Ratio} = \frac{L_1 + 0.05}{L_2 + 0.05} \quad (L_1 \ge L_2)$$
+
+Returns the contrast ratio rounded to 2 decimal places.
+
+```go
+fg, _ := colormath.ParseHex("#0F766E")
+bg, _ := colormath.ParseHex("#FFFFFF")
+
+ratio := colormath.ContrastRatio(fg, bg)
+fmt.Printf("Contrast: %.2f:1\n", ratio)
+// => Contrast: 5.61:1
+```
+
+#### `CheckWCAG(ratio float64) WCAGConformance`
+Evaluates a contrast ratio against WCAG 2.1 AA and AAA thresholds:
+- Normal text AA: $\ge 4.5$
+- Large text AA: $\ge 3.0$
+- Normal text AAA: $\ge 7.0$
+- Large text AAA: $\ge 4.5$
+
+```go
+conf := colormath.CheckWCAG(ratio)
+fmt.Printf("Passes AA Normal: %t\n", conf.AANormal)
+fmt.Printf("Passes AAA Normal: %t\n", conf.AAANormal)
+```
+
+---
+
+## Practical Example: HTTP Handler for Contrast Audits
+
+```go
+package main
+
+import (
+    "encoding/json"
+    "net/http"
+    "github.com/sunasty-labs/color-math-go"
+)
+
+type AuditRequest struct {
+    Foreground string `json:"foreground"`
+    Background string `json:"background"`
+}
+
+func handleAudit(w http.ResponseWriter, r *http.Request) {
+    var req AuditRequest
+    if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+        http.Error(w, err.Error(), http.StatusBadRequest)
+        return
+    }
+
+    fg, err := colormath.ParseHex(req.Foreground)
+    if err != nil {
+        http.Error(w, "invalid foreground hex", http.StatusBadRequest)
+        return
+    }
+
+    bg, err := colormath.ParseHex(req.Background)
+    if err != nil {
+        http.Error(w, "invalid background hex", http.StatusBadRequest)
+        return
+    }
+
+    ratio := colormath.ContrastRatio(fg, bg)
+    report := colormath.CheckWCAG(ratio)
+
+    w.Header().Set("Content-Type", "application/json")
+    json.NewEncoder(w).Encode(report)
+}
+
+func main() {
+    http.HandleFunc("/api/contrast", handleAudit)
+    http.ListenAndServe(":8080", nil)
+}
+```
+
+---
+
+## Unit Testing with `go test`
+
+```go
+// colormath_test.go
+package main
+
+import (
+    "testing"
+    "github.com/sunasty-labs/color-math-go"
+)
+
+func TestContrastCalculation(t *testing.T) {
+    white := colormath.RGB{R: 255, G: 255, B: 255}
+    black := colormath.RGB{R: 0, G: 0, B: 0}
+
+    ratio := colormath.ContrastRatio(white, black)
+    if ratio != 21.0 {
+        t.Fatalf("expected 21.0, got %f", ratio)
+    }
+
+    conf := colormath.CheckWCAG(ratio)
+    if !conf.AANormal || !conf.AAANormal {
+        t.Fatalf("expected pass for AA and AAA, got %+v", conf)
+    }
+}
+
+func TestHexParsing(t *testing.T) {
+    c, err := colormath.ParseHex("#0f766e")
+    if err != nil {
+        t.Fatalf("unexpected error: %v", err)
+    }
+    if c.R != 15 || c.G != 118 || c.B != 110 {
+        t.Fatalf("mismatched RGB channels: %+v", c)
+    }
+    if c.ToHex() != "#0f766e" {
+        t.Fatalf("expected #0f766e, got %s", c.ToHex())
+    }
+}
+```
+
+---
+
+## Online Playground & Utilities
+
+Explore color tools in the browser:
+- [Sunasty Color Picker](https://sunasty.com/color-picker/)
+- [Sunasty Contrast Checker](https://sunasty.com/contrast-checker/)
+- [Sunasty Developer Utilities](https://sunasty.com/dev/)
+- [Ulysan Studio](https://ulysan.fr/)
+
+---
+
+Source: https://sunasty-docs.readthedocs.io/en/latest/packages/php-color-math/
+
+# sunasty/color-math (PHP)
+
+Official documentation for the `sunasty/color-math` Composer package published on [Packagist](https://packagist.org/packages/sunasty/color-math). A zero-dependency PHP 8.1+ library for sRGB hex parsing, IEC 61966-2-1 gamma linearization, relative luminance, and WCAG 2.1 contrast calculation.
+
+Engineered for server-side template engines (Blade, Twig), CMS accessibility audits (WordPress, Drupal), and automated design system token generators. Developed for the [Sunasty Color Picker](https://sunasty.com/color-picker/) and the [Sunasty Developer Utilities](https://sunasty.com/dev/).
+
+---
+
+## Package Overview
+
+- **Packagist**: [`sunasty/color-math` on Packagist](https://packagist.org/packages/sunasty/color-math)
+- **Source Code**: [GitHub sunasty-labs/color-math-php](https://github.com/sunasty-labs/color-math-php)
+- **License**: MIT
+- **Dependencies**: 0 external dependencies
+- **PHP Requirements**: PHP `>= 8.1` (supports PHP 8.1, 8.2, 8.3, 8.4)
+- **PSR-4 Autoloading**: `Sunasty\ColorMath\` mapped to `src/`
+
+---
+
+## Installation
+
+```bash
+composer require sunasty/color-math
+```
+
+---
+
+## Complete API Reference
+
+All methods are static members of the `Sunasty\ColorMath\ColorMath` class.
+
+### 1. Hex and RGB Conversions
+
+#### `ColorMath::hexToRgb(string $hex): array{0: int, 1: int, 2: int}`
+Parses a 3-character (`#fff` or `fff`) or 6-character (`#0f766e` or `0f766e`) hexadecimal color string. Automatically trims whitespace and leading `#`.
+
+Returns an indexed 3-element integer array `[red, green, blue]` in $[0, 255]$.
+
+Throws `\InvalidArgumentException` if the hex string is malformed.
+
+```php
+use Sunasty\ColorMath\ColorMath;
+
+[$r, $g, $b] = ColorMath::hexToRgb('#0F766E');
+echo "R: $r, G: $g, B: $b\n";
+// => R: 15, G: 118, B: 110
+```
+
+#### `ColorMath::rgbToHex(int $r, int $g, int $b): string`
+Formats 8-bit integer RGB channels into a lowercase 6-digit hex string with leading `#`. Channels are automatically clamped to $[0, 255]$.
+
+```php
+use Sunasty\ColorMath\ColorMath;
+
+$hex = ColorMath::rgbToHex(15, 118, 110);
+echo $hex;
+// => "#0f766e"
+```
+
+---
+
+### 2. Gamma Linearization & Luminance
+
+#### `ColorMath::linearize(float $channel8bit): float`
+Converts an 8-bit sRGB color channel value ($0 \le c \le 255$) into a linear light intensity value ($0.0 \le L \le 1.0$) based on the official IEC 61966-2-1 specification:
+
+$$\text{linear}(V) = \begin{cases} \frac{V}{12.92} & \text{if } V \le 0.04045 \\ \left(\frac{V + 0.055}{1.055}\right)^{2.4} & \text{if } V > 0.04045 \end{cases}$$
+
+```php
+use Sunasty\ColorMath\ColorMath;
+
+$lin = ColorMath::linearize(118);
+echo round($lin, 4);
+// => 0.1784
+```
+
+#### `ColorMath::relativeLuminance(int $r, int $g, int $b): float`
+Calculates the WCAG 2.1 relative luminance ($0.0 \le Y \le 1.0$) using standard ITU-R BT.709 spectral weights:
+
+$$Y = 0.2126 \cdot R_{\text{lin}} + 0.7152 \cdot G_{\text{lin}} + 0.0722 \cdot B_{\text{lin}}$$
+
+```php
+use Sunasty\ColorMath\ColorMath;
+
+$lum = ColorMath::relativeLuminance(15, 118, 110);
+echo round($lum, 4);
+```
+
+---
+
+### 3. Contrast Ratio & WCAG Evaluation
+
+#### `ColorMath::contrastRatio(array $colorA, array $colorB): float`
+Computes the WCAG 2.1 contrast ratio between two `[r, g, b]` arrays ($1.0 \le \text{ratio} \le 21.0$). Automatically orders the lighter and darker luminance:
+
+$$\text{Ratio} = \frac{L_1 + 0.05}{L_2 + 0.05} \quad (L_1 \ge L_2)$$
+
+Returns the contrast ratio rounded to 2 decimal places.
+
+```php
+use Sunasty\ColorMath\ColorMath;
+
+$fg = ColorMath::hexToRgb('#0F766E');
+$bg = ColorMath::hexToRgb('#FFFFFF');
+
+$ratio = ColorMath::contrastRatio($fg, $bg);
+echo "Contrast ratio: {$ratio}:1\n";
+// => Contrast ratio: 5.61:1
+```
+
+#### `ColorMath::checkWcag(float $contrast): array`
+Evaluates a contrast ratio against WCAG 2.1 AA and AAA thresholds.
+
+Returns an associative array:
+```php
+[
+    'ratio' => 5.61,
+    'aa_normal' => true,   // >= 4.5
+    'aa_large' => true,    // >= 3.0
+    'aaa_normal' => false, // >= 7.0
+    'aaa_large' => true,   // >= 4.5
+]
+```
+
+```php
+use Sunasty\ColorMath\ColorMath;
+
+$report = ColorMath::checkWcag($ratio);
+if (!$report['aa_normal']) {
+    throw new \Exception('Foreground color does not satisfy WCAG AA contrast.');
+}
+```
+
+---
+
+## Framework Integration Examples
+
+### Blade / Laravel View Helper
+
+```php
+namespace App\Support;
+
+use Sunasty\ColorMath\ColorMath;
+
+class PaletteHelper
+{
+    public static function getAccessibleTextColor(string $bgHex): string
+    {
+        $bg = ColorMath::hexToRgb($bgHex);
+        $white = [255, 255, 255];
+        $dark = [17, 24, 39]; // Gray 900
+
+        $contrastWhite = ColorMath::contrastRatio($bg, $white);
+        $contrastDark = ColorMath::contrastRatio($bg, $dark);
+
+        return $contrastWhite >= $contrastDark ? '#ffffff' : '#111827';
+    }
+}
+```
+
+In your Blade template:
+
+```blade
+<div style="background-color: {{ $badgeColor }}; color: {{ \App\Support\PaletteHelper::getAccessibleTextColor($badgeColor) }};">
+    {{ $badgeLabel }}
+</div>
+```
+
+---
+
+## Unit Testing with PHPUnit
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace Tests;
+
+use PHPUnit\Framework\TestCase;
+use Sunasty\ColorMath\ColorMath;
+
+final class ColorMathTest extends TestCase
+{
+    public function testPerfectContrast(): void
+    {
+        $white = ColorMath::hexToRgb('#ffffff');
+        $black = ColorMath::hexToRgb('#000000');
+
+        $ratio = ColorMath::contrastRatio($white, $black);
+        $this->assertEquals(21.0, $ratio);
+
+        $report = ColorMath::checkWcag($ratio);
+        $this->assertTrue($report['aa_normal']);
+        $this->assertTrue($report['aaa_normal']);
+    }
+
+    public function testHexShorthand(): void
+    {
+        $this->assertSame([255, 255, 255], ColorMath::hexToRgb('#fff'));
+        $this->assertSame('#ffffff', ColorMath::rgbToHex(255, 255, 255));
+    }
+}
+```
+
+---
+
+## Online Playground & Utilities
+
+Explore color tools in the browser:
+- [Sunasty Color Picker](https://sunasty.com/color-picker/)
+- [Sunasty Contrast Checker](https://sunasty.com/contrast-checker/)
+- [Sunasty Developer Utilities](https://sunasty.com/dev/)
+- [Ulysan Studio](https://ulysan.fr/)
+
+---
+
+Source: https://sunasty-docs.readthedocs.io/en/latest/ecosystem/
+
+# Sunasty Ecosystem & Registries
+
+The Sunasty Labs open-source ecosystem provides zero-dependency MIT libraries, Manifest V3 browser extensions, developer documentation, and agent skills powering [sunasty.com](https://sunasty.com/).
+
+---
+
+## Package Registries
+
+All core mathematical, forensic, parsing, redaction, and barcode engines are open-sourced under the MIT license under [`github.com/sunasty-labs`](https://github.com/sunasty-labs):
+
+| Platform | Package Identifier | Direct Link | Notes / Docs |
+| :--- | :--- | :--- | :--- |
+| **npm (EN 16931 / Factur-X)** | `en16931-parser` | [npmjs.com/package/en16931-parser](https://www.npmjs.com/package/en16931-parser) | [API Reference](packages/javascript-en16931-parser.md) · [Web Tool](https://sunasty.com/einvoice-viewer/) |
+| **npm (PII Scrubber)** | `pii-scrub` | [npmjs.com/package/pii-scrub](https://www.npmjs.com/package/pii-scrub) | [API Reference](packages/javascript-pii-scrub.md) · [Web Tool](https://sunasty.com/pii-redactor/) |
+| **npm (Email Forensics)** | `email-header-forensics` | [npmjs.com/package/email-header-forensics](https://www.npmjs.com/package/email-header-forensics) | [API Reference](packages/javascript-email-header-forensics.md) · [Web Tool](https://sunasty.com/email-header-analyzer/) |
+| **npm (ASN.1 & PKI)** | `asn1-pki` | [npmjs.com/package/asn1-pki](https://www.npmjs.com/package/asn1-pki) | [API Reference](packages/javascript-asn1-pki.md) · [Web Tool](https://sunasty.com/csr-decoder/) |
+| **npm / JSR (HAR Sanitizer)** | `har-clean` · `@sunasty/har-sanitizer` | [npmjs.com/package/har-clean](https://www.npmjs.com/package/har-clean) · [jsr.io/@sunasty/har-sanitizer](https://jsr.io/@sunasty/har-sanitizer) | [API Reference](packages/javascript-har-sanitizer.md) · [Technical Note](https://bsulyan.github.io/notes/client-side-har-sanitization/) |
+| **npm / JSR (Tournament Math)** | `swiss-math` · `@sunasty/tournament-math` | [npmjs.com/package/swiss-math](https://www.npmjs.com/package/swiss-math) · [jsr.io/@sunasty/tournament-math](https://jsr.io/@sunasty/tournament-math) | [API Reference](packages/javascript-tournament-math.md) · [Technical Note](https://bsulyan.github.io/notes/swiss-tournament-tiebreak-math/) |
+| **npm / JSR (Code 128 SVG)** | `barcode128-svg` · `@sunasty/code128-svg` | [npmjs.com/package/barcode128-svg](https://www.npmjs.com/package/barcode128-svg) · [jsr.io/@sunasty/code128-svg](https://jsr.io/@sunasty/code128-svg) | [API Reference](packages/javascript-code128-svg.md) · [Technical Note](https://bsulyan.github.io/notes/code128-vector-svg-encoding/) |
+| **npm / JSR (Color Math)** | `oklch-wcag` · `@sunasty/color-math` | [npmjs.com/package/oklch-wcag](https://www.npmjs.com/package/oklch-wcag) · [jsr.io/@sunasty/color-math](https://jsr.io/@sunasty/color-math) | [API Reference](packages/javascript-color-math.md) · [Web Tool](https://sunasty.com/color-picker/) |
+| **npm / JSR (QR Payloads)** | `qr-payload-parser` · `@sunasty/qr-payload` | [npmjs.com/package/qr-payload-parser](https://www.npmjs.com/package/qr-payload-parser) · [jsr.io/@sunasty/qr-payload](https://jsr.io/@sunasty/qr-payload) | [API Reference](packages/javascript-qr-payload.md) · [Web Tool](https://sunasty.com/qr-scan/) |
+| **pub.dev (Dart / Flutter)** | `sunasty_color_math` | [pub.dev/packages/sunasty_color_math](https://pub.dev/packages/sunasty_color_math) | [Dart Guide](packages/dart-color-math.md) |
+| **PyPI (Python)** | `sunasty-color-math` | [pypi.org/project/sunasty-color-math/](https://pypi.org/project/sunasty-color-math/) | [Python Guide](packages/python-color-math.md) |
+| **crates.io (Rust)** | `sunasty-color-math` | [crates.io/crates/sunasty-color-math](https://crates.io/crates/sunasty-color-math) | [docs.rs/sunasty-color-math](https://docs.rs/sunasty-color-math/latest/sunasty_color_math/) |
+| **Go Modules** | `github.com/sunasty-labs/color-math-go` | [pkg.go.dev/github.com/sunasty-labs/color-math-go](https://pkg.go.dev/github.com/sunasty-labs/color-math-go) | [Go Guide](packages/go-color-math.md) |
+| **Packagist (PHP)** | `sunasty/color-math` | [packagist.org/packages/sunasty/color-math](https://packagist.org/packages/sunasty/color-math) | [PHP Guide](packages/php-color-math.md) |
+| **Agent Skills (`agentskills.io`)** | `sunasty-labs/skills` | [github.com/sunasty-labs/skills](https://github.com/sunasty-labs/skills) | `npx skills add sunasty-labs/skills` |
+| **Read the Docs** | `sunasty-docs` | [sunasty-docs.readthedocs.io/en/latest/](https://sunasty-docs.readthedocs.io/en/latest/) | [llms.txt](https://sunasty-docs.readthedocs.io/en/latest/llms.txt) |
+
+---
+
+## Browser Extensions (Manifest V3)
+
+Engineered for Chrome, Firefox, and Edge with zero external network requests:
+
+- **[Sunasty QR Code Scanner & Generator](https://github.com/sunasty-labs/qr-scanner)**: Capture visible tabs, scan multi-QR codes with overlapping canvas tiles, and generate vector codes:
+  - [Chrome Web Store](https://chromewebstore.google.com/detail/sunasty-qr-code-scanner-g/fbiighpklpogdbnhdapbiijcadhlijcb)
+  - [Firefox Add-ons (AMO)](https://addons.mozilla.org/en-US/firefox/addon/sunasty-qr-code-scanner-genera/) ([FR](https://addons.mozilla.org/fr/firefox/addon/sunasty-qr-code-scanner-genera/))
+  - [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/sunasty-qr-code-scanner-generator/npbppaegpbeefpfaffjgphjecmgbngab)
+- **[Sunasty Color Picker & OKLCH Eyedropper](https://github.com/sunasty-labs/color-picker)**: Pick screen pixels, convert sRGB to OKLCH, and test WCAG 2.1 contrast live:
+  - [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/jcjfhbbmbnehefadhmhhegoccbdcfkgm)
+
+---
+
+## Authorship & Governance
+
+Developed and maintained by **Bastien Sulyan** at **[Ulysan Studio](https://ulysan.fr/)** (Strasbourg, France). Engineering notes are published at [bsulyan.github.io](https://bsulyan.github.io/) and [dev.to/bsulyan](https://dev.to/bsulyan).
+
+Governance templates (`CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`) live in [sunasty-labs/.github](https://github.com/sunasty-labs/.github).
+
+---

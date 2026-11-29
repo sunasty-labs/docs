@@ -1,0 +1,42 @@
+# Sunasty Labs Documentation
+
+> Zero-dependency MIT libraries, TypeScript/ESM parsers, CLIs, multi-language color math ports, and client-side browser architecture powering sunasty.com.
+
+Canonical documentation index for Sunasty Labs open-source packages and architecture guides.
+
+## Packages
+
+- [en16931-parser (TypeScript / JavaScript)](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-en16931-parser/)
+- [pii-scrub (TypeScript / JavaScript)](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-pii-scrub/)
+- [email-header-forensics (TypeScript / JavaScript)](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-email-header-forensics/)
+- [asn1-pki (TypeScript / JavaScript)](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-asn1-pki/)
+- [har-clean (TypeScript / JavaScript)](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-har-sanitizer/)
+- [swiss-math (TypeScript / JavaScript)](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-tournament-math/)
+- [barcode128-svg (TypeScript / JavaScript)](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-code128-svg/)
+- [oklch-wcag (`@sunasty/color-math` on JSR)](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-color-math/)
+- [qr-payload-parser (`@sunasty/qr-payload` on JSR)](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-qr-payload/)
+- [sunasty_color_math (Dart & Flutter)](https://sunasty-docs.readthedocs.io/en/latest/packages/dart-color-math/)
+- [sunasty-color-math (Python)](https://sunasty-docs.readthedocs.io/en/latest/packages/python-color-math/)
+- [sunasty-color-math (Rust)](https://sunasty-docs.readthedocs.io/en/latest/packages/rust-color-math/)
+- [sunasty-color-math-go (Go)](https://sunasty-docs.readthedocs.io/en/latest/packages/go-color-math/)
+- [sunasty/color-math (PHP)](https://sunasty-docs.readthedocs.io/en/latest/packages/php-color-math/)
+
+## Architecture & Standards Guides
+
+- [Color Mathematics & Accessibility Concepts](https://sunasty-docs.readthedocs.io/en/latest/color-math/concepts/)
+- [Multi-Language Quickstart](https://sunasty-docs.readthedocs.io/en/latest/color-math/quickstart/)
+- [OKLCH Accessible Palette Generation](https://sunasty-docs.readthedocs.io/en/latest/color-math/oklch-palettes/)
+- [QR Code Payload Schemas](https://sunasty-docs.readthedocs.io/en/latest/qr/payload-schemas/)
+- [Client-Side TOTP 2FA Code Generation](https://sunasty-docs.readthedocs.io/en/latest/qr/totp-generation/)
+- [Multi-Scale Canvas QR Decoding](https://sunasty-docs.readthedocs.io/en/latest/qr/canvas-decoding/)
+- [Client-Side PDF Architecture](https://sunasty-docs.readthedocs.io/en/latest/architecture/pdf-engine/)
+- [EXIF, GPS & C2PA Metadata Sanitization](https://sunasty-docs.readthedocs.io/en/latest/architecture/metadata-privacy/)
+- [WebAssembly Audio Processing](https://sunasty-docs.readthedocs.io/en/latest/architecture/audio-processing/)
+
+## Optional
+
+- [Sunasty Labs Developer Documentation](https://sunasty-docs.readthedocs.io/en/latest/)
+- [Sunasty Ecosystem & Registries](https://sunasty-docs.readthedocs.io/en/latest/ecosystem/)
+- [Full Single-File Reference (llms-full.txt)](https://sunasty-docs.readthedocs.io/en/latest/llms-full.txt)
+- [Sunasty Labs GitHub Organization](https://github.com/sunasty-labs)
+- [Sunasty Labs Agent Skills (agentskills.io)](https://github.com/sunasty-labs/skills)

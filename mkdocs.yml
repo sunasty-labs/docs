@@ -1,8 +1,9 @@
 site_name: Sunasty Developer Documentation
-site_description: Official technical documentation, architecture guides, and API references for Sunasty open-source libraries and client-side processing tools.
-site_url: https://sunasty.com/
-repo_url: https://github.com/bsulyan/sunasty-docs
-repo_name: bsulyan/sunasty-docs
+site_description: Official technical documentation, architecture guides, and API references for Sunasty Labs open-source libraries and client-side processing tools.
+site_url: !ENV [READTHEDOCS_CANONICAL_URL, "https://sunasty-docs.readthedocs.io/en/latest/"]
+repo_url: https://github.com/sunasty-labs/docs
+repo_name: sunasty-labs/docs
+edit_uri: edit/main/docs/
 
 theme:
   name: mkdocs
@@ -21,13 +22,20 @@ theme:
 nav:
   - Overview: index.md
   - "Packages by Language":
+      - "JavaScript & TypeScript (EN 16931 / Factur-X)": packages/javascript-en16931-parser.md
+      - "JavaScript & TypeScript (PII Scrub)": packages/javascript-pii-scrub.md
+      - "JavaScript & TypeScript (Email Header Forensics)": packages/javascript-email-header-forensics.md
+      - "JavaScript & TypeScript (ASN.1 / X.509 / CSR)": packages/javascript-asn1-pki.md
+      - "JavaScript & TypeScript (HAR Sanitizer)": packages/javascript-har-sanitizer.md
+      - "JavaScript & TypeScript (Tournament Math)": packages/javascript-tournament-math.md
+      - "JavaScript & TypeScript (Code 128 & GS1 Barcodes)": packages/javascript-code128-svg.md
       - "JavaScript & TypeScript (Color Math)": packages/javascript-color-math.md
+      - "JavaScript & TypeScript (QR Payload)": packages/javascript-qr-payload.md
       - "Dart & Flutter (Color Math)": packages/dart-color-math.md
       - "Python (Color Math)": packages/python-color-math.md
       - "Rust (Color Math)": packages/rust-color-math.md
       - "Go (Color Math)": packages/go-color-math.md
       - "PHP (Color Math)": packages/php-color-math.md
-      - "JavaScript & TypeScript (QR Payload)": packages/javascript-qr-payload.md
   - Color Math & Accessibility:
       - Mathematical Concepts: color-math/concepts.md
       - Multi-Language Quickstart: color-math/quickstart.md

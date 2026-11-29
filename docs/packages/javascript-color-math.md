@@ -11,7 +11,7 @@ Originally developed for the [Sunasty Color Picker](https://sunasty.com/color-pi
 - **npm Registry**: [`oklch-wcag` on npmjs.com](https://www.npmjs.com/package/oklch-wcag)
 - **JSR Registry**: [`@sunasty/color-math` on jsr.io](https://jsr.io/@sunasty/color-math)
 - **CDN (ESM)**: `https://cdn.jsdelivr.net/npm/oklch-wcag@1.0.0/+esm`
-- **Source Code**: [GitHub bsulyan/sunasty-color-math](https://github.com/bsulyan/sunasty-color-math)
+- **Source Code**: [GitHub sunasty-labs/color-math](https://github.com/sunasty-labs/color-math)
 - **License**: MIT
 - **Bundle Size**: Zero external dependencies (< 4 kB minified + gzipped)
 - **TypeScript**: First-class type definitions included (`index.d.ts`)
@@ -193,4 +193,4 @@ Test all functions interactively in your browser:
 - [Sunasty Color Picker & Palette Extractor](https://sunasty.com/color-picker/)
 - [Sunasty Contrast Checker](https://sunasty.com/contrast-checker/)
 - [Sunasty Developer Utilities](https://sunasty.com/dev/)
-- [Sunasty Color Picker Chrome Extension](https://github.com/bsulyan/sunasty-color-picker)
+- [Sunasty Color Picker Chrome Extension](https://github.com/sunasty-labs/color-picker)

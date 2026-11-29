@@ -100,4 +100,4 @@ if (totp.type === 'totp') {
 Try parsing and scanning QR codes live in your browser:
 - [Sunasty QR Code Scanner](https://sunasty.com/qr-scan/)
 - [Sunasty QR Code Generator](https://sunasty.com/qr-code/)
-- [Sunasty Chrome Extension](https://github.com/bsulyan/sunasty-qr-scanner)
+- [Sunasty Chrome Extension](https://github.com/sunasty-labs/qr-scanner)

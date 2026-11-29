@@ -123,4 +123,4 @@ export async function generateTotpCode(
 Try scanning your 2FA backup codes locally:
 - [Sunasty QR Code Scanner](https://sunasty.com/qr-scan/)
 - [Sunasty Privacy Tools](https://sunasty.com/privacy-tools/)
-- [Sunasty QR Scanner Chrome Extension](https://github.com/bsulyan/sunasty-qr-scanner)
+- [Sunasty QR Scanner Chrome Extension](https://github.com/sunasty-labs/qr-scanner)

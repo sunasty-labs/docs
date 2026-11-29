@@ -1,6 +1,6 @@
 # sunasty-color-math-go (Go)
 
-Official documentation for the `github.com/bsulyan/sunasty-color-math-go` package. A zero-dependency Go module for sRGB and OKLCH color space conversions, relative luminance calculation, and WCAG 2.1 accessibility contrast verification.
+Official documentation for the `github.com/sunasty-labs/color-math-go` package. A zero-dependency Go module for sRGB and OKLCH color space conversions, relative luminance calculation, and WCAG 2.1 accessibility contrast verification.
 
 Engineered for high-throughput microservices, CLI applications, automated accessibility linters, and design token pipelines. Developed for the [Sunasty Color Picker](https://sunasty.com/color-picker/) and the [Sunasty Developer Utilities](https://sunasty.com/dev/).
 
@@ -8,9 +8,9 @@ Engineered for high-throughput microservices, CLI applications, automated access
 
 ## Package Overview
 
-- **Go Package**: `github.com/bsulyan/sunasty-color-math-go`
-- **Documentation**: [pkg.go.dev/github.com/bsulyan/sunasty-color-math-go](https://pkg.go.dev/github.com/bsulyan/sunasty-color-math-go)
-- **Source Code**: [GitHub bsulyan/sunasty-color-math-go](https://github.com/bsulyan/sunasty-color-math-go)
+- **Go Package**: `github.com/sunasty-labs/color-math-go`
+- **Documentation**: [pkg.go.dev/github.com/sunasty-labs/color-math-go](https://pkg.go.dev/github.com/sunasty-labs/color-math-go)
+- **Source Code**: [GitHub sunasty-labs/color-math-go](https://github.com/sunasty-labs/color-math-go)
 - **License**: MIT
 - **Dependencies**: 0 external dependencies (Go standard library only)
 - **Go Version**: `>= 1.21`
@@ -20,13 +20,13 @@ Engineered for high-throughput microservices, CLI applications, automated access
 ## Installation
 
 ```bash
-go get github.com/bsulyan/sunasty-color-math-go
+go get github.com/sunasty-labs/color-math-go
 ```
 
 Import in your Go files:
 
 ```go
-import "github.com/bsulyan/sunasty-color-math-go"
+import "github.com/sunasty-labs/color-math-go"
 ```
 
 ---
@@ -82,7 +82,7 @@ package main
 
 import (
     "fmt"
-    "github.com/bsulyan/sunasty-color-math-go"
+    "github.com/sunasty-labs/color-math-go"
 )
 
 func main() {
@@ -173,7 +173,7 @@ package main
 import (
     "encoding/json"
     "net/http"
-    "github.com/bsulyan/sunasty-color-math-go"
+    "github.com/sunasty-labs/color-math-go"
 )
 
 type AuditRequest struct {
@@ -223,7 +223,7 @@ package main
 
 import (
     "testing"
-    "github.com/bsulyan/sunasty-color-math-go"
+    "github.com/sunasty-labs/color-math-go"
 )
 
 func TestContrastCalculation(t *testing.T) {
