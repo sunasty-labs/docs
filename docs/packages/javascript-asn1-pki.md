@@ -3,6 +3,7 @@
 `asn1-pki` is a zero-dependency TypeScript/ESM library and CLI for decoding and encoding **ASN.1 DER**, inspecting **X.509 certificates** and **PKCS#10 CSRs** (PEM/DER), running **CA/Browser Forum** baseline lint checks, matching SPKI keys, and generating CSRs via standard **WebCrypto** (`SubtleCrypto`).
 
 - **npm**: [`asn1-pki`](https://www.npmjs.com/package/asn1-pki)
+- **JSR**: [`@sunasty/asn1-pki`](https://jsr.io/@sunasty/asn1-pki)
 - **Source Code**: [GitHub `sunasty-labs/asn1-pki`](https://github.com/sunasty-labs/asn1-pki)
 - **Agent Skill (`agentskills.io`)**: `npx skills add sunasty-labs/skills --skill asn1-pki`
 - **Live Browser Tool**: [sunasty.com/csr-decoder/](https://sunasty.com/csr-decoder/)
@@ -14,6 +15,8 @@
 
 ```bash
 npm install asn1-pki
+# or via JSR
+npx jsr add @sunasty/asn1-pki
 ```
 
 ---
@@ -40,8 +43,8 @@ console.log(fp.sha256Hex, fp.spkiSha256Hex);
 
 const [csr] = decodePkiInput(SAMPLE_CSR_PEM);
 const match = await matchPkiArtifacts([
-  { id: 'cert', label: 'Certificate', input: SAMPLE_CERT_PEM },
-  { id: 'csr', label: 'CSR', input: SAMPLE_CSR_PEM },
+  { label: 'Certificate', pemOrDer: SAMPLE_CERT_PEM },
+  { label: 'CSR', pemOrDer: SAMPLE_CSR_PEM },
 ]);
 console.log(csr.publicKey, match);
 ```
@@ -91,7 +94,7 @@ cat request.csr | npx asn1-pki --stdin --json
 | `generateCsrWithWebCrypto` | `(input: CsrGenerateInput, subtle?: SubtleCrypto) => Promise<{ csrPem, csrDer, privateKeyPem, publicKeySpkiDer, openSslCommand }>` | Generates a PKCS#8 private key and signed PKCS#10 CSR via WebCrypto. |
 | `computeFingerprints` | `(derBytes: Uint8Array, spkiDerBytes: Uint8Array, subtle?: SubtleCrypto) => Promise<PkiFingerprints>` | Computes `sha256Hex`, `sha1Hex`, and `spkiSha256Hex`. |
 | `extractSpkiBytesFromPemOrDer` | `(input: string \| Uint8Array) => Uint8Array` | Extracts SubjectPublicKeyInfo DER bytes from CSRs, X.509 certificates, or raw SPKI keys. |
-| `matchPkiArtifacts` | `(items, subtle?) => ...` | Compares SPKI SHA-256 hashes across multiple certificates, CSRs, and public keys. |
+| `matchPkiArtifacts` | `(items: ReadonlyArray<{ label: string; pemOrDer: string \| Uint8Array }>, subtle?) => Promise<{ allMatch: boolean; entries }>` | Compares SPKI SHA-256 hashes across certificates, CSRs, public keys, and unencrypted private keys. |
 | `buildOpenSslReqCommand` | `(input: CsrGenerateInput) => string` | Builds the equivalent `openssl req` shell command for a CSR config. |
 
 ### Low-Level ASN.1 DER Primitives & PEM Helpers

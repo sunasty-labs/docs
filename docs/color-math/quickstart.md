@@ -15,36 +15,32 @@ npm install oklch-wcag
 
 ### Usage Example
 ```typescript
-import { 
-  hexToRgb, 
-  rgbToHex, 
-  relativeLuminance, 
-  contrastRatio, 
-  checkWcag, 
-  rgbToOklch, 
-  oklchToRgb 
+import {
+  hexToRgb,
+  relativeLuminance,
+  computeContrastRatio,
+  rgbToOklch,
+  oklchToRgb,
 } from 'oklch-wcag';
 
 // 1. Parse Hex Colors
-const brandTeal = hexToRgb('#0F766E'); // [15, 118, 110]
-const paperWhite = hexToRgb('#F8F7F4'); // [248, 247, 244]
+const brandTeal = hexToRgb('#0F766E')!; // { r: 15, g: 118, b: 110 }
+const paperWhite = hexToRgb('#F8F7F4')!; // { r: 248, g: 247, b: 244 }
 
 // 2. Relative Luminance
-const l1 = relativeLuminance(brandTeal[0], brandTeal[1], brandTeal[2]);
+const l1 = relativeLuminance(brandTeal.r, brandTeal.g, brandTeal.b);
 console.log(`Brand luminance: ${l1.toFixed(4)}`);
 
-// 3. WCAG 2.1 Contrast Ratio
-const ratio = contrastRatio(brandTeal, paperWhite);
-console.log(`Contrast Ratio: ${ratio}:1`);
+// 3. WCAG 2.1 Contrast Ratio & Conformance
+const wcag = computeContrastRatio('#0F766E', '#F8F7F4');
+console.log(`Contrast Ratio: ${wcag.ratio}:1`);
+console.log(`Passes AA Normal Text (>= 4.5): ${wcag.aaNormal}`);
+console.log(`Passes AAA Large Text (>= 4.5): ${wcag.aaaLarge}`);
 
-// 4. Verify Accessibility Compliance
-const wcag = checkWcag(ratio);
-console.log(`Passes AA Normal Text (>= 4.5): ${wcag.aa_normal}`);
-console.log(`Passes AAA Large Text (>= 4.5): ${wcag.aaa_large}`);
-
-// 5. Convert to OKLCH
-const [l, c, h] = rgbToOklch(brandTeal[0], brandTeal[1], brandTeal[2]);
-console.log(`OKLCH: L=${l.toFixed(3)}, C=${c.toFixed(3)}, H=${h.toFixed(1)}°`);
+// 4. Convert to OKLCH and back
+const oklch = rgbToOklch(brandTeal.r, brandTeal.g, brandTeal.b);
+console.log(`OKLCH: L=${oklch.L.toFixed(3)}, C=${oklch.C.toFixed(3)}, H=${oklch.h.toFixed(1)}°`);
+console.log('Back to sRGB:', oklchToRgb(oklch.L, oklch.C, oklch.h));
 ```
 
 Interactive tool: [Sunasty Color Picker](https://sunasty.com/color-picker/)
@@ -99,7 +95,7 @@ Published on crates.io as [`sunasty-color-math`](https://crates.io/crates/sunast
 Add to your `Cargo.toml`:
 ```toml
 [dependencies]
-sunasty-color-math = "1.0.0"
+sunasty-color-math = "1.0.2"
 ```
 
 ### Usage Example
@@ -150,7 +146,7 @@ import (
 
 func main() {
 	// 1. Parse hex color
-	teal, err := colormath.HexToRGB("#0F766E")
+	teal, err := colormath.ParseHex("#0F766E")
 	if err != nil {
 		panic(err)
 	}

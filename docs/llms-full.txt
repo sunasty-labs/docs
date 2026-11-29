@@ -6,7 +6,7 @@ Source: https://sunasty-docs.readthedocs.io/en/latest/
 
 # Sunasty Labs Developer Documentation
 
-Welcome to the official developer documentation and technical architecture reference for **Sunasty Labs** zero-dependency open-source libraries, client-side algorithms, and 233 browser-local tools across 32 languages.
+Welcome to the official developer documentation and technical architecture reference for **Sunasty Labs** zero-dependency open-source libraries, client-side algorithms, and 246 browser-local tools across 32 languages.
 
 ## The Zero-Knowledge Client-Side Philosophy
 
@@ -20,20 +20,20 @@ All core parsing, validation, sanitization, and mathematical engines are publish
 
 | Package | Focus | Registries & Source | Reference |
 | :--- | :--- | :--- | :--- |
-| **`en16931-parser`** | Factur-X / ZUGFeRD / XRechnung CII & UBL 2.1 XML parser, XXE guard, math check, CLI | [npm](https://www.npmjs.com/package/en16931-parser) · [GitHub](https://github.com/sunasty-labs/en16931-parser) | [Docs](packages/javascript-en16931-parser.md) |
-| **`pii-scrub`** | Reversible GDPR PII redactor (IBAN, Luhn cards, IPv4, emails, phones, regional IDs) & CSV/JSON scrubber | [npm](https://www.npmjs.com/package/pii-scrub) · [GitHub](https://github.com/sunasty-labs/pii-scrub) | [Docs](packages/javascript-pii-scrub.md) |
-| **`email-header-forensics`** | RFC 5322/2047 header parser, `Received` hop latency waterfall, SPF/DKIM/DMARC & CLI | [npm](https://www.npmjs.com/package/email-header-forensics) · [GitHub](https://github.com/sunasty-labs/email-header-forensics) | [Docs](packages/javascript-email-header-forensics.md) |
-| **`asn1-pki`** | ASN.1/DER parser & encoder, X.509 & PKCS#10 CSR inspector, CA/B Forum linter, WebCrypto CSR | [npm](https://www.npmjs.com/package/asn1-pki) · [GitHub](https://github.com/sunasty-labs/asn1-pki) | [Docs](packages/javascript-asn1-pki.md) |
-| **`har-clean`** | Whitelist HAR 1.2 privacy sanitizer, forensic inspector, waterfall & cURL generator | [npm](https://www.npmjs.com/package/har-clean) · [JSR](https://jsr.io/@sunasty/har-sanitizer) · [GitHub](https://github.com/sunasty-labs/har-sanitizer) | [Docs](packages/javascript-har-sanitizer.md) |
-| **`swiss-math`** | Swiss tournament rounds, TCG cut presets & Monte-Carlo tiebreak simulator | [npm](https://www.npmjs.com/package/swiss-math) · [JSR](https://jsr.io/@sunasty/tournament-math) · [GitHub](https://github.com/sunasty-labs/tournament-math) | [Docs](packages/javascript-tournament-math.md) |
-| **`barcode128-svg`** | 1D barcode encoder & SVG generator (Code 128 B/C, EAN-13, UPC-A, Code 39, ITF-14) | [npm](https://www.npmjs.com/package/barcode128-svg) · [JSR](https://jsr.io/@sunasty/code128-svg) · [GitHub](https://github.com/sunasty-labs/code128-svg) | [Docs](packages/javascript-code128-svg.md) |
-| **`oklch-wcag`** | sRGB, HEX, HSL & OKLCH color conversions + WCAG 2.1 contrast & quantization | [npm](https://www.npmjs.com/package/oklch-wcag) · [JSR](https://jsr.io/@sunasty/color-math) · [GitHub](https://github.com/sunasty-labs/color-math) | [Docs](packages/javascript-color-math.md) |
-| **`qr-payload-parser`** | Wi-Fi, vCard & RFC 6238 TOTP QR payload parser + WebCrypto generator | [npm](https://www.npmjs.com/package/qr-payload-parser) · [JSR](https://jsr.io/@sunasty/qr-payload) · [GitHub](https://github.com/sunasty-labs/qr-payload) | [Docs](packages/javascript-qr-payload.md) |
-| **`sunasty-color-math`** | Python 3.8+ sRGB, OKLCH & WCAG 2.1 contrast math | [PyPI](https://pypi.org/project/sunasty-color-math/) | [Docs](packages/python-color-math.md) |
-| **`sunasty-color-math`** | Rust 2021 sRGB & WCAG 2.1 contrast math | [crates.io](https://crates.io/crates/sunasty-color-math) · [docs.rs](https://docs.rs/sunasty-color-math/latest/sunasty_color_math/) · [GitHub](https://github.com/sunasty-labs/color-math-rs) | [Docs](packages/rust-color-math.md) |
-| **`sunasty_color_math`** | Dart 3 / Flutter sRGB, OKLCH & WCAG 2.1 contrast | [pub.dev](https://pub.dev/packages/sunasty_color_math) · [GitHub](https://github.com/sunasty-labs/color-math-dart) | [Docs](packages/dart-color-math.md) |
-| **`sunasty-labs/color-math-go`** | Go 1.21+ sRGB, OKLCH & WCAG 2.1 contrast | [pkg.go.dev](https://pkg.go.dev/github.com/sunasty-labs/color-math-go) · [GitHub](https://github.com/sunasty-labs/color-math-go) | [Docs](packages/go-color-math.md) |
-| **`sunasty/color-math`** | PHP 8.1+ Composer sRGB & WCAG 2.1 contrast | [Packagist](https://packagist.org/packages/sunasty/color-math) · [GitHub](https://github.com/sunasty-labs/color-math-php) | [Docs](packages/php-color-math.md) |
+| **`en16931-parser`** | Factur-X / ZUGFeRD / XRechnung CII & UBL 2.1 XML parser, XXE guard, math check, CLI | [npm](https://www.npmjs.com/package/en16931-parser) · [JSR](https://jsr.io/@sunasty/einvoice-parser) · [GitHub](https://github.com/sunasty-labs/en16931-parser) | [Docs](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-en16931-parser/) |
+| **`pii-scrub`** | Reversible GDPR PII redactor (IBAN, Luhn cards, IPv4, emails, phones, regional IDs) & CSV/JSON scrubber | [npm](https://www.npmjs.com/package/pii-scrub) · [JSR](https://jsr.io/@sunasty/pii-redactor) · [GitHub](https://github.com/sunasty-labs/pii-scrub) | [Docs](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-pii-scrub/) |
+| **`email-header-forensics`** | RFC 5322/2047 header parser, `Received` hop latency waterfall, SPF/DKIM/DMARC & CLI | [npm](https://www.npmjs.com/package/email-header-forensics) · [JSR](https://jsr.io/@sunasty/email-headers) · [GitHub](https://github.com/sunasty-labs/email-header-forensics) | [Docs](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-email-header-forensics/) |
+| **`asn1-pki`** | ASN.1/DER parser & encoder, X.509 & PKCS#10 CSR inspector, CA/B Forum linter, WebCrypto CSR | [npm](https://www.npmjs.com/package/asn1-pki) · [JSR](https://jsr.io/@sunasty/asn1-pki) · [GitHub](https://github.com/sunasty-labs/asn1-pki) | [Docs](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-asn1-pki/) |
+| **`har-clean`** | Whitelist HAR 1.2 privacy sanitizer, forensic inspector, waterfall & cURL generator | [npm](https://www.npmjs.com/package/har-clean) · [JSR](https://jsr.io/@sunasty/har-sanitizer) · [GitHub](https://github.com/sunasty-labs/har-sanitizer) | [Docs](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-har-sanitizer/) |
+| **`swiss-math`** | Swiss tournament rounds, TCG cut presets & Monte-Carlo tiebreak simulator | [npm](https://www.npmjs.com/package/swiss-math) · [JSR](https://jsr.io/@sunasty/tournament-math) · [GitHub](https://github.com/sunasty-labs/tournament-math) | [Docs](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-tournament-math/) |
+| **`barcode128-svg`** | 1D barcode encoder & SVG generator (Code 128 B/C, EAN-13, UPC-A, Code 39, ITF-14) | [npm](https://www.npmjs.com/package/barcode128-svg) · [JSR](https://jsr.io/@sunasty/code128-svg) · [GitHub](https://github.com/sunasty-labs/code128-svg) | [Docs](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-code128-svg/) |
+| **`oklch-wcag`** | sRGB, HEX, HSL & OKLCH color conversions + WCAG 2.1 contrast & quantization | [npm](https://www.npmjs.com/package/oklch-wcag) · [JSR](https://jsr.io/@sunasty/color-math) · [GitHub](https://github.com/sunasty-labs/color-math) | [Docs](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-color-math/) |
+| **`qr-payload-parser`** | Wi-Fi, vCard & RFC 6238 TOTP QR payload parser + WebCrypto generator | [npm](https://www.npmjs.com/package/qr-payload-parser) · [JSR](https://jsr.io/@sunasty/qr-payload) · [GitHub](https://github.com/sunasty-labs/qr-payload) | [Docs](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-qr-payload/) |
+| **`sunasty-color-math`** | Python 3.8+ sRGB, OKLCH & WCAG 2.1 contrast math | [PyPI](https://pypi.org/project/sunasty-color-math/) | [Docs](https://sunasty-docs.readthedocs.io/en/latest/packages/python-color-math/) |
+| **`sunasty-color-math`** | Rust 2021 sRGB & WCAG 2.1 contrast math | [crates.io](https://crates.io/crates/sunasty-color-math) · [docs.rs](https://docs.rs/sunasty-color-math/latest/sunasty_color_math/) · [GitHub](https://github.com/sunasty-labs/color-math-rs) | [Docs](https://sunasty-docs.readthedocs.io/en/latest/packages/rust-color-math/) |
+| **`sunasty_color_math`** | Dart 3 / Flutter sRGB, OKLCH & WCAG 2.1 contrast | [pub.dev](https://pub.dev/packages/sunasty_color_math) · [GitHub](https://github.com/sunasty-labs/color-math-dart) | [Docs](https://sunasty-docs.readthedocs.io/en/latest/packages/dart-color-math/) |
+| **`sunasty-labs/color-math-go`** | Go 1.21+ sRGB, OKLCH & WCAG 2.1 contrast | [pkg.go.dev](https://pkg.go.dev/github.com/sunasty-labs/color-math-go) · [GitHub](https://github.com/sunasty-labs/color-math-go) | [Docs](https://sunasty-docs.readthedocs.io/en/latest/packages/go-color-math/) |
+| **`sunasty/color-math`** | PHP 8.1+ Composer sRGB & WCAG 2.1 contrast | [Packagist](https://packagist.org/packages/sunasty/color-math) · [GitHub](https://github.com/sunasty-labs/color-math-php) | [Docs](https://sunasty-docs.readthedocs.io/en/latest/packages/php-color-math/) |
 
 ## Agent Skills & Machine-Readable Documentation
 
@@ -52,7 +52,7 @@ The engines documented here power client-side utilities at [sunasty.com](https:/
 - **[Tournament Calculator](https://sunasty.com/tournament-calculator/)** & **[Swiss Tournament Generator](https://sunasty.com/swiss-tournament-generator/)**
 - **[Barcode Generator](https://sunasty.com/barcode-generator/)**
 - **[Color Picker](https://sunasty.com/color-picker/)** & **[Contrast Checker](https://sunasty.com/contrast-checker/)**
-- **[QR Code Scanner](https://sunasty.com/qr-scan/)** & **[QR Generator](https://sunasty.com/qr/)**
+- **[QR Code Scanner](https://sunasty.com/qr-scan/)** & **[QR Generator](https://sunasty.com/qr-code/)**
 
 ---
 
@@ -63,6 +63,7 @@ Source: https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-en1693
 `en16931-parser` is a zero-dependency TypeScript/ESM library and CLI for parsing and arithmetically validating **EN 16931**, **Factur-X**, **ZUGFeRD** (UN/CEFACT CII `CrossIndustryInvoice`), and **XRechnung / Peppol** (OASIS UBL 2.1 `Invoice` and `CreditNote`) electronic invoices.
 
 - **npm**: [`en16931-parser`](https://www.npmjs.com/package/en16931-parser)
+- **JSR**: [`@sunasty/einvoice-parser`](https://jsr.io/@sunasty/einvoice-parser)
 - **Source Code**: [GitHub `sunasty-labs/en16931-parser`](https://github.com/sunasty-labs/en16931-parser)
 - **Agent Skill (`agentskills.io`)**: `npx skills add sunasty-labs/skills --skill en16931-parser`
 - **Live Browser Tool**: [sunasty.com/einvoice-viewer/](https://sunasty.com/einvoice-viewer/)
@@ -74,6 +75,8 @@ Source: https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-en1693
 
 ```bash
 npm install en16931-parser
+# or via JSR
+npx jsr add @sunasty/einvoice-parser
 ```
 
 ---
@@ -174,6 +177,7 @@ Source: https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-pii-sc
 `pii-scrub` is a zero-dependency TypeScript/ESM library and CLI for deterministic, reversible PII (Personally Identifiable Information) detection, tokenization, and GDPR redaction across plain text, JSON, CSV, and bounding boxes.
 
 - **npm**: [`pii-scrub`](https://www.npmjs.com/package/pii-scrub)
+- **JSR**: [`@sunasty/pii-redactor`](https://jsr.io/@sunasty/pii-redactor)
 - **Source Code**: [GitHub `sunasty-labs/pii-scrub`](https://github.com/sunasty-labs/pii-scrub)
 - **Agent Skill (`agentskills.io`)**: `npx skills add sunasty-labs/skills --skill pii-scrub`
 - **Live Browser Tool**: [sunasty.com/pii-redactor/](https://sunasty.com/pii-redactor/)
@@ -185,6 +189,8 @@ Source: https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-pii-sc
 
 ```bash
 npm install pii-scrub
+# or via JSR
+npx jsr add @sunasty/pii-redactor
 ```
 
 ---
@@ -197,10 +203,12 @@ import {
   restorePiiTokens,
   redactStructuredDataPii,
   detectRegionalIds,
-} from 'pii-scrub';
+} from 'pii-scrub'; // or '@sunasty/pii-redactor' on JSR
 
 const prompt = 'Refund alice@example.com on IBAN FR76 3000 6000 0112 3456 7890 189.';
-const { redactedText, tokenMap, countsByCategory } = redactPiiText(prompt);
+const { redactedText, tokenMap, countsByCategory } = redactPiiText(prompt, {
+  customTerms: ['Acme Corp'],
+});
 
 console.log(redactedText);
 // "Refund [EMAIL_1] on IBAN [IBAN_1]."
@@ -208,10 +216,12 @@ console.log(redactedText);
 const restored = restorePiiTokens('Approved transfer to [EMAIL_1] ([IBAN_1]).', tokenMap);
 console.log(restored, countsByCategory);
 
-const csvResult = redactStructuredDataPii('name,email\nAlice,alice@example.com', 'csv');
-console.log(csvResult.redactedContent);
+const csvResult = redactStructuredDataPii('name,email\nAlice,alice@example.com', 'csv', {
+  sensitiveFields: ['name'],
+});
+console.log(csvResult.redacted);
 
-const nationalIds = detectRegionalIds('Steuer-ID: 12345678903', ['DE_STEUER_ID']);
+const nationalIds = detectRegionalIds('Steuer-ID: 86095742719', ['DE_STEUER_ID']);
 ```
 
 ---
@@ -224,10 +234,11 @@ Scrubbing via stdin/stdout keeps sensitive text out of shell history and LLM con
 npx pii-scrub prompt.txt
 npx pii-scrub prompt.txt --style redacted --regional --json
 npx pii-scrub data.csv --format csv --categories EMAIL,IBAN,CARD
-pii-scrub < secret.txt > clean.txt
+npx pii-scrub --stdin < secret.txt > clean.txt
+npx pii-scrub --stdin --format csv < records.csv > clean-records.csv
 ```
 
-Options: `--style token|redacted`, `--format text|csv|json`, `--categories EMAIL,IBAN,CARD,IPV4,PHONE,SSN`, `--regional`, `--json`, `--stdin`.
+Options: `--style token|redacted`, `--format text|csv|json`, `--categories EMAIL,IBAN,CARD,IPV4,PHONE,SSN`, `--regional`, `--json`, `--stdin` (or `-`).
 
 ---
 
@@ -237,29 +248,30 @@ Options: `--style token|redacted`, `--format text|csv|json`, `--categories EMAIL
 
 | Symbol | Signature / Value | Description |
 | :--- | :--- | :--- |
-| `redactPiiText` | `(text: string, options?: PiiRedactionOptions) => PiiRedactionResult` | Detects and replaces selected categories with `[CATEGORY_N]` or `[REDACTED]`; rejects/clamps above `PII_MAX_TEXT_BYTES`. |
-| `restorePiiTokens` | `(text: string, tokenMap: Readonly<Record<string, string>>) => string` | Reverses `[CATEGORY_N]` placeholders back to original values from `tokenMap`. |
-| `redactStructuredDataPii` | `(content: string, format: 'json' \| 'csv', options?: PiiRedactionOptions & { delimiter?: string }) => StructuredPiiResult` | Scrubs JSON string leaves and CSV cells without breaking escaping or structure. |
+| `redactPiiText` | `(text: string, options?: PiiRedactionOptions) => PiiRedactionResult` | Detects and replaces selected categories and literal `customTerms` with `[CATEGORY_N]` / `[TERM_N]` or `[REDACTED]`; throws `RangeError` if input exceeds `PII_MAX_TEXT_BYTES`. |
+| `restorePiiTokens` | `(text: string, tokenMap: Readonly<Record<string, string>>) => string` | Reverses `[EMAIL_N]`, `[IBAN_N]`, `[CARD_N]`, `[IPV4_N]`, `[PHONE_N]`, `[SSN_N]`, `[FIELD_N]`, and `[TERM_N]` placeholders back to original values from `tokenMap`. |
+| `redactStructuredDataPii` | `(content: string, format: 'json' \| 'csv', options?: PiiRedactionOptions & { sensitiveFields?: readonly string[] }) => StructuredPiiResult` | Scrubs JSON string leaves and CSV cells without breaking escaping or structure; throws `RangeError` above `PII_MAX_TEXT_BYTES`. |
 | `detectRegionalIds` | `(text: string, regions?: readonly RegionalIdKind[]) => RegionalIdMatch[]` | Detects and checksum-validates `FR_NIR`, `UK_NINO`, `ES_DNI`, `DE_STEUER_ID`, and `CA_SIN`. |
 | `isValidLuhn` | `(digits: string) => boolean` | Payment card Luhn checksum validator. |
 | `isValidIbanMod97` | `(iban: string) => boolean` | ISO 13616 / Mod-97-10 IBAN validator. |
 | `isValidIpv4Address` | `(ip: string) => boolean` | Strict IPv4 validator rejecting leading zeros and out-of-range octets. |
 | `validateEsDniNie`, `validateDeSteuerId`, `validateCaSin` | `(val: string) => boolean` | National ID checksum validators. |
-| `maskIdValue` | `(val: string) => string` | Masks an identifier while keeping only minimal trailing/edge characters. |
+| `maskSensitiveString`, `maskIdValue` | `(val: string, visibleTail?: number) => string` | Masks identifiers leaving trailing characters visible (`maskIdValue` preserves 3). |
 | `maskBoundingBox` | `(box: BoundingBox, imageWidth: number, imageHeight: number) => ClampedBoundingBox` | Clamps coordinate rectangles for image/Canvas redaction workflows. |
-| `PII_CATEGORIES` | `['EMAIL', 'IBAN', 'CARD', 'IPV4', 'PHONE', 'SSN']` | Default built-in entity categories. |
-| `PII_MAX_TEXT_BYTES` | `number` | Upper input guard per call (`redactPiiText` returns `clamped: true` if exceeded). |
+| `PII_CATEGORIES`, `REGIONAL_ID_KINDS`, `PII_PATTERN_SOURCES` | constants | Default entity categories (`EMAIL`, `IBAN`, `CARD`, `IPV4`, `PHONE`, `SSN`), regional IDs, and regex sources. |
+| `PII_MAX_TEXT_BYTES` | `10485760` (`10 MiB`) | Upper byte limit per call enforced via `RangeError`. |
 
 ### Key Interfaces
 
-- `PiiRedactionOptions`: `{ categories?: readonly PiiCategory[]; customPatterns?: readonly string[]; maskStyle?: 'token' | 'redacted'; seedOffset?: number }`
-- `PiiRedactionResult`: `{ redactedText: string; tokenMap: Record<string, string>; tokens: PiiTokenEntry[]; countsByCategory: Record<string, number>; totalRedacted: number; inputBytes: number; clamped: boolean }`
+- `PiiRedactionOptions`: `{ categories?: readonly PiiCategory[]; maskStyle?: 'token' | 'redacted'; customTerms?: readonly string[] }`
+- `PiiRedactionResult`: `{ redactedText: string; tokenMap: Record<string, string>; entries: PiiTokenEntry[]; totalRedactions: number; countsByCategory: Record<PiiCategory, number> }`
+- `StructuredPiiResult`: `{ redacted: string; totalRedactions: number; tokenMap: Record<string, string>; entries: PiiTokenEntry[]; countsByCategory: Record<PiiCategory, number> }`
 
 ---
 
 ## Scope and Limitations
 
-- **Pattern & checksum driven (not NER)**: Relies on structural patterns and Mod-10/Mod-97/national checksums rather than ML named-entity recognition; unconstrained free-text person names or postal addresses require `customPatterns`.
+- **Pattern & checksum driven (not NER)**: Relies on structural patterns and Mod-10/Mod-97/national checksums rather than ML named-entity recognition; unconstrained free-text person names or postal addresses require literal `customTerms?: readonly string[]`.
 - **Zero network / zero persistence**: Token maps live strictly in memory (`tokenMap`) and are never logged or transmitted.
 
 ---
@@ -271,6 +283,7 @@ Source: https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-email-
 `email-header-forensics` is a zero-dependency TypeScript/ESM library and CLI for **RFC 5322** email header parsing, **RFC 2047** Q/B encoded-word decoding, `Received` hop latency waterfalls, relay IP classification, **From / Reply-To / Return-Path** mismatch detection, and **SPF / DKIM / DMARC** header diagnostics.
 
 - **npm**: [`email-header-forensics`](https://www.npmjs.com/package/email-header-forensics)
+- **JSR**: [`@sunasty/email-headers`](https://jsr.io/@sunasty/email-headers)
 - **Source Code**: [GitHub `sunasty-labs/email-header-forensics`](https://github.com/sunasty-labs/email-header-forensics)
 - **Agent Skill (`agentskills.io`)**: `npx skills add sunasty-labs/skills --skill email-header-forensics`
 - **Live Browser Tool**: [sunasty.com/email-header-analyzer/](https://sunasty.com/email-header-analyzer/)
@@ -282,6 +295,8 @@ Source: https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-email-
 
 ```bash
 npm install email-header-forensics
+# or via JSR
+npx jsr add @sunasty/email-headers
 ```
 
 ---
@@ -355,6 +370,7 @@ Source: https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-asn1-p
 `asn1-pki` is a zero-dependency TypeScript/ESM library and CLI for decoding and encoding **ASN.1 DER**, inspecting **X.509 certificates** and **PKCS#10 CSRs** (PEM/DER), running **CA/Browser Forum** baseline lint checks, matching SPKI keys, and generating CSRs via standard **WebCrypto** (`SubtleCrypto`).
 
 - **npm**: [`asn1-pki`](https://www.npmjs.com/package/asn1-pki)
+- **JSR**: [`@sunasty/asn1-pki`](https://jsr.io/@sunasty/asn1-pki)
 - **Source Code**: [GitHub `sunasty-labs/asn1-pki`](https://github.com/sunasty-labs/asn1-pki)
 - **Agent Skill (`agentskills.io`)**: `npx skills add sunasty-labs/skills --skill asn1-pki`
 - **Live Browser Tool**: [sunasty.com/csr-decoder/](https://sunasty.com/csr-decoder/)
@@ -366,6 +382,8 @@ Source: https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-asn1-p
 
 ```bash
 npm install asn1-pki
+# or via JSR
+npx jsr add @sunasty/asn1-pki
 ```
 
 ---
@@ -392,8 +410,8 @@ console.log(fp.sha256Hex, fp.spkiSha256Hex);
 
 const [csr] = decodePkiInput(SAMPLE_CSR_PEM);
 const match = await matchPkiArtifacts([
-  { id: 'cert', label: 'Certificate', input: SAMPLE_CERT_PEM },
-  { id: 'csr', label: 'CSR', input: SAMPLE_CSR_PEM },
+  { label: 'Certificate', pemOrDer: SAMPLE_CERT_PEM },
+  { label: 'CSR', pemOrDer: SAMPLE_CSR_PEM },
 ]);
 console.log(csr.publicKey, match);
 ```
@@ -443,7 +461,7 @@ cat request.csr | npx asn1-pki --stdin --json
 | `generateCsrWithWebCrypto` | `(input: CsrGenerateInput, subtle?: SubtleCrypto) => Promise<{ csrPem, csrDer, privateKeyPem, publicKeySpkiDer, openSslCommand }>` | Generates a PKCS#8 private key and signed PKCS#10 CSR via WebCrypto. |
 | `computeFingerprints` | `(derBytes: Uint8Array, spkiDerBytes: Uint8Array, subtle?: SubtleCrypto) => Promise<PkiFingerprints>` | Computes `sha256Hex`, `sha1Hex`, and `spkiSha256Hex`. |
 | `extractSpkiBytesFromPemOrDer` | `(input: string \| Uint8Array) => Uint8Array` | Extracts SubjectPublicKeyInfo DER bytes from CSRs, X.509 certificates, or raw SPKI keys. |
-| `matchPkiArtifacts` | `(items, subtle?) => ...` | Compares SPKI SHA-256 hashes across multiple certificates, CSRs, and public keys. |
+| `matchPkiArtifacts` | `(items: ReadonlyArray<{ label: string; pemOrDer: string \| Uint8Array }>, subtle?) => Promise<{ allMatch: boolean; entries }>` | Compares SPKI SHA-256 hashes across certificates, CSRs, public keys, and unencrypted private keys. |
 | `buildOpenSslReqCommand` | `(input: CsrGenerateInput) => string` | Builds the equivalent `openssl req` shell command for a CSR config. |
 
 ### Low-Level ASN.1 DER Primitives & PEM Helpers
@@ -538,14 +556,15 @@ Options: `-o/--out <file>`, `--domains <list>`, `--retain-paths`, `--retain-time
 | `computeWaterfallSummary` | `(text: string) => HarWaterfallSummary` | Computes normalized entry start times, durations, and stage timings. |
 | `generateCurlCommand` | `(entryValue: unknown) => string` | Builds a shell-quoted `curl` command from a HAR entry object. |
 | `extractResponsePayloads` | `(text: string) => ExtractedPayload[]` | Lists response payload MIME types, byte sizes, and optional text snippets. |
-| `HAR_MAX_BYTES`, `HAR_MAX_ENTRIES`, `HAR_LIMITS` | constants | Input size/entry/depth safety bounds (`HarIssue` thrown on `invalidHar`, `tooManyEntries`, `invalidPolicy`, `retentionBlocked`). |
+| `HAR_MAX_BYTES`, `HAR_MAX_ENTRIES`, `HAR_LIMITS`, `HarIssue` | constants & error class | HAR 1.2 limits and semantic error class (`'invalidHar' \| 'tooManyEntries' \| 'invalidPolicy' \| 'retentionBlocked'`). |
+| `JSON_LIMITS`, `JsonIssue` | constants & error class | Bounded JSON error class (`'tooLarge' \| 'syntax' \| 'duplicateProperty' \| 'depth' \| 'nodes' \| 'numberLimit'`) thrown on malformed JSON, duplicate keys, `> 30 MiB` payloads, nesting depth `> 60`, or node count `> 1,000,000`. |
 
 ---
 
 ## Scope and Limitations
 
 - **Whitelist reconstruction vs blacklist regex**: Rebuilds allowed HAR 1.2 fields explicitly; custom vendor extension keys (`_initiator`, custom cookies, auth tokens) are omitted unless explicitly retained by policy (`retainRequestBodies`, `retainResponseBodies`).
-- **Bounded parser**: Rejects duplicate JSON object keys, extreme nesting, and files exceeding `HAR_LIMITS` (`HarIssue`).
+- **Bounded parser**: Rejects duplicate JSON object keys, malformed syntax, extreme nesting (`> 60`), and files exceeding `30 MiB` with `JsonIssue`, and HAR 1.2 structural/entry violations (`> 20,000` entries) with `HarIssue`.
 
 ---
 
@@ -612,7 +631,7 @@ console.log('Top 8 probability:', probRankAtMost(sim, 8), 'Mean OMW%:', sim.omwM
 | Symbol | Signature / Value | Description |
 | :--- | :--- | :--- |
 | `PRESETS`, `SPORT_PRESETS`, `ALL_PRESETS` | `readonly Preset[]` | Official stepped round tables, cut rules, points, and bye tiebreaker policies. |
-| `getPreset` | `(id: string) => Preset \| undefined` | Finds a preset by game ID (e.g., `'mtg'`, `'pokemon'`, `'yugioh'`, `'lorcana'`, `'one-piece'`, `'fab'`). |
+| `getPreset` | `(id: string) => Preset \| undefined` | Finds a preset by exact ID (`'mtg'`, `'pokemon'`, `'ygo-local'`, `'ygo-ots'`, `'ygo-regional'`, `'ygo-ycs'`, `'ygo-national'`, `'ygo-continental'`, `'lorcana'`, `'one-piece'`, `'fab'`); use `resolveTournamentGameParam('yugioh')` for friendly aliases. |
 | `computeStructure` | `(preset, players, territory?, overrides?) => StructureResult` | Computes rounds, cut size, invite spots, Day 2 thresholds, and binomial/draw-adjusted record buckets (`field`). |
 | `resolveInviteSpots`, `resolveDayTwo`, `wcqPointsFirst` | functions | Resolves regional invite counts, Day 2 rules, and Yu-Gi-Oh! WCQ cutoff points. |
 | `exportScheduleCsv`, `exportScheduleText` | `(structure: StructureResult) => string` | Serializes round/record breakdown tables to CSV or text. |
@@ -717,7 +736,7 @@ Originally developed for the [Sunasty Color Picker](https://sunasty.com/color-pi
 
 - **npm Registry**: [`oklch-wcag` on npmjs.com](https://www.npmjs.com/package/oklch-wcag)
 - **JSR Registry**: [`@sunasty/color-math` on jsr.io](https://jsr.io/@sunasty/color-math)
-- **CDN (ESM)**: `https://cdn.jsdelivr.net/npm/oklch-wcag@1.0.0/+esm`
+- **CDN (ESM)**: `https://cdn.jsdelivr.net/npm/oklch-wcag@1.0.2/+esm`
 - **Source Code**: [GitHub sunasty-labs/color-math](https://github.com/sunasty-labs/color-math)
 - **License**: MIT
 - **Bundle Size**: Zero external dependencies (< 4 kB minified + gzipped)
@@ -745,7 +764,7 @@ bun add oklch-wcag
 
 ```html
 <script type="module">
-  import { hexToRgb, computeContrastRatio } from 'https://cdn.jsdelivr.net/npm/oklch-wcag@1.0.0/+esm';
+  import { hexToRgb, computeContrastRatio } from 'https://cdn.jsdelivr.net/npm/oklch-wcag@1.0.2/+esm';
   
   const contrast = computeContrastRatio('#0F766E', '#FFFFFF');
   console.log(`Contrast ratio: ${contrast.ratio}:1`);
@@ -847,7 +866,7 @@ console.log(result);
 ```
 
 #### `autoFixContrastForAA(fgHex: string, bgHex: string, targetRatio: number = 4.5): string`
-Performs an automated binary search in OKLCH perceptual lightness space to adjust the foreground color until it achieves the required contrast ratio against the background, preserving the original hue and saturation.
+Steps foreground HSL lightness (preserving HSL hue and saturation) toward black or white until it achieves the required contrast ratio against the background.
 
 ```typescript
 import { autoFixContrastForAA } from 'oklch-wcag';
@@ -918,7 +937,7 @@ Originally developed for the [Sunasty QR Code Scanner & Generator](https://sunas
 
 - **npm Registry**: [`qr-payload-parser` on npmjs.com](https://www.npmjs.com/package/qr-payload-parser)
 - **JSR Registry**: [`@sunasty/qr-payload` on jsr.io](https://jsr.io/@sunasty/qr-payload)
-- **CDN (ESM)**: `https://cdn.jsdelivr.net/npm/qr-payload-parser@1.0.0/+esm`
+- **CDN (ESM)**: `https://cdn.jsdelivr.net/npm/qr-payload-parser@1.0.2/+esm`
 - **Source Code**: [GitHub sunasty-labs/qr-payload](https://github.com/sunasty-labs/qr-payload)
 - **License**: MIT
 - **Dependencies**: 0 external runtime dependencies (< 6 kB minified + gzipped)
@@ -947,7 +966,7 @@ bun add qr-payload-parser
 
 ```html
 <script type="module">
-  import { parseQrPayload, generateTotpCode } from 'https://cdn.jsdelivr.net/npm/qr-payload-parser@1.0.0/+esm';
+  import { parseQrPayload, generateTotpCode } from 'https://cdn.jsdelivr.net/npm/qr-payload-parser@1.0.2/+esm';
 
   const payload = parseQrPayload('WIFI:S:MyNetwork;T:WPA;P:SecretKey123;;');
   console.log(payload);
@@ -1296,7 +1315,7 @@ Designed for server-side image processing pipelines, CLI color generators, web a
 ## Package Overview
 
 - **PyPI Registry**: [`sunasty-color-math` on PyPI](https://pypi.org/project/sunasty-color-math/)
-- **Source Code**: [GitHub sunasty-labs/color-math](https://github.com/sunasty-labs/color-math)
+- **Related Ecosystem**: [Sunasty Labs Documentation](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-color-math/) (JS/TS port on [`sunasty-labs/color-math`](https://github.com/sunasty-labs/color-math))
 - **License**: MIT
 - **Requirements**: Python `>= 3.8` (no external dependencies, standard library only)
 - **Typing**: Fully typed with PEP 484 type annotations
@@ -1589,7 +1608,7 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-sunasty-color-math = "1.0.0"
+sunasty-color-math = "1.0.2"
 ```
 
 Or install via the `cargo` command line:
@@ -1684,7 +1703,7 @@ Calculates the WCAG 2.1 contrast ratio between two colors ($1.0 \le \text{ratio}
 
 $$\text{Ratio} = \frac{L_1 + 0.05}{L_2 + 0.05} \quad (L_1 \ge L_2)$$
 
-Returns the contrast ratio rounded to 2 decimal places.
+Returns the floored 2-decimal WCAG 2.1 contrast ratio.
 
 ```rust
 use sunasty_color_math::Rgb;
@@ -1694,7 +1713,11 @@ let bg = Rgb::from_hex("#FFFFFF").unwrap();
 
 let ratio = fg.contrast_ratio(&bg);
 println!("Contrast ratio: {}:1", ratio);
-// => Contrast ratio: 5.61:1
+
+// Convert sRGB <-> OKLCH
+let oklch = fg.to_oklch();
+let back = oklch.to_rgb();
+assert_eq!(back, fg);
 ```
 
 #### `WcagConformance` Struct
@@ -1935,7 +1958,7 @@ Calculates the exact contrast ratio between two sRGB colors $(1.0 \le \text{rati
 
 $$\text{Ratio} = \frac{L_1 + 0.05}{L_2 + 0.05} \quad (L_1 \ge L_2)$$
 
-Returns the contrast ratio rounded to 2 decimal places.
+Returns the floored 2-decimal WCAG 2.1 contrast ratio.
 
 ```go
 fg, _ := colormath.ParseHex("#0F766E")
@@ -1943,7 +1966,19 @@ bg, _ := colormath.ParseHex("#FFFFFF")
 
 ratio := colormath.ContrastRatio(fg, bg)
 fmt.Printf("Contrast: %.2f:1\n", ratio)
-// => Contrast: 5.61:1
+```
+
+---
+
+### 5. OKLCH Conversions
+
+#### `RGBToOKLCH(c RGB) OKLCH` & `OKLCHToRGB(c OKLCH) RGB`
+Converts between 8-bit sRGB and cylindrical OKLCH perceptual coordinates (`Delinearize(lin float64) uint8` converts linear channels back to 8-bit sRGB).
+
+```go
+teal := colormath.RGB{R: 15, G: 118, B: 110}
+oklch := colormath.RGBToOKLCH(teal)
+rebuilt := colormath.OKLCHToRGB(oklch)
 ```
 
 #### `CheckWCAG(ratio float64) WCAGConformance`
@@ -2162,7 +2197,7 @@ Computes the WCAG 2.1 contrast ratio between two `[r, g, b]` arrays ($1.0 \le \t
 
 $$\text{Ratio} = \frac{L_1 + 0.05}{L_2 + 0.05} \quad (L_1 \ge L_2)$$
 
-Returns the contrast ratio rounded to 2 decimal places.
+Returns the floored 2-decimal WCAG 2.1 contrast ratio.
 
 ```php
 use Sunasty\ColorMath\ColorMath;
@@ -2170,9 +2205,10 @@ use Sunasty\ColorMath\ColorMath;
 $fg = ColorMath::hexToRgb('#0F766E');
 $bg = ColorMath::hexToRgb('#FFFFFF');
 
+$oklch = ColorMath::rgbToOklch($fg[0], $fg[1], $fg[2]);
+$rebuilt = ColorMath::oklchToRgb($oklch['l'], $oklch['c'], $oklch['h']);
 $ratio = ColorMath::contrastRatio($fg, $bg);
 echo "Contrast ratio: {$ratio}:1\n";
-// => Contrast ratio: 5.61:1
 ```
 
 #### `ColorMath::checkWcag(float $contrast): array`
@@ -2296,20 +2332,20 @@ All core mathematical, forensic, parsing, redaction, and barcode engines are ope
 
 | Platform | Package Identifier | Direct Link | Notes / Docs |
 | :--- | :--- | :--- | :--- |
-| **npm (EN 16931 / Factur-X)** | `en16931-parser` | [npmjs.com/package/en16931-parser](https://www.npmjs.com/package/en16931-parser) | [API Reference](packages/javascript-en16931-parser.md) · [Web Tool](https://sunasty.com/einvoice-viewer/) |
-| **npm (PII Scrubber)** | `pii-scrub` | [npmjs.com/package/pii-scrub](https://www.npmjs.com/package/pii-scrub) | [API Reference](packages/javascript-pii-scrub.md) · [Web Tool](https://sunasty.com/pii-redactor/) |
-| **npm (Email Forensics)** | `email-header-forensics` | [npmjs.com/package/email-header-forensics](https://www.npmjs.com/package/email-header-forensics) | [API Reference](packages/javascript-email-header-forensics.md) · [Web Tool](https://sunasty.com/email-header-analyzer/) |
-| **npm (ASN.1 & PKI)** | `asn1-pki` | [npmjs.com/package/asn1-pki](https://www.npmjs.com/package/asn1-pki) | [API Reference](packages/javascript-asn1-pki.md) · [Web Tool](https://sunasty.com/csr-decoder/) |
-| **npm / JSR (HAR Sanitizer)** | `har-clean` · `@sunasty/har-sanitizer` | [npmjs.com/package/har-clean](https://www.npmjs.com/package/har-clean) · [jsr.io/@sunasty/har-sanitizer](https://jsr.io/@sunasty/har-sanitizer) | [API Reference](packages/javascript-har-sanitizer.md) · [Technical Note](https://bsulyan.github.io/notes/client-side-har-sanitization/) |
-| **npm / JSR (Tournament Math)** | `swiss-math` · `@sunasty/tournament-math` | [npmjs.com/package/swiss-math](https://www.npmjs.com/package/swiss-math) · [jsr.io/@sunasty/tournament-math](https://jsr.io/@sunasty/tournament-math) | [API Reference](packages/javascript-tournament-math.md) · [Technical Note](https://bsulyan.github.io/notes/swiss-tournament-tiebreak-math/) |
-| **npm / JSR (Code 128 SVG)** | `barcode128-svg` · `@sunasty/code128-svg` | [npmjs.com/package/barcode128-svg](https://www.npmjs.com/package/barcode128-svg) · [jsr.io/@sunasty/code128-svg](https://jsr.io/@sunasty/code128-svg) | [API Reference](packages/javascript-code128-svg.md) · [Technical Note](https://bsulyan.github.io/notes/code128-vector-svg-encoding/) |
-| **npm / JSR (Color Math)** | `oklch-wcag` · `@sunasty/color-math` | [npmjs.com/package/oklch-wcag](https://www.npmjs.com/package/oklch-wcag) · [jsr.io/@sunasty/color-math](https://jsr.io/@sunasty/color-math) | [API Reference](packages/javascript-color-math.md) · [Web Tool](https://sunasty.com/color-picker/) |
-| **npm / JSR (QR Payloads)** | `qr-payload-parser` · `@sunasty/qr-payload` | [npmjs.com/package/qr-payload-parser](https://www.npmjs.com/package/qr-payload-parser) · [jsr.io/@sunasty/qr-payload](https://jsr.io/@sunasty/qr-payload) | [API Reference](packages/javascript-qr-payload.md) · [Web Tool](https://sunasty.com/qr-scan/) |
-| **pub.dev (Dart / Flutter)** | `sunasty_color_math` | [pub.dev/packages/sunasty_color_math](https://pub.dev/packages/sunasty_color_math) | [Dart Guide](packages/dart-color-math.md) |
-| **PyPI (Python)** | `sunasty-color-math` | [pypi.org/project/sunasty-color-math/](https://pypi.org/project/sunasty-color-math/) | [Python Guide](packages/python-color-math.md) |
+| **npm / JSR (EN 16931 / Factur-X)** | `en16931-parser` · `@sunasty/einvoice-parser` | [npmjs.com/package/en16931-parser](https://www.npmjs.com/package/en16931-parser) · [jsr.io/@sunasty/einvoice-parser](https://jsr.io/@sunasty/einvoice-parser) | [API Reference](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-en16931-parser/) · [Technical Note](https://bsulyan.github.io/notes/en16931-factur-x-ubl-xml-parsing/) · [Web Tool](https://sunasty.com/einvoice-viewer/) |
+| **npm / JSR (PII Scrubber)** | `pii-scrub` · `@sunasty/pii-redactor` | [npmjs.com/package/pii-scrub](https://www.npmjs.com/package/pii-scrub) · [jsr.io/@sunasty/pii-redactor](https://jsr.io/@sunasty/pii-redactor) | [API Reference](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-pii-scrub/) · [Technical Note](https://bsulyan.github.io/notes/reversible-gdpr-pii-redaction-browser/) · [Web Tool](https://sunasty.com/pii-redactor/) |
+| **npm / JSR (Email Forensics)** | `email-header-forensics` · `@sunasty/email-headers` | [npmjs.com/package/email-header-forensics](https://www.npmjs.com/package/email-header-forensics) · [jsr.io/@sunasty/email-headers](https://jsr.io/@sunasty/email-headers) | [API Reference](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-email-header-forensics/) · [Technical Note](https://bsulyan.github.io/notes/rfc5322-email-header-forensics-javascript/) · [Web Tool](https://sunasty.com/email-header-analyzer/) |
+| **npm / JSR (ASN.1 & PKI)** | `asn1-pki` · `@sunasty/asn1-pki` | [npmjs.com/package/asn1-pki](https://www.npmjs.com/package/asn1-pki) · [jsr.io/@sunasty/asn1-pki](https://jsr.io/@sunasty/asn1-pki) | [API Reference](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-asn1-pki/) · [Technical Note](https://bsulyan.github.io/notes/zero-dependency-asn1-der-x509-csr-typescript/) · [Web Tool](https://sunasty.com/csr-decoder/) |
+| **npm / JSR (HAR Sanitizer)** | `har-clean` · `@sunasty/har-sanitizer` | [npmjs.com/package/har-clean](https://www.npmjs.com/package/har-clean) · [jsr.io/@sunasty/har-sanitizer](https://jsr.io/@sunasty/har-sanitizer) | [API Reference](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-har-sanitizer/) · [Technical Note](https://bsulyan.github.io/notes/client-side-har-sanitization/) |
+| **npm / JSR (Tournament Math)** | `swiss-math` · `@sunasty/tournament-math` | [npmjs.com/package/swiss-math](https://www.npmjs.com/package/swiss-math) · [jsr.io/@sunasty/tournament-math](https://jsr.io/@sunasty/tournament-math) | [API Reference](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-tournament-math/) · [Technical Note](https://bsulyan.github.io/notes/swiss-tournament-tiebreak-math/) |
+| **npm / JSR (Code 128 SVG)** | `barcode128-svg` · `@sunasty/code128-svg` | [npmjs.com/package/barcode128-svg](https://www.npmjs.com/package/barcode128-svg) · [jsr.io/@sunasty/code128-svg](https://jsr.io/@sunasty/code128-svg) | [API Reference](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-code128-svg/) · [Technical Note](https://bsulyan.github.io/notes/code128-vector-svg-encoding/) |
+| **npm / JSR (Color Math)** | `oklch-wcag` · `@sunasty/color-math` | [npmjs.com/package/oklch-wcag](https://www.npmjs.com/package/oklch-wcag) · [jsr.io/@sunasty/color-math](https://jsr.io/@sunasty/color-math) | [API Reference](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-color-math/) · [Web Tool](https://sunasty.com/color-picker/) |
+| **npm / JSR (QR Payloads)** | `qr-payload-parser` · `@sunasty/qr-payload` | [npmjs.com/package/qr-payload-parser](https://www.npmjs.com/package/qr-payload-parser) · [jsr.io/@sunasty/qr-payload](https://jsr.io/@sunasty/qr-payload) | [API Reference](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-qr-payload/) · [Web Tool](https://sunasty.com/qr-scan/) |
+| **pub.dev (Dart / Flutter)** | `sunasty_color_math` | [pub.dev/packages/sunasty_color_math](https://pub.dev/packages/sunasty_color_math) | [Dart Guide](https://sunasty-docs.readthedocs.io/en/latest/packages/dart-color-math/) |
+| **PyPI (Python)** | `sunasty-color-math` | [pypi.org/project/sunasty-color-math/](https://pypi.org/project/sunasty-color-math/) | [Python Guide](https://sunasty-docs.readthedocs.io/en/latest/packages/python-color-math/) |
 | **crates.io (Rust)** | `sunasty-color-math` | [crates.io/crates/sunasty-color-math](https://crates.io/crates/sunasty-color-math) | [docs.rs/sunasty-color-math](https://docs.rs/sunasty-color-math/latest/sunasty_color_math/) |
-| **Go Modules** | `github.com/sunasty-labs/color-math-go` | [pkg.go.dev/github.com/sunasty-labs/color-math-go](https://pkg.go.dev/github.com/sunasty-labs/color-math-go) | [Go Guide](packages/go-color-math.md) |
-| **Packagist (PHP)** | `sunasty/color-math` | [packagist.org/packages/sunasty/color-math](https://packagist.org/packages/sunasty/color-math) | [PHP Guide](packages/php-color-math.md) |
+| **Go Modules** | `github.com/sunasty-labs/color-math-go` | [pkg.go.dev/github.com/sunasty-labs/color-math-go](https://pkg.go.dev/github.com/sunasty-labs/color-math-go) | [Go Guide](https://sunasty-docs.readthedocs.io/en/latest/packages/go-color-math/) |
+| **Packagist (PHP)** | `sunasty/color-math` | [packagist.org/packages/sunasty/color-math](https://packagist.org/packages/sunasty/color-math) | [PHP Guide](https://sunasty-docs.readthedocs.io/en/latest/packages/php-color-math/) |
 | **Agent Skills (`agentskills.io`)** | `sunasty-labs/skills` | [github.com/sunasty-labs/skills](https://github.com/sunasty-labs/skills) | `npx skills add sunasty-labs/skills` |
 | **Read the Docs** | `sunasty-docs` | [sunasty-docs.readthedocs.io/en/latest/](https://sunasty-docs.readthedocs.io/en/latest/) | [llms.txt](https://sunasty-docs.readthedocs.io/en/latest/llms.txt) |
 

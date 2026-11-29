@@ -1,6 +1,6 @@
 # Sunasty Labs Developer Documentation
 
-Welcome to the official developer documentation and technical architecture reference for **Sunasty Labs** zero-dependency open-source libraries, client-side algorithms, and 233 browser-local tools across 32 languages.
+Welcome to the official developer documentation and technical architecture reference for **Sunasty Labs** zero-dependency open-source libraries, client-side algorithms, and 246 browser-local tools across 32 languages.
 
 ## The Zero-Knowledge Client-Side Philosophy
 
@@ -14,10 +14,10 @@ All core parsing, validation, sanitization, and mathematical engines are publish
 
 | Package | Focus | Registries & Source | Reference |
 | :--- | :--- | :--- | :--- |
-| **`en16931-parser`** | Factur-X / ZUGFeRD / XRechnung CII & UBL 2.1 XML parser, XXE guard, math check, CLI | [npm](https://www.npmjs.com/package/en16931-parser) · [GitHub](https://github.com/sunasty-labs/en16931-parser) | [Docs](packages/javascript-en16931-parser.md) |
-| **`pii-scrub`** | Reversible GDPR PII redactor (IBAN, Luhn cards, IPv4, emails, phones, regional IDs) & CSV/JSON scrubber | [npm](https://www.npmjs.com/package/pii-scrub) · [GitHub](https://github.com/sunasty-labs/pii-scrub) | [Docs](packages/javascript-pii-scrub.md) |
-| **`email-header-forensics`** | RFC 5322/2047 header parser, `Received` hop latency waterfall, SPF/DKIM/DMARC & CLI | [npm](https://www.npmjs.com/package/email-header-forensics) · [GitHub](https://github.com/sunasty-labs/email-header-forensics) | [Docs](packages/javascript-email-header-forensics.md) |
-| **`asn1-pki`** | ASN.1/DER parser & encoder, X.509 & PKCS#10 CSR inspector, CA/B Forum linter, WebCrypto CSR | [npm](https://www.npmjs.com/package/asn1-pki) · [GitHub](https://github.com/sunasty-labs/asn1-pki) | [Docs](packages/javascript-asn1-pki.md) |
+| **`en16931-parser`** | Factur-X / ZUGFeRD / XRechnung CII & UBL 2.1 XML parser, XXE guard, math check, CLI | [npm](https://www.npmjs.com/package/en16931-parser) · [JSR](https://jsr.io/@sunasty/einvoice-parser) · [GitHub](https://github.com/sunasty-labs/en16931-parser) | [Docs](packages/javascript-en16931-parser.md) |
+| **`pii-scrub`** | Reversible GDPR PII redactor (IBAN, Luhn cards, IPv4, emails, phones, regional IDs) & CSV/JSON scrubber | [npm](https://www.npmjs.com/package/pii-scrub) · [JSR](https://jsr.io/@sunasty/pii-redactor) · [GitHub](https://github.com/sunasty-labs/pii-scrub) | [Docs](packages/javascript-pii-scrub.md) |
+| **`email-header-forensics`** | RFC 5322/2047 header parser, `Received` hop latency waterfall, SPF/DKIM/DMARC & CLI | [npm](https://www.npmjs.com/package/email-header-forensics) · [JSR](https://jsr.io/@sunasty/email-headers) · [GitHub](https://github.com/sunasty-labs/email-header-forensics) | [Docs](packages/javascript-email-header-forensics.md) |
+| **`asn1-pki`** | ASN.1/DER parser & encoder, X.509 & PKCS#10 CSR inspector, CA/B Forum linter, WebCrypto CSR | [npm](https://www.npmjs.com/package/asn1-pki) · [JSR](https://jsr.io/@sunasty/asn1-pki) · [GitHub](https://github.com/sunasty-labs/asn1-pki) | [Docs](packages/javascript-asn1-pki.md) |
 | **`har-clean`** | Whitelist HAR 1.2 privacy sanitizer, forensic inspector, waterfall & cURL generator | [npm](https://www.npmjs.com/package/har-clean) · [JSR](https://jsr.io/@sunasty/har-sanitizer) · [GitHub](https://github.com/sunasty-labs/har-sanitizer) | [Docs](packages/javascript-har-sanitizer.md) |
 | **`swiss-math`** | Swiss tournament rounds, TCG cut presets & Monte-Carlo tiebreak simulator | [npm](https://www.npmjs.com/package/swiss-math) · [JSR](https://jsr.io/@sunasty/tournament-math) · [GitHub](https://github.com/sunasty-labs/tournament-math) | [Docs](packages/javascript-tournament-math.md) |
 | **`barcode128-svg`** | 1D barcode encoder & SVG generator (Code 128 B/C, EAN-13, UPC-A, Code 39, ITF-14) | [npm](https://www.npmjs.com/package/barcode128-svg) · [JSR](https://jsr.io/@sunasty/code128-svg) · [GitHub](https://github.com/sunasty-labs/code128-svg) | [Docs](packages/javascript-code128-svg.md) |
@@ -46,4 +46,4 @@ The engines documented here power client-side utilities at [sunasty.com](https:/
 - **[Tournament Calculator](https://sunasty.com/tournament-calculator/)** & **[Swiss Tournament Generator](https://sunasty.com/swiss-tournament-generator/)**
 - **[Barcode Generator](https://sunasty.com/barcode-generator/)**
 - **[Color Picker](https://sunasty.com/color-picker/)** & **[Contrast Checker](https://sunasty.com/contrast-checker/)**
-- **[QR Code Scanner](https://sunasty.com/qr-scan/)** & **[QR Generator](https://sunasty.com/qr/)**
+- **[QR Code Scanner](https://sunasty.com/qr-scan/)** & **[QR Generator](https://sunasty.com/qr-code/)**

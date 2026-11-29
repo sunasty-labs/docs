@@ -73,11 +73,12 @@ Options: `-o/--out <file>`, `--domains <list>`, `--retain-paths`, `--retain-time
 | `computeWaterfallSummary` | `(text: string) => HarWaterfallSummary` | Computes normalized entry start times, durations, and stage timings. |
 | `generateCurlCommand` | `(entryValue: unknown) => string` | Builds a shell-quoted `curl` command from a HAR entry object. |
 | `extractResponsePayloads` | `(text: string) => ExtractedPayload[]` | Lists response payload MIME types, byte sizes, and optional text snippets. |
-| `HAR_MAX_BYTES`, `HAR_MAX_ENTRIES`, `HAR_LIMITS` | constants | Input size/entry/depth safety bounds (`HarIssue` thrown on `invalidHar`, `tooManyEntries`, `invalidPolicy`, `retentionBlocked`). |
+| `HAR_MAX_BYTES`, `HAR_MAX_ENTRIES`, `HAR_LIMITS`, `HarIssue` | constants & error class | HAR 1.2 limits and semantic error class (`'invalidHar' \| 'tooManyEntries' \| 'invalidPolicy' \| 'retentionBlocked'`). |
+| `JSON_LIMITS`, `JsonIssue` | constants & error class | Bounded JSON error class (`'tooLarge' \| 'syntax' \| 'duplicateProperty' \| 'depth' \| 'nodes' \| 'numberLimit'`) thrown on malformed JSON, duplicate keys, `> 30 MiB` payloads, nesting depth `> 60`, or node count `> 1,000,000`. |
 
 ---
 
 ## Scope and Limitations
 
 - **Whitelist reconstruction vs blacklist regex**: Rebuilds allowed HAR 1.2 fields explicitly; custom vendor extension keys (`_initiator`, custom cookies, auth tokens) are omitted unless explicitly retained by policy (`retainRequestBodies`, `retainResponseBodies`).
-- **Bounded parser**: Rejects duplicate JSON object keys, extreme nesting, and files exceeding `HAR_LIMITS` (`HarIssue`).
+- **Bounded parser**: Rejects duplicate JSON object keys, malformed syntax, extreme nesting (`> 60`), and files exceeding `30 MiB` with `JsonIssue`, and HAR 1.2 structural/entry violations (`> 20,000` entries) with `HarIssue`.

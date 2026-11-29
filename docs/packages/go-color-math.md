@@ -139,7 +139,7 @@ Calculates the exact contrast ratio between two sRGB colors $(1.0 \le \text{rati
 
 $$\text{Ratio} = \frac{L_1 + 0.05}{L_2 + 0.05} \quad (L_1 \ge L_2)$$
 
-Returns the contrast ratio rounded to 2 decimal places.
+Returns the floored 2-decimal WCAG 2.1 contrast ratio.
 
 ```go
 fg, _ := colormath.ParseHex("#0F766E")
@@ -147,7 +147,19 @@ bg, _ := colormath.ParseHex("#FFFFFF")
 
 ratio := colormath.ContrastRatio(fg, bg)
 fmt.Printf("Contrast: %.2f:1\n", ratio)
-// => Contrast: 5.61:1
+```
+
+---
+
+### 5. OKLCH Conversions
+
+#### `RGBToOKLCH(c RGB) OKLCH` & `OKLCHToRGB(c OKLCH) RGB`
+Converts between 8-bit sRGB and cylindrical OKLCH perceptual coordinates (`Delinearize(lin float64) uint8` converts linear channels back to 8-bit sRGB).
+
+```go
+teal := colormath.RGB{R: 15, G: 118, B: 110}
+oklch := colormath.RGBToOKLCH(teal)
+rebuilt := colormath.OKLCHToRGB(oklch)
 ```
 
 #### `CheckWCAG(ratio float64) WCAGConformance`

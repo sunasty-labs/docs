@@ -3,6 +3,7 @@
 `email-header-forensics` is a zero-dependency TypeScript/ESM library and CLI for **RFC 5322** email header parsing, **RFC 2047** Q/B encoded-word decoding, `Received` hop latency waterfalls, relay IP classification, **From / Reply-To / Return-Path** mismatch detection, and **SPF / DKIM / DMARC** header diagnostics.
 
 - **npm**: [`email-header-forensics`](https://www.npmjs.com/package/email-header-forensics)
+- **JSR**: [`@sunasty/email-headers`](https://jsr.io/@sunasty/email-headers)
 - **Source Code**: [GitHub `sunasty-labs/email-header-forensics`](https://github.com/sunasty-labs/email-header-forensics)
 - **Agent Skill (`agentskills.io`)**: `npx skills add sunasty-labs/skills --skill email-header-forensics`
 - **Live Browser Tool**: [sunasty.com/email-header-analyzer/](https://sunasty.com/email-header-analyzer/)
@@ -14,6 +15,8 @@
 
 ```bash
 npm install email-header-forensics
+# or via JSR
+npx jsr add @sunasty/email-headers
 ```
 
 ---

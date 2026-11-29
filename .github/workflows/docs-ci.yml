@@ -17,11 +17,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: pip install mkdocs
+      - run: pip install mkdocs==1.6.1
       - run: node scripts/gen-llms.mjs
       - run: git diff --exit-code docs/llms.txt docs/llms-full.txt
       - run: mkdocs build --strict
-      - name: Verify canonicals, sitemap.xml, and llms.txt absolute links
+      - name: Verify canonicals, sitemap.xml, llms.txt, and llms-full.txt
         run: |
           node -e "
             const fs = require('fs');
@@ -36,10 +36,18 @@ jobs:
             if (!ecoHtml.includes('https://sunasty-docs.readthedocs.io/en/latest/ecosystem/')) {
               throw new Error('Canonical tag missing ReadTheDocs /en/latest/ecosystem/');
             }
-            const llms = fs.readFileSync('site/llms.txt', 'utf8');
-            const relLinks = [...llms.matchAll(/\]\(([^)]+)\)/g)].filter(m => !/^https?:\/\//.test(m[1]));
-            if (relLinks.length > 0) {
-              throw new Error('llms.txt contains relative links: ' + relLinks.map(m => m[1]).join(', '));
+            for (const file of ['site/llms.txt', 'site/llms-full.txt']) {
+              const txt = fs.readFileSync(file, 'utf8');
+              const relLinks = [...txt.matchAll(/\]\(([^)]+)\)/g)].filter(m => !/^https?:\/\//.test(m[1]));
+              if (relLinks.length > 0) {
+                throw new Error(file + ' contains relative links: ' + relLinks.map(m => m[1]).join(', '));
+              }
+              if (/<!--/.test(txt)) {
+                throw new Error(file + ' contains HTML comment');
+              }
+              if (/bsulyan\/sunasty-/i.test(txt)) {
+                throw new Error(file + ' contains stale bsulyan/sunasty- URL');
+              }
             }
-            console.log('SEO/GEO checks passed: sitemap, canonicals, and llms.txt verified.');
+            console.log('SEO/GEO checks passed: sitemap, canonicals, llms.txt, and llms-full.txt verified.');
           "

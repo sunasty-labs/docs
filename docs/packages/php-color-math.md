@@ -95,7 +95,7 @@ Computes the WCAG 2.1 contrast ratio between two `[r, g, b]` arrays ($1.0 \le \t
 
 $$\text{Ratio} = \frac{L_1 + 0.05}{L_2 + 0.05} \quad (L_1 \ge L_2)$$
 
-Returns the contrast ratio rounded to 2 decimal places.
+Returns the floored 2-decimal WCAG 2.1 contrast ratio.
 
 ```php
 use Sunasty\ColorMath\ColorMath;
@@ -103,9 +103,10 @@ use Sunasty\ColorMath\ColorMath;
 $fg = ColorMath::hexToRgb('#0F766E');
 $bg = ColorMath::hexToRgb('#FFFFFF');
 
+$oklch = ColorMath::rgbToOklch($fg[0], $fg[1], $fg[2]);
+$rebuilt = ColorMath::oklchToRgb($oklch['l'], $oklch['c'], $oklch['h']);
 $ratio = ColorMath::contrastRatio($fg, $bg);
 echo "Contrast ratio: {$ratio}:1\n";
-// => Contrast ratio: 5.61:1
 ```
 
 #### `ColorMath::checkWcag(float $contrast): array`

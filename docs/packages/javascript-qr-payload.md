@@ -10,7 +10,7 @@ Originally developed for the [Sunasty QR Code Scanner & Generator](https://sunas
 
 - **npm Registry**: [`qr-payload-parser` on npmjs.com](https://www.npmjs.com/package/qr-payload-parser)
 - **JSR Registry**: [`@sunasty/qr-payload` on jsr.io](https://jsr.io/@sunasty/qr-payload)
-- **CDN (ESM)**: `https://cdn.jsdelivr.net/npm/qr-payload-parser@1.0.0/+esm`
+- **CDN (ESM)**: `https://cdn.jsdelivr.net/npm/qr-payload-parser@1.0.2/+esm`
 - **Source Code**: [GitHub sunasty-labs/qr-payload](https://github.com/sunasty-labs/qr-payload)
 - **License**: MIT
 - **Dependencies**: 0 external runtime dependencies (< 6 kB minified + gzipped)
@@ -39,7 +39,7 @@ bun add qr-payload-parser
 
 ```html
 <script type="module">
-  import { parseQrPayload, generateTotpCode } from 'https://cdn.jsdelivr.net/npm/qr-payload-parser@1.0.0/+esm';
+  import { parseQrPayload, generateTotpCode } from 'https://cdn.jsdelivr.net/npm/qr-payload-parser@1.0.2/+esm';
 
   const payload = parseQrPayload('WIFI:S:MyNetwork;T:WPA;P:SecretKey123;;');
   console.log(payload);

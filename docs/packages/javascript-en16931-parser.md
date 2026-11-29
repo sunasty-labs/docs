@@ -3,6 +3,7 @@
 `en16931-parser` is a zero-dependency TypeScript/ESM library and CLI for parsing and arithmetically validating **EN 16931**, **Factur-X**, **ZUGFeRD** (UN/CEFACT CII `CrossIndustryInvoice`), and **XRechnung / Peppol** (OASIS UBL 2.1 `Invoice` and `CreditNote`) electronic invoices.
 
 - **npm**: [`en16931-parser`](https://www.npmjs.com/package/en16931-parser)
+- **JSR**: [`@sunasty/einvoice-parser`](https://jsr.io/@sunasty/einvoice-parser)
 - **Source Code**: [GitHub `sunasty-labs/en16931-parser`](https://github.com/sunasty-labs/en16931-parser)
 - **Agent Skill (`agentskills.io`)**: `npx skills add sunasty-labs/skills --skill en16931-parser`
 - **Live Browser Tool**: [sunasty.com/einvoice-viewer/](https://sunasty.com/einvoice-viewer/)
@@ -14,6 +15,8 @@
 
 ```bash
 npm install en16931-parser
+# or via JSR
+npx jsr add @sunasty/einvoice-parser
 ```
 
 ---

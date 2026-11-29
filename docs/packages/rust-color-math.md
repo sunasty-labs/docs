@@ -23,7 +23,7 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-sunasty-color-math = "1.0.0"
+sunasty-color-math = "1.0.2"
 ```
 
 Or install via the `cargo` command line:
@@ -118,7 +118,7 @@ Calculates the WCAG 2.1 contrast ratio between two colors ($1.0 \le \text{ratio}
 
 $$\text{Ratio} = \frac{L_1 + 0.05}{L_2 + 0.05} \quad (L_1 \ge L_2)$$
 
-Returns the contrast ratio rounded to 2 decimal places.
+Returns the floored 2-decimal WCAG 2.1 contrast ratio.
 
 ```rust
 use sunasty_color_math::Rgb;
@@ -128,7 +128,11 @@ let bg = Rgb::from_hex("#FFFFFF").unwrap();
 
 let ratio = fg.contrast_ratio(&bg);
 println!("Contrast ratio: {}:1", ratio);
-// => Contrast ratio: 5.61:1
+
+// Convert sRGB <-> OKLCH
+let oklch = fg.to_oklch();
+let back = oklch.to_rgb();
+assert_eq!(back, fg);
 ```
 
 #### `WcagConformance` Struct

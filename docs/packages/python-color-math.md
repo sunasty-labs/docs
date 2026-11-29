@@ -9,7 +9,7 @@ Designed for server-side image processing pipelines, CLI color generators, web a
 ## Package Overview
 
 - **PyPI Registry**: [`sunasty-color-math` on PyPI](https://pypi.org/project/sunasty-color-math/)
-- **Source Code**: [GitHub sunasty-labs/color-math](https://github.com/sunasty-labs/color-math)
+- **Related Ecosystem**: [Sunasty Labs Documentation](https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-color-math/) (JS/TS port on [`sunasty-labs/color-math`](https://github.com/sunasty-labs/color-math))
 - **License**: MIT
 - **Requirements**: Python `>= 3.8` (no external dependencies, standard library only)
 - **Typing**: Fully typed with PEP 484 type annotations

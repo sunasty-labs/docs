@@ -36,12 +36,12 @@ Because hue $H$ and chroma $C$ are held constant, the color remains distinctly r
 ## Complete TypeScript Implementation
 
 ```typescript
-import { 
-  rgbToOklch, 
-  oklchToRgb, 
-  contrastRatio, 
-  hexToRgb, 
-  rgbToHex 
+import {
+  rgbToOklch,
+  oklchToRgb,
+  computeContrastRatio,
+  hexToRgb,
+  rgbToHex,
 } from 'oklch-wcag';
 
 interface AccessibleColorResult {
@@ -53,8 +53,8 @@ interface AccessibleColorResult {
 }
 
 /**
- * Automatically adjusts the lightness of a color in OKLCH space
- * until it achieves the requested WCAG contrast ratio on a background.
+ * Custom OKLCH binary-search lightness solver built on top of oklch-wcag primitives
+ * (note: the built-in autoFixContrastForAA() helper uses HSL lightness steps).
  */
 export function ensureAccessibleContrast(
   foregroundHex: string,
@@ -63,39 +63,43 @@ export function ensureAccessibleContrast(
 ): AccessibleColorResult {
   const fgRgb = hexToRgb(foregroundHex);
   const bgRgb = hexToRgb(backgroundHex);
+  if (!fgRgb || !bgRgb) {
+    throw new Error('Invalid hex color input');
+  }
 
-  const initialRatio = contrastRatio(fgRgb, bgRgb);
+  const initialRatio = computeContrastRatio(foregroundHex, backgroundHex).ratio;
+  const initialOklch = rgbToOklch(fgRgb.r, fgRgb.g, fgRgb.b);
   if (initialRatio >= targetRatio) {
     return {
       hex: foregroundHex,
       originalRatio: initialRatio,
       finalRatio: initialRatio,
-      adjustedL: rgbToOklch(fgRgb[0], fgRgb[1], fgRgb[2])[0],
+      adjustedL: initialOklch.L,
       iterations: 0
     };
   }
 
-  const [initialL, chroma, hue] = rgbToOklch(fgRgb[0], fgRgb[1], fgRgb[2]);
-  const bgL = rgbToOklch(bgRgb[0], bgRgb[1], bgRgb[2])[0];
+  const bgL = rgbToOklch(bgRgb.r, bgRgb.g, bgRgb.b).L;
 
-  // If background is light (L > 0.5), we need a darker foreground (search towards 0.0)
-  // If background is dark (L <= 0.5), we need a lighter foreground (search towards 1.0)
+  // If background is light (L > 0.5), search darker foreground (towards 0.0)
+  // If background is dark (L <= 0.5), search lighter foreground (towards 1.0)
   const searchLighter = bgL <= 0.5;
 
-  let low = searchLighter ? initialL : 0.0;
-  let high = searchLighter ? 1.0 : initialL;
-  let bestRgb = fgRgb;
+  let low = searchLighter ? initialOklch.L : 0.0;
+  let high = searchLighter ? 1.0 : initialOklch.L;
+  let bestHex = rgbToHex(fgRgb.r, fgRgb.g, fgRgb.b);
   let bestRatio = initialRatio;
-  let bestL = initialL;
+  let bestL = initialOklch.L;
 
   // 12 iterations gives precision within 0.0002 on Lightness
   for (let i = 0; i < 12; i++) {
     const midL = (low + high) / 2;
-    const candidateRgb = oklchToRgb(midL, chroma, hue);
-    const candidateRatio = contrastRatio(candidateRgb, bgRgb);
+    const candidateRgb = oklchToRgb(midL, initialOklch.C, initialOklch.h);
+    const candidateHex = rgbToHex(candidateRgb.r, candidateRgb.g, candidateRgb.b);
+    const candidateRatio = computeContrastRatio(candidateHex, backgroundHex).ratio;
 
     if (candidateRatio >= targetRatio) {
-      bestRgb = candidateRgb;
+      bestHex = candidateHex;
       bestRatio = candidateRatio;
       bestL = midL;
 
@@ -115,7 +119,7 @@ export function ensureAccessibleContrast(
   }
 
   return {
-    hex: rgbToHex(bestRgb[0], bestRgb[1], bestRgb[2]),
+    hex: bestHex,
     originalRatio: initialRatio,
     finalRatio: bestRatio,
     adjustedL: bestL,

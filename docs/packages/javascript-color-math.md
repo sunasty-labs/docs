@@ -10,7 +10,7 @@ Originally developed for the [Sunasty Color Picker](https://sunasty.com/color-pi
 
 - **npm Registry**: [`oklch-wcag` on npmjs.com](https://www.npmjs.com/package/oklch-wcag)
 - **JSR Registry**: [`@sunasty/color-math` on jsr.io](https://jsr.io/@sunasty/color-math)
-- **CDN (ESM)**: `https://cdn.jsdelivr.net/npm/oklch-wcag@1.0.0/+esm`
+- **CDN (ESM)**: `https://cdn.jsdelivr.net/npm/oklch-wcag@1.0.2/+esm`
 - **Source Code**: [GitHub sunasty-labs/color-math](https://github.com/sunasty-labs/color-math)
 - **License**: MIT
 - **Bundle Size**: Zero external dependencies (< 4 kB minified + gzipped)
@@ -38,7 +38,7 @@ bun add oklch-wcag
 
 ```html
 <script type="module">
-  import { hexToRgb, computeContrastRatio } from 'https://cdn.jsdelivr.net/npm/oklch-wcag@1.0.0/+esm';
+  import { hexToRgb, computeContrastRatio } from 'https://cdn.jsdelivr.net/npm/oklch-wcag@1.0.2/+esm';
   
   const contrast = computeContrastRatio('#0F766E', '#FFFFFF');
   console.log(`Contrast ratio: ${contrast.ratio}:1`);
@@ -140,7 +140,7 @@ console.log(result);
 ```
 
 #### `autoFixContrastForAA(fgHex: string, bgHex: string, targetRatio: number = 4.5): string`
-Performs an automated binary search in OKLCH perceptual lightness space to adjust the foreground color until it achieves the required contrast ratio against the background, preserving the original hue and saturation.
+Steps foreground HSL lightness (preserving HSL hue and saturation) toward black or white until it achieves the required contrast ratio against the background.
 
 ```typescript
 import { autoFixContrastForAA } from 'oklch-wcag';

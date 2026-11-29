@@ -86,6 +86,18 @@ llmsLines.push('- [Sunasty Labs Agent Skills (agentskills.io)](https://github.co
 
 writeFileSync(join(docsDir, 'llms.txt'), llmsLines.join('\n') + '\n', 'utf8');
 
+function absolutizeRelativeMdLinks(md, sourceRel) {
+  const sourceDir = dirname(sourceRel);
+  return md.replace(/\]\(([^)\s]+)\)/g, (full, target) => {
+    if (/^(?:https?:\/\/|mailto:|#|\/)/i.test(target)) return full;
+    const [rawPath, hash] = target.split('#');
+    if (!rawPath.endsWith('.md')) return full;
+    const resolved = sourceDir === '.' ? rawPath : join(sourceDir, rawPath).replace(/\\/g, '/');
+    const url = toUrlPath(resolved) + (hash ? `#${hash}` : '');
+    return `](${url})`;
+  });
+}
+
 // Build llms-full.txt cleanly from index.md + all packages + ecosystem.md (absolute canonical URL per section)
 const fullSources = ['index.md', ...packageFiles, 'ecosystem.md'];
 const fullParts = [
@@ -95,7 +107,8 @@ const fullParts = [
   '',
 ];
 for (const rel of fullSources) {
-  const content = readFileSync(join(docsDir, rel), 'utf8').replace(/\r\n/g, '\n').trim();
+  const raw = readFileSync(join(docsDir, rel), 'utf8').replace(/\r\n/g, '\n').trim();
+  const content = absolutizeRelativeMdLinks(raw, rel);
   fullParts.push(`Source: ${toUrlPath(rel)}`, '', content, '', '---', '');
 }
 writeFileSync(join(docsDir, 'llms-full.txt'), fullParts.join('\n'), 'utf8');

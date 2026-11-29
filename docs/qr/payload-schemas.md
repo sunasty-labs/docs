@@ -23,10 +23,10 @@ WIFI:T:<AuthType>;S:<SSID>;P:<Password>;H:<Hidden>;;
 #### Parsed Output Structure
 ```typescript
 interface WifiPayload {
-  type: 'wifi';
+  kind: 'wifi';
   ssid: string;
-  auth: 'WPA' | 'WEP' | 'nopass';
-  password?: string;
+  encryption: string;
+  password: string;
   hidden: boolean;
 }
 ```
@@ -86,13 +86,13 @@ import { parseQrPayload } from 'qr-payload-parser';
 
 // 1. Parse Wi-Fi
 const wifi = parseQrPayload('WIFI:T:WPA;S:SunastyOffice;P:SuperSecretPass;H:false;;');
-if (wifi.type === 'wifi') {
-  console.log(`SSID: ${wifi.ssid}, Security: ${wifi.auth}`);
+if (wifi.kind === 'wifi') {
+  console.log(`SSID: ${wifi.ssid}, Security: ${wifi.encryption}`);
 }
 
 // 2. Parse 2FA Authenticator Seed
 const totp = parseQrPayload('otpauth://totp/Sunasty:admin@sunasty.com?secret=JBSWY3DPEHPK3PXP&issuer=Sunasty');
-if (totp.type === 'totp') {
+if (totp.kind === 'totp') {
   console.log(`Issuer: ${totp.issuer}, Account: ${totp.label}`);
 }
 ```
