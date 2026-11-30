@@ -51,3 +51,15 @@ jobs:
             }
             console.log('SEO/GEO checks passed: sitemap, canonicals, llms.txt, and llms-full.txt verified.');
           "
+      - name: Trigger ReadTheDocs rebuild
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          RTD_TOKEN: ${{ secrets.RTD_TOKEN }}
+        run: |
+          if [ -z "$RTD_TOKEN" ]; then
+            echo "RTD_TOKEN secret not set; skipping ReadTheDocs trigger."
+            exit 0
+          fi
+          curl -fsSL -X POST \
+            -H "Authorization: Token $RTD_TOKEN" \
+            "https://app.readthedocs.org/api/v3/projects/sunasty-docs/versions/latest/builds/"
