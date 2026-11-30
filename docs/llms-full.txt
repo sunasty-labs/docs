@@ -1080,7 +1080,7 @@ interface EmailPayload {
 ```
 
 ##### SMS (`SmsPayload`)
-Supports `smsto:+123456789:Hello` and `SMS:+123456789:Hello`.
+Supports `smsto:+123456789:Hello` (colon-delimited) and `sms:+123456789?body=Hello` (URI query parameter).
 
 ##### Phone Call (`PhonePayload`)
 Supports `tel:+123456789`.

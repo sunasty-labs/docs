@@ -71,7 +71,12 @@ export function scanMultiScaleCanvas(canvas: HTMLCanvasElement): DetectedQrCode[
   if (fullResult) {
     results.push({
       data: fullResult.data,
-      location: fullResult.location
+      location: {
+        topLeft: fullResult.location.topLeftCorner,
+        topRight: fullResult.location.topRightCorner,
+        bottomRight: fullResult.location.bottomRightCorner,
+        bottomLeft: fullResult.location.bottomLeftCorner,
+      },
     });
   }
 
