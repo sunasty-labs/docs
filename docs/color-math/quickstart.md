@@ -1,6 +1,6 @@
 # Multi-Language Quickstart
 
-The `sunasty-color-math` algorithm is published in five official language implementations, all sharing identical mathematical results and zero runtime dependencies.
+The `sunasty-color-math` algorithm is published with zero runtime dependencies across six language ecosystems (JavaScript/TypeScript, Python, Rust, Go, PHP, plus [Dart](https://pub.dev/packages/sunasty_color_math) in the package reference), sharing the same sRGB/OKLCH conversion and WCAG 2.1 contrast equations (`oklch-wcag` formats uppercase `#RRGGBB` and rounds OKLCH to `2/2/0` decimals with `h = 0` when `C < 0.004`, while the non-JS ports format lowercase `#rrggbb` and round OKLCH to `4/4/2` decimals).
 
 ---
 

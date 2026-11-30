@@ -194,8 +194,8 @@ Converts RGBA pixel buffer to a high-contrast binary map with optional color inv
 const ctx = canvas.getContext('2d');
 const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
 
-// Invert and binarize for inverted QR codes
-applyHighContrastThreshold(imgData.data, 128, true);
+// Invert and binarize for inverted QR codes (returns a new Uint8ClampedArray)
+imgData.data.set(applyHighContrastThreshold(imgData.data, 128, true));
 ctx.putImageData(imgData, 0, 0);
 ```
 

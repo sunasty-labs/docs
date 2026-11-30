@@ -70,7 +70,8 @@ cat message.eml | npx email-header-forensics --stdin --json
 | `extractAuthResults` | `(fields: HeaderField[]) => AuthResults` | Extracts `spf`, `dkim`, and `dmarc` outcomes after stripping balanced `(...)` comments to prevent comment spoofing. |
 | `compareAddresses` | `(fields: HeaderField[]) => AddressComparison` | Compares `From`, `Reply-To`, and `Return-Path` domains using angle-bracket address precedence (`extractAddress`). |
 | `evaluateDmarcAlignment` | `(input: DmarcAlignmentInput) => DmarcAlignmentResult` | Computes relaxed/strict SPF and DKIM domain alignment. |
-| `extractRelayIps` / `classifyRelayIp` | `(text: string) => Array<{ ip: string; type: RelayIpType }>` | Extracts IPv4/IPv6 relay tokens and classifies `public`, `private`, `loopback`, `link-local`, `cgnat`, or `unknown`. |
+| `extractRelayIps` | `(text: string) => Array<{ ip: string; type: RelayIpType }>` | Extracts deduplicated IPv4/IPv6 relay addresses from header blocks and classifies each IP. |
+| `classifyRelayIp` | `(ip: string) => RelayIpType` | Classifies a single IPv4/IPv6 address as `public`, `private`, `loopback`, `link-local`, `cgnat`, or `unknown`. |
 | `parseEmailHeaders` | `(input: string, profile?: 'standard' \| 'constrained') => ParsedEmailHeaders` | Strict RFC 5322/2047 linter throwing `EmailHeaderError` on control chars, orphan folds, or size bounds (`EMAIL_HEADER_LIMITS`). |
 | `decodeEncodedWords` | `(value: string) => DecodedEncodedWords` | Decodes RFC 2047 Q and Base64 (`B`) encoded words. |
 

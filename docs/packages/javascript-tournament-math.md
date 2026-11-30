@@ -59,7 +59,8 @@ console.log('Top 8 probability:', probRankAtMost(sim, 8), 'Mean OMW%:', sim.omwM
 | Symbol | Signature / Value | Description |
 | :--- | :--- | :--- |
 | `PRESETS`, `SPORT_PRESETS`, `ALL_PRESETS` | `readonly Preset[]` | Official stepped round tables, cut rules, points, and bye tiebreaker policies. |
-| `getPreset` | `(id: string) => Preset \| undefined` | Finds a preset by exact ID (`'mtg'`, `'pokemon'`, `'ygo-local'`, `'ygo-ots'`, `'ygo-regional'`, `'ygo-ycs'`, `'ygo-national'`, `'ygo-continental'`, `'lorcana'`, `'one-piece'`, `'fab'`); use `resolveTournamentGameParam('yugioh')` for friendly aliases. |
+| `getPreset` | `(id: string) => Preset \| undefined` | Finds a preset by exact ID (`'mtg'`, `'pokemon'`, `'lorcana'`, `'one-piece'`, `'fab'`, `'ygo-local'`, `'ygo-ots'`, `'ygo-regional'`, `'ygo-ycs'`, `'ygo-national'`, `'ygo-continental'`, `'generic'`, `'chess-fide'`, `'table-tennis'`, `'esports-swiss-bo1'`, `'esports-swiss-bo3'`). |
+| `resolveTournamentGameParam`, `parseTournamentLocationGame` | `(raw) => string \| null` / `(search, hash) => string \| null` | Normalizes URL `?game=` aliases (e.g. `'magic'` -> `'mtg'`, `'yugioh'` -> `'yugioh'`, `'chess'` -> `'chess'`) into URL game tokens rather than exact `getPreset` IDs. |
 | `computeStructure` | `(preset, players, territory?, overrides?) => StructureResult` | Computes rounds, cut size, invite spots, Day 2 thresholds, and binomial/draw-adjusted record buckets (`field`). |
 | `resolveInviteSpots`, `resolveDayTwo`, `wcqPointsFirst` | functions | Resolves regional invite counts, Day 2 rules, and Yu-Gi-Oh! WCQ cutoff points. |
 | `exportScheduleCsv`, `exportScheduleText` | `(structure: StructureResult) => string` | Serializes round/record breakdown tables to CSV or text. |
