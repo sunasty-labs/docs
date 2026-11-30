@@ -1442,7 +1442,7 @@ from sunasty_color_math import rgb_to_oklch
 
 l, c, h = rgb_to_oklch(15, 118, 110)
 print(f"Lightness: {l:.4f}, Chroma: {c:.4f}, Hue: {h:.2f}°")
-# => Lightness: 0.4851, Chroma: 0.0882, Hue: 184.21°
+# => Lightness: 0.5109, Chroma: 0.0861, Hue: 186.39°
 ```
 
 #### `oklch_to_rgb(l_val: float, c_val: float, h_deg: float) -> Tuple[int, int, int]`
@@ -1451,7 +1451,7 @@ Converts cylindrical OKLCH coordinates back into standard 8-bit sRGB `(r, g, b)`
 ```python
 from sunasty_color_math import oklch_to_rgb, rgb_to_hex
 
-r, g, b = oklch_to_rgb(0.4851, 0.0882, 184.21)
+r, g, b = oklch_to_rgb(0.5109, 0.0861, 186.39)
 print(rgb_to_hex(r, g, b))
 # => "#0f766e"
 ```
@@ -1487,7 +1487,7 @@ bg = hex_to_rgb("#FFFFFF")
 
 ratio = contrast_ratio(fg, bg)
 print(f"Contrast ratio: {ratio}:1")
-# => Contrast ratio: 5.61:1
+# => Contrast ratio: 5.47:1
 ```
 
 #### `check_wcag(contrast: float) -> Dict[str, Any]`
@@ -1496,7 +1496,7 @@ Evaluates a contrast ratio against WCAG 2.1 AA and AAA thresholds for normal and
 Returns a dictionary:
 ```python
 {
-    "ratio": 5.61,
+    "ratio": 5.47,
     "aa_normal": True,   # >= 4.5
     "aa_large": True,    # >= 3.0
     "aaa_normal": False, # >= 7.0
