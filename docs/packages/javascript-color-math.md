@@ -51,6 +51,9 @@ bun add oklch-wcag
 
 ### 1. Color Parsing & Normalization
 
+#### `clamp(val: number, min: number, max: number): number`
+Clamps a numeric value to the inclusive range `[min, max]`.
+
 #### `hexToRgb(hex: string): RgbColor | null`
 Parses a 3-character (`#fff`) or 6-character (`#ffffff`) hexadecimal color string. Tolerates leading whitespace and optional leading `#`. Returns `{ r: number, g: number, b: number }` with values between `0` and `255`, or `null` if invalid.
 
@@ -77,6 +80,9 @@ Flexible parser supporting multiple color string notations:
 - Functional RGB: `rgb(15, 118, 110)`
 - Functional HSL: `hsl(175, 77%, 26%)`
 - Functional OKLCH: `oklch(0.51 0.09 186)`
+
+#### `formatAllColorNotations(r: number, g: number, b: number): ColorNotations`
+Computes `{ hex, rgb, hsl, oklch, rgbStr, hslStr, oklchStr, tailwind }` in one call for 8-bit sRGB channels.
 
 ---
 
@@ -187,6 +193,19 @@ const harmonies = generateHarmonies(15, 118, 110);
 console.log(`Complementary: ${harmonies.complementary}`);
 // => "#750F18"
 ```
+
+---
+
+### 5. RGBA Palette Quantization & Export
+
+#### `extractDominantPaletteFromRgba(data: Uint8ClampedArray | Uint8Array, width: number, height: number, maxColors: number = 12): PaletteSwatch[]`
+Samples an RGBA pixel buffer (up to 16,000 pixels, ignoring pixels with alpha `< 128`), quantizes channels in 16-unit buckets, merges swatches closer than Euclidean RGB distance `24`, and returns `{ hex, count, percentage }[]`.
+
+#### `exportPaletteToCssVars(colors: Array<string | { hex: string }>): string`
+Formats extracted palette swatches or hex strings into `:root { --color-1: #...; }` CSS custom properties.
+
+#### `exportPaletteToJson(colors: unknown[]): string`
+Serializes extracted palette swatches to pretty-printed JSON (`JSON.stringify(colors ?? [], null, 2)`).
 
 ---
 

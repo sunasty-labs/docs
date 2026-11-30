@@ -115,7 +115,7 @@ Evaluates a contrast ratio against WCAG 2.1 AA and AAA thresholds.
 Returns an associative array:
 ```php
 [
-    'ratio' => 5.61,
+    'ratio' => 5.47,
     'aa_normal' => true,   // >= 4.5
     'aa_large' => true,    // >= 3.0
     'aaa_normal' => false, // >= 7.0
