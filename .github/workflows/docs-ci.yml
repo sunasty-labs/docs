@@ -58,7 +58,7 @@ jobs:
               }
             }
             const fullTxt = fs.readFileSync('site/llms-full.txt', 'utf8');
-            for (const stale of ['hexToRgb(\'#0F766E\')', 'contrastRatioHex(', 'passesWcagAA(']) {
+            for (const stale of ['contrastRatioHex(', 'passesWcagAA(', 'passesWcagAAA(']) {
               if (fullTxt.includes(stale)) {
                 throw new Error('llms-full.txt contains stale Dart API: ' + stale);
               }
