@@ -1,6 +1,6 @@
 # sunasty_color_math (Dart & Flutter)
 
-Official documentation for the `sunasty_color_math` package published on [pub.dev](https://pub.dev/packages/sunasty_color_math) under the Verified Publisher **`sunasty.com`**. A zero-dependency, high-performance Dart and Flutter library for sRGB, HSL, and OKLCH color space conversions, relative luminance calculation, and WCAG 2.1 accessibility contrast verification.
+Official documentation for the `sunasty_color_math` package published on [pub.dev](https://pub.dev/packages/sunasty_color_math) under the Verified Publisher **`sunasty.com`**. A zero-dependency Dart and Flutter library for sRGB, HEX, and OKLCH color space conversions, relative luminance calculation, and WCAG 2.1 accessibility contrast verification.
 
 Originally developed for the [Sunasty Color Picker](https://sunasty.com/color-picker/) client-side tool and the [Sunasty Developer Suite](https://sunasty.com/dev/).
 
@@ -9,11 +9,11 @@ Originally developed for the [Sunasty Color Picker](https://sunasty.com/color-pi
 ## Package Overview
 
 - **pub.dev Registry**: [`sunasty_color_math` on pub.dev](https://pub.dev/packages/sunasty_color_math)
-- **Publisher**: Verified Publisher **`sunasty.com`** (160 / 160 pub points)
+- **Publisher**: Verified Publisher **`sunasty.com`**
 - **Source Code**: [GitHub sunasty-labs/color-math-dart](https://github.com/sunasty-labs/color-math-dart)
 - **License**: MIT
 - **Dependencies**: 0 external runtime dependencies
-- **Platforms**: Flutter, Dart VM, Web (WASM-ready), Android, iOS, Windows, Linux, macOS
+- **Platforms**: Flutter, Dart VM, Web, Android, iOS, Windows, Linux, macOS
 - **Null Safety**: Sound null safety enabled (Dart 3+ compatible)
 
 ---
@@ -40,22 +40,20 @@ flutter pub add sunasty_color_math
 import 'package:sunasty_color_math/sunasty_color_math.dart';
 
 void main() {
-  // 1. Parse HEX to RGB
-  final teal = hexToRgb('#0F766E');
-  print('RGB: ${teal.r}, ${teal.g}, ${teal.b}');
+  // 1. Parse HEX to RGB (nullable RgbColor?)
+  final teal = parseHex('#0F766E')!;
+  const white = RgbColor(255, 255, 255);
+  print('RGB: ${teal.r}, ${teal.g}, ${teal.b}'); // 15, 118, 110
 
   // 2. Convert to OKLCH perceptual space
   final oklch = rgbToOklch(teal.r, teal.g, teal.b);
-  print('OKLCH: L=${oklch.l.toStringAsFixed(3)}, C=${oklch.c.toStringAsFixed(3)}, H=${oklch.h.toStringAsFixed(1)}°');
+  print('OKLCH: L=${oklch.l}, C=${oklch.c}, h=${oklch.h}°');
 
   // 3. Compute WCAG 2.1 contrast ratio against white
-  final contrast = contrastRatioHex('#0F766E', '#FFFFFF');
-  print('Contrast ratio: ${contrast.toStringAsFixed(2)}:1');
-  print('Passes WCAG AA normal text: ${passesWcagAA(contrast)}');
-
-  // 4. Auto-fix lightness to guarantee AA compliance
-  final fixedHex = autoFixContrastForAA('#38BDF8', '#FFFFFF');
-  print('Adjusted accessible color: $fixedHex');
+  final ratio = teal.contrastWith(white);
+  final conformance = checkWcag(ratio);
+  print('Contrast ratio: $ratio:1');
+  print('Passes WCAG AA normal text: ${conformance.aaNormal}');
 }
 ```
 
@@ -63,18 +61,30 @@ void main() {
 
 ## API Reference
 
+### Classes
+
+- `RgbColor(int r, int g, int b)`: Immutable 8-bit sRGB color with `.toHex()`, `.luminance`, and `.contrastWith(RgbColor other)`.
+- `OklchColor(double l, double c, double h)`: Cylindrical OKLCH color coordinate with `.toRgb()`.
+- `WcagConformance`: Contrast report exposing `ratio`, `aaNormal`, `aaLarge`, `aaaNormal`, and `aaaLarge`.
+
 ### Color Conversions
 
-- `RgbColor hexToRgb(String hex)`: Converts 3-digit or 6-digit hex string into RGB integers (`0..255`).
-- `String rgbToHex(int r, int g, int b)`: Converts RGB integers into standard `#RRGGBB` format.
-- `OklchColor rgbToOklch(int r, int g, int b)`: Converts sRGB into Oklab perceptual color space using Björn Ottosson's matrices.
-- `RgbColor oklchToRgb(double l, double c, double h)`: Converts OKLCH coordinates back to sRGB with gamuting.
+- `RgbColor? parseHex(String hexStr)`: Parses a 3-digit or 6-digit hex string (with or without `#`) into `RgbColor`, or returns `null` if invalid.
+- `String rgbToHex(int r, int g, int b)`: Clamps RGB channels (`0..255`) and formats as lowercase `#rrggbb`.
+- `double linearizeSrgb(num c8bit)`: Converts an 8-bit sRGB channel into linear light (`0.0..1.0`).
+- `int delinearizeSrgb(double lin)`: Converts a linear light value (`0.0..1.0`) back into an 8-bit integer (`0..255`).
+- `OklchColor rgbToOklch(int r, int g, int b)`: Converts sRGB into cylindrical OKLCH coordinates using Björn Ottosson's Oklab matrices.
+- `RgbColor oklchToRgb(double lVal, double cVal, double hDeg)`: Converts OKLCH coordinates back into an 8-bit `RgbColor`.
 
 ### Contrast & Accessibility
 
-- `double relativeLuminance(int r, int g, int b)`: Implements IEC 61966-2-1 gamma linearization.
-- `double contrastRatio(RgbColor foreground, RgbColor background)`: Returns contrast ratio from `1.0` to `21.0`.
-- `double contrastRatioHex(String fgHex, String bgHex)`: Computes contrast ratio directly between two hex strings.
-- `bool passesWcagAA(double ratio, {bool isLargeText = false})`: Checks 4.5:1 (normal) or 3.0:1 (large) threshold.
-- `bool passesWcagAAA(double ratio, {bool isLargeText = false})`: Checks 7.0:1 (normal) or 4.5:1 (large) threshold.
-- `String autoFixContrastForAA(String fgHex, String bgHex)`: Binary search optimizer on OKLCH lightness $L$ preserving hue and chroma.
+- `double relativeLuminance(int r, int g, int b)`: Implements IEC 61966-2-1 gamma linearization and BT.709 coefficients.
+- `double contrastRatio(RgbColor colorA, RgbColor colorB)`: Computes the WCAG 2.1 contrast ratio floored to two decimal places (`1.0` to `21.0`).
+- `WcagConformance checkWcag(double contrast)`: Evaluates AA (`>= 4.5` normal / `>= 3.0` large) and AAA (`>= 7.0` normal / `>= 4.5` large) thresholds.
+
+---
+
+## Interactive Playground
+
+- [Sunasty Color Picker](https://sunasty.com/color-picker/)
+- [Sunasty Contrast Checker](https://sunasty.com/contrast-checker/)

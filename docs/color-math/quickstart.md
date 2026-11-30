@@ -89,7 +89,7 @@ print(f"OKLCH Lightness: {lightness:.3f}, Chroma: {chroma:.3f}, Hue: {hue:.1f}°
 
 ## 3. Rust
 
-Published on crates.io as [`sunasty-color-math`](https://crates.io/crates/sunasty-color-math). Zero external dependencies, `#![no_std]` compatible core.
+Published on crates.io as [`sunasty-color-math`](https://crates.io/crates/sunasty-color-math). Zero external dependencies, pure Rust 2021 standard library implementation.
 
 ### Installation
 Add to your `Cargo.toml`:

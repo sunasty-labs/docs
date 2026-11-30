@@ -24,10 +24,10 @@ All core parsing, validation, sanitization, and mathematical engines are publish
 | **`oklch-wcag`** | sRGB, HEX, HSL & OKLCH color conversions + WCAG 2.1 contrast & quantization | [npm](https://www.npmjs.com/package/oklch-wcag) · [JSR](https://jsr.io/@sunasty/color-math) · [GitHub](https://github.com/sunasty-labs/color-math) | [Docs](packages/javascript-color-math.md) |
 | **`qr-payload-parser`** | Wi-Fi, vCard & RFC 6238 TOTP QR payload parser + WebCrypto generator | [npm](https://www.npmjs.com/package/qr-payload-parser) · [JSR](https://jsr.io/@sunasty/qr-payload) · [GitHub](https://github.com/sunasty-labs/qr-payload) | [Docs](packages/javascript-qr-payload.md) |
 | **`sunasty-color-math`** | Python 3.8+ sRGB, OKLCH & WCAG 2.1 contrast math | [PyPI](https://pypi.org/project/sunasty-color-math/) | [Docs](packages/python-color-math.md) |
-| **`sunasty-color-math`** | Rust 2021 sRGB & WCAG 2.1 contrast math | [crates.io](https://crates.io/crates/sunasty-color-math) · [docs.rs](https://docs.rs/sunasty-color-math/latest/sunasty_color_math/) · [GitHub](https://github.com/sunasty-labs/color-math-rs) | [Docs](packages/rust-color-math.md) |
+| **`sunasty-color-math`** | Rust 2021 sRGB, OKLCH & WCAG 2.1 contrast math | [crates.io](https://crates.io/crates/sunasty-color-math) · [docs.rs](https://docs.rs/sunasty-color-math/latest/sunasty_color_math/) · [GitHub](https://github.com/sunasty-labs/color-math-rs) | [Docs](packages/rust-color-math.md) |
 | **`sunasty_color_math`** | Dart 3 / Flutter sRGB, OKLCH & WCAG 2.1 contrast | [pub.dev](https://pub.dev/packages/sunasty_color_math) · [GitHub](https://github.com/sunasty-labs/color-math-dart) | [Docs](packages/dart-color-math.md) |
 | **`sunasty-labs/color-math-go`** | Go 1.21+ sRGB, OKLCH & WCAG 2.1 contrast | [pkg.go.dev](https://pkg.go.dev/github.com/sunasty-labs/color-math-go) · [GitHub](https://github.com/sunasty-labs/color-math-go) | [Docs](packages/go-color-math.md) |
-| **`sunasty/color-math`** | PHP 8.1+ Composer sRGB & WCAG 2.1 contrast | [Packagist](https://packagist.org/packages/sunasty/color-math) · [GitHub](https://github.com/sunasty-labs/color-math-php) | [Docs](packages/php-color-math.md) |
+| **`sunasty/color-math`** | PHP 8.1+ Composer sRGB, OKLCH & WCAG 2.1 contrast | [Packagist](https://packagist.org/packages/sunasty/color-math) · [GitHub](https://github.com/sunasty-labs/color-math-php) | [Docs](packages/php-color-math.md) |
 
 ## Agent Skills & Machine-Readable Documentation
 

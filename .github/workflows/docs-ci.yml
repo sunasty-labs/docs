@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: pip install mkdocs==1.6.1
+      - run: pip install -r requirements.txt
       - run: node scripts/gen-llms.mjs
       - run: git diff --exit-code docs/llms.txt docs/llms-full.txt
       - run: mkdocs build --strict
@@ -38,15 +41,26 @@ jobs:
             }
             for (const file of ['site/llms.txt', 'site/llms-full.txt']) {
               const txt = fs.readFileSync(file, 'utf8');
-              const relLinks = [...txt.matchAll(/\]\(([^)]+)\)/g)].filter(m => !/^https?:\/\//.test(m[1]));
+              const relLinks = [...txt.matchAll(/\]\(([^)\s]+)\)/g)]
+                .map(m => m[1])
+                .filter(u => !/^(?:https?:\/\/|mailto:|#)/i.test(u));
               if (relLinks.length > 0) {
-                throw new Error(file + ' contains relative links: ' + relLinks.map(m => m[1]).join(', '));
+                throw new Error(file + ' contains relative links: ' + relLinks.join(', '));
               }
               if (/<!--/.test(txt)) {
                 throw new Error(file + ' contains HTML comment');
               }
               if (/bsulyan\/sunasty-/i.test(txt)) {
                 throw new Error(file + ' contains stale bsulyan/sunasty- URL');
+              }
+              if (/redactedContent/.test(txt)) {
+                throw new Error(file + ' contains stale redactedContent reference');
+              }
+            }
+            const fullTxt = fs.readFileSync('site/llms-full.txt', 'utf8');
+            for (const stale of ['hexToRgb(\'#0F766E\')', 'contrastRatioHex(', 'passesWcagAA(']) {
+              if (fullTxt.includes(stale)) {
+                throw new Error('llms-full.txt contains stale Dart API: ' + stale);
               }
             }
             console.log('SEO/GEO checks passed: sitemap, canonicals, llms.txt, and llms-full.txt verified.');
@@ -60,6 +74,12 @@ jobs:
             echo "RTD_TOKEN secret not set; skipping ReadTheDocs trigger."
             exit 0
           fi
-          curl -fsSL -X POST \
+          HTTP_CODE=$(curl -sS --connect-timeout 10 --max-time 30 -o /tmp/rtd_resp.txt -w "%{http_code}" -X POST \
             -H "Authorization: Token $RTD_TOKEN" \
-            "https://app.readthedocs.org/api/v3/projects/sunasty-docs/versions/latest/builds/"
+            "https://app.readthedocs.org/api/v3/projects/sunasty-docs/versions/latest/builds/")
+          cat /tmp/rtd_resp.txt
+          echo ""
+          if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
+            echo "ReadTheDocs trigger failed with HTTP $HTTP_CODE" >&2
+            exit 1
+          fi

@@ -10,7 +10,7 @@ Originally developed for the [Sunasty Color Picker](https://sunasty.com/color-pi
 
 - **npm Registry**: [`oklch-wcag` on npmjs.com](https://www.npmjs.com/package/oklch-wcag)
 - **JSR Registry**: [`@sunasty/color-math` on jsr.io](https://jsr.io/@sunasty/color-math)
-- **CDN (ESM)**: `https://cdn.jsdelivr.net/npm/oklch-wcag@1.0.2/+esm`
+- **CDN (ESM)**: `https://cdn.jsdelivr.net/npm/oklch-wcag@1.0.3/+esm`
 - **Source Code**: [GitHub sunasty-labs/color-math](https://github.com/sunasty-labs/color-math)
 - **License**: MIT
 - **Bundle Size**: Zero external dependencies (< 4 kB minified + gzipped)
@@ -38,7 +38,7 @@ bun add oklch-wcag
 
 ```html
 <script type="module">
-  import { hexToRgb, computeContrastRatio } from 'https://cdn.jsdelivr.net/npm/oklch-wcag@1.0.2/+esm';
+  import { hexToRgb, computeContrastRatio } from 'https://cdn.jsdelivr.net/npm/oklch-wcag@1.0.3/+esm';
   
   const contrast = computeContrastRatio('#0F766E', '#FFFFFF');
   console.log(`Contrast ratio: ${contrast.ratio}:1`);
@@ -62,13 +62,13 @@ const rgb = hexToRgb('#0F766E');
 ```
 
 #### `rgbToHex(r: number, g: number, b: number): string`
-Converts 8-bit RGB integers to a lowercase 6-digit hex string with `#`. Automatically clamps values to `[0, 255]`.
+Converts 8-bit RGB integers to an uppercase 6-digit hex string with `#`. Automatically clamps values to `[0, 255]`.
 
 ```typescript
 import { rgbToHex } from 'oklch-wcag';
 
 const hex = rgbToHex(15, 118, 110);
-// => "#0f766e"
+// => "#0F766E"
 ```
 
 #### `parseColorInput(input: string): ParsedColor | null`
@@ -76,6 +76,7 @@ Flexible parser supporting multiple color string notations:
 - Hex: `#0F766E`, `0f766e`, `#fff`
 - Functional RGB: `rgb(15, 118, 110)`
 - Functional HSL: `hsl(175, 77%, 26%)`
+- Functional OKLCH: `oklch(0.51 0.09 186)`
 
 ---
 
@@ -85,16 +86,16 @@ Flexible parser supporting multiple color string notations:
 Transforms an 8-bit sRGB color into the cylindrical OKLCH perceptual space using Björn Ottosson's Oklab matrices.
 
 Returns:
-- `L`: Perceived lightness in $[0.0, 1.0]$.
-- `C`: Chroma (saturation) in $[0.0, \approx 0.4]$.
-- `h`: Hue angle in degrees in $[0.0, 360.0)$.
+- `L`: Perceived lightness in $[0.0, 1.0]$ (rounded to 2 decimals).
+- `C`: Chroma (saturation) in $[0.0, \approx 0.4]$ (rounded to 2 decimals).
+- `h`: Hue angle in degrees in $[0.0, 360.0)$ (rounded to integer degrees).
 
 ```typescript
 import { rgbToOklch } from 'oklch-wcag';
 
 const oklch = rgbToOklch(15, 118, 110);
-console.log(`L=${oklch.L.toFixed(3)}, C=${oklch.C.toFixed(3)}, h=${oklch.h.toFixed(1)}°`);
-// => L=0.485, C=0.088, h=184.2°
+console.log(`L=${oklch.L}, C=${oklch.C}, h=${oklch.h}°`);
+// => L=0.51, C=0.09, h=186°
 ```
 
 #### `oklchToRgb(L: number, C: number, h: number): RgbColor`
@@ -123,7 +124,7 @@ console.log(`Luminance: ${lum.toFixed(4)}`);
 ```
 
 #### `computeContrastRatio(fgHex: string, bgHex: string): ContrastResult`
-Calculates the exact contrast ratio between two hex colors and evaluates WCAG AA and AAA conformance.
+Calculates the contrast ratio floored to two decimals between two hex colors and evaluates WCAG AA and AAA conformance against the exact unrounded ratio.
 
 ```typescript
 import { computeContrastRatio } from 'oklch-wcag';
@@ -131,7 +132,7 @@ import { computeContrastRatio } from 'oklch-wcag';
 const result = computeContrastRatio('#0F766E', '#FFFFFF');
 console.log(result);
 // => {
-//   ratio: 5.61,
+//   ratio: 5.47,
 //   aaNormal: true,  (>= 4.5)
 //   aaLarge: true,   (>= 3.0)
 //   aaaNormal: false, (>= 7.0)
@@ -148,6 +149,7 @@ import { autoFixContrastForAA } from 'oklch-wcag';
 // Automatically darken cyan on white to guarantee 4.5:1
 const fixedColor = autoFixContrastForAA('#38BDF8', '#FFFFFF', 4.5);
 console.log(`Accessible foreground: ${fixedColor}`);
+// => "#067EB1"
 ```
 
 ---
@@ -155,7 +157,7 @@ console.log(`Accessible foreground: ${fixedColor}`);
 ### 4. Palette Generation & Tailwind Matching
 
 #### `generateShadesScale(r: number, g: number, b: number): ShadeStop[]`
-Generates a 10-step perceptual tonal palette (`50`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, `900`, `950`) centered around the input color.
+Generates a 9-step HSL lightness shade scale (`50`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `900`) preserving the hue and saturation of the input color.
 
 ```typescript
 import { generateShadesScale } from 'oklch-wcag';
@@ -165,24 +167,25 @@ scale.forEach(s => console.log(`${s.step}: ${s.hex}`));
 ```
 
 #### `findClosestTailwindShade(r: number, g: number, b: number): TailwindMatch`
-Computes the minimum Euclidean distance in Oklab space to find the closest match in the Tailwind CSS default palette:
+Computes the minimum weighted sRGB distance ($0.3 \Delta R^2 + 0.59 \Delta G^2 + 0.11 \Delta B^2$) to find the closest match in the built-in Tailwind CSS reference palette:
 
 ```typescript
 import { findClosestTailwindShade } from 'oklch-wcag';
 
 const match = findClosestTailwindShade(15, 118, 110);
 console.log(`Closest Tailwind class: ${match.name} (${match.hex})`);
-// => "teal-700 (#0f766e)"
+// => "emerald-700 (#047857)"
 ```
 
 #### `generateHarmonies(r: number, g: number, b: number): ColorHarmonies`
-Generates color wheel harmonies (complementary $180^\circ$, analogous $\pm 30^\circ$, triadic $\pm 120^\circ$) using constant OKLCH lightness:
+Generates color wheel harmonies (complementary $180^\circ$, analogous $\pm 30^\circ$, triadic $\pm 120^\circ$) by rotating HSL hue:
 
 ```typescript
 import { generateHarmonies } from 'oklch-wcag';
 
 const harmonies = generateHarmonies(15, 118, 110);
 console.log(`Complementary: ${harmonies.complementary}`);
+// => "#750F18"
 ```
 
 ---
