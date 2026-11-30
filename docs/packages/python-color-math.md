@@ -80,7 +80,7 @@ from sunasty_color_math import linearize_srgb
 
 lin_green = linearize_srgb(118)
 print(f"{lin_green:.4f}")
-# => 0.1784
+# => 0.1812
 ```
 
 #### `delinearize_srgb(lin: float) -> int`

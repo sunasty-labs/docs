@@ -82,7 +82,7 @@ Flexible parser supporting multiple color string notations:
 - Functional OKLCH: `oklch(0.51 0.09 186)`
 
 #### `formatAllColorNotations(r: number, g: number, b: number): ColorNotations`
-Computes `{ hex, rgb, hsl, oklch, rgbStr, hslStr, oklchStr, tailwind }` in one call for 8-bit sRGB channels.
+Computes `{ r, g, b, hex, rgbStr, hsl, hslStr, oklch, oklchStr, tailwind }` in one call for 8-bit sRGB channels.
 
 ---
 

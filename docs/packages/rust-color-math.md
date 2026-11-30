@@ -94,7 +94,7 @@ use sunasty_color_math::Rgb;
 
 let lin = Rgb::linearize(118);
 println!("Linear green: {:.4}", lin);
-// => Linear green: 0.1784
+// => Linear green: 0.1812
 ```
 
 #### `Rgb::relative_luminance(&self) -> f64`

@@ -71,7 +71,7 @@ use Sunasty\ColorMath\ColorMath;
 
 $lin = ColorMath::linearize(118);
 echo round($lin, 4);
-// => 0.1784
+// => 0.1812
 ```
 
 #### `ColorMath::relativeLuminance(int $r, int $g, int $b): float`

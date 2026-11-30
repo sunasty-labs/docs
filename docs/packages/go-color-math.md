@@ -116,7 +116,7 @@ $$\text{linear}(V) = \begin{cases} \frac{V}{12.92} & \text{if } V \le 0.04045 \\
 ```go
 lin := colormath.Linearize(118)
 fmt.Printf("Linear: %.4f\n", lin)
-// => Linear: 0.1784
+// => Linear: 0.1812
 ```
 
 #### `RelativeLuminance(c RGB) float64`

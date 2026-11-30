@@ -70,12 +70,12 @@ END:VCARD
 
 ---
 
-### 4. Communication Protocols
+### 4. Communication Protocols & URLs
 
-- **Mailto (`mailto:`)**: Standard email URI including recipient, `?subject=...`, and `?body=...`.
-- **SMS (`smsto:`)**: Mobile SMS dispatch including phone number and predefined message body.
+- **Mailto (`mailto:` / `MATMSG:`)**: Standard email URI including recipient, `?subject=...`, and `?body=...`, plus NTT DoCoMo `MATMSG:` business card emails.
+- **SMS (`smsto:` / `sms:`)**: Mobile SMS dispatch including phone number and predefined message body.
 - **Telephone (`tel:`)**: Direct dialer shortcut.
-- **Geolocation (`geo:`)**: Coordinate pair `geo:48.5734,7.7521` (latitude, longitude, optional altitude).
+- **URLs (`http:` / `https:`)**: Parsed into domain, path/query, insecure HTTP warnings, and raw IPv4 / bracketed or colon-delimited IPv6 detection (`geo:` or other unrecognized schemes fall back to `kind: 'text'`).
 
 ---
 
